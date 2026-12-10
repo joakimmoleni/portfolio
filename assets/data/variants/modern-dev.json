@@ -3,8 +3,8 @@
     "title": "Software Developer | Web & Backend",
     "title_sv": "Systemutvecklare | Webb & backend"
   },
-  "profile": "I design and build web applications, from the data they depend on to the interface people use and what it takes to keep them running.\n\nIn my current job I’ve built a platform for system knowledge and AI agents. How people work with it shapes the choices I make about indexing, routing, memory and automation. The knowledge has to stay current, and what one person learns should be useful to someone in another role working on a different problem.\n\nI work with JavaScript, Python, Django and SQL. I’ve integrated machine learning models into a game coach that learned from each player’s matches. I also develop mainframe systems.",
-  "profile_sv": "Jag utformar och bygger webbapplikationer, från dataflöden och integrationer till gränssnitt och drift.\n\nPå mitt nuvarande jobb har jag självständigt byggt en informations- och agentplattform. Jag håller ihop indexering, routing, minneshantering och automationer med hur människor ska arbeta i den. Systemkunskapen ska förbli aktuell och resultaten gå att återanvända över roller och uppgifter.\n\nJag arbetar med JavaScript, Python/Django och SQL, har integrerat ML-modeller för personlig spelcoaching och utvecklar även stordatorsystem.",
+  "profile": "I design and build applications and platforms, from data flows and integrations to the interface and what it takes to keep the software running. I enjoy owning the path from an idea to working software, not just an isolated part of the stack.\n\nI evaluate technologies in practice and design around clear boundaries, replaceable components and deliberate dependencies. I want systems to be easy to change without sacrificing reliability, security or the experience of the people using them.\n\nI work with JavaScript, TypeScript, Python and SQL. My experience spans developer tooling, AI agents, ML integration, web applications and mainframe development.",
+  "profile_sv": "Jag utformar och bygger applikationer och plattformar, från dataflöden och integrationer till gränssnitt och drift. Jag tar gärna ansvar för hela vägen från idé till fungerande programvara, inte bara en isolerad del.\n\nJag utvärderar tekniker i praktiken och bygger med tydliga gränser, utbytbara komponenter och medvetna beroenden. System ska vara enkla att förändra utan att ge avkall på tillförlitlighet, säkerhet eller användarupplevelse.\n\nJag arbetar med JavaScript, TypeScript, Python och SQL. Min erfarenhet spänner över utvecklarverktyg, AI-agenter, ML-integration, webbapplikationer och stordatorutveckling.",
   "coreStack": [
     "JavaScript, TypeScript and Node.js",
     "Python and Django",
@@ -24,20 +24,20 @@
   "experienceOverrides": {
     "seb": {
       "highlights": [
-        "Independently designed and built an information and agent platform, from indexing, routing and memory management to controls and automation.",
-        "Build around the requirement that system knowledge must never become stale. Documentation, supporting material and results must follow changes to the systems, retain their context and remain easy to find and reuse.",
-        "Make development with AI agents accessible to colleagues with different levels of prior experience. The platform brings system knowledge and workflows together; results must also be useful to architects and other roles.",
-        "Develop in COBOL and HLASM on IBM z/OS. Design changes and work through dependencies between systems.",
-        "Guide colleagues and give talks on AI and development tools.",
-        "Troubleshoot production systems and address root causes with the team."
+        "Independently initiate and build developer tooling and platforms, from the first idea and code through technical decisions, delivery and continued development, alongside regular software development.",
+        "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
+        "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
+        "Build for reusable, up-to-date system knowledge and make AI-assisted work accessible to people with different roles and experience.",
+        "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working.",
+        "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team."
       ],
       "highlights_sv": [
-        "Har självständigt utformat och byggt en informations- och agentplattform, från indexering, routing och minneshantering till styrning och automationer.",
-        "Bygger utifrån kravet att systemkunskap aldrig ska bli inaktuell. Dokumentation, underlag och resultat ska följa systemens förändringar, behålla sitt sammanhang och gå att hitta och återanvända.",
-        "Gör utveckling med AI-agenter tillgänglig för kollegor med olika förkunskaper. Plattformen håller ihop systemkunskap och arbetsflöden; resultaten ska vara användbara även för arkitekter och andra roller.",
-        "Utvecklar i COBOL och HLASM på IBM z/OS. Utformar förändringar och reder ut beroenden mellan system.",
-        "Handleder kollegor och håller föredrag om AI och utvecklingsverktyg.",
-        "Felsöker i produktion och åtgärdar grundorsaker tillsammans med teamet."
+        "Tar självständigt initiativ till och bygger utvecklarverktyg och plattformar, från första idén och koden till teknikval, leverans och fortsatt utveckling, parallellt med ordinarie systemutveckling.",
+        "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
+        "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
+        "Bygger för återanvändbar, aktuell systemkunskap och gör AI-stött arbete tillgängligt för människor med olika roller och erfarenheter.",
+        "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt.",
+        "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet."
       ]
     }
   },

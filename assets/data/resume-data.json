@@ -1,7 +1,7 @@
 {
   "personal": {
     "name": "Joakim Moléni",
-    "title": "Software Developer",
+    "title": "Software Engineer",
     "title_sv": "Systemutvecklare",
     "location": "Stockholm, Sweden",
     "location_sv": "Stockholm, Sverige",
@@ -37,23 +37,23 @@
       "description_sv": "Webbapplikationer från dataflöde och integration till gränssnitt och drift."
     }
   ],
-  "profile": "I develop systems and work through the decisions that go with them. How should the parts fit together? What will we end up depending on? What does this need to handle once people start using it?\n\nThese days I develop mainframe systems. I’ve also built a platform for system knowledge and AI agents. I wanted people to be able to start with what they need to change, and to trust that the knowledge they find still matches the system. What they learn along the way should be there for the next person.\n\nI’ve built up sales operations, organised deliveries and coordinated live shows. That experience still shapes what I choose to build and the questions I ask first.",
-  "profile_sv": "Jag utvecklar system och arbetar med vägvalen runt dem. Hur delarna ska hänga ihop, vilka beroenden vi tar på oss och vad lösningen behöver klara i praktiken.\n\nI dag arbetar jag med stordatorsystem och har självständigt byggt en informations- och agentplattform. Ett grundkrav styr arbetet: systemkunskapen får inte bli inaktuell när systemen förändras. Jag bygger också för att fler ska kunna arbeta med AI-agenter och använda kunskapen som skapas.\n\nJag har tidigare byggt upp försäljning, organiserat leveranser och samordnat produktioner. Det påverkar både vad jag väljer att bygga och vilka frågor jag ställer först.",
+  "profile": "I’m a hands-on software engineer who connects systems, software and the people using it. I like taking an idea all the way to something that works: understanding the problem, making technical decisions, writing the code and taking responsibility for delivery and continued improvement.\n\nI approach architecture as a series of practical decisions: what to build, what to reuse, what to leave out, and how to keep systems adaptable as requirements and technologies change. Security, reliability and usability are part of that work.\n\nMy background spans software engineering, building businesses, technical operations and delivery. What drives me is making technology useful to more people and helping them become more independent.",
+  "profile_sv": "Jag är en praktiskt arbetande systemutvecklare som håller ihop system, kod och människorna som ska använda det. Jag tar gärna en idé hela vägen till något som fungerar: förstår problemet, gör teknikval, skriver koden och tar ansvar för leverans och fortsatt utveckling.\n\nFör mig handlar arkitektur om praktiska vägval: vad vi ska bygga själva, vad vi kan återanvända, vad vi kan välja bort och hur systemen kan anpassas när krav och teknik förändras. Säkerhet, tillförlitlighet och användbarhet hör till arbetet.\n\nMin bakgrund spänner över systemutveckling, företagsbyggen, teknisk drift och leverans. Det som driver mig är att göra tekniken användbar för fler och hjälpa människor att bli mer självständiga.",
   "coreStack": [
-    "Technology choices, dependencies and data flows",
-    "Business development, delivery processes and training",
-    "COBOL, HLASM and IBM z/OS",
-    "JavaScript, Python/Django and SQL",
-    "Troubleshooting and root-cause analysis",
-    "Information platforms and AI agents"
+    "Software engineering and end-to-end product development",
+    "Architecture, technology choices and system dependencies",
+    "Developer experience, knowledge platforms and AI agents",
+    "Reliability, security and root-cause analysis",
+    "COBOL, HLASM, JavaScript, Python and SQL",
+    "Business development, delivery and training"
   ],
   "coreStack_sv": [
-    "Teknikval, beroenden och dataflöden",
-    "Affärsutveckling, leveransflöden och utbildning",
-    "COBOL, HLASM och IBM z/OS",
-    "JavaScript, Python/Django och SQL",
-    "Felsökning och rotorsaksanalys",
-    "Informationsplattformar och AI-agenter"
+    "Systemutveckling och produktutveckling från idé till drift",
+    "Arkitektur, teknikval och systemberoenden",
+    "Utvecklarupplevelse, informationsplattformar och AI-agenter",
+    "Tillförlitlighet, säkerhet och rotorsaksanalys",
+    "COBOL, HLASM, JavaScript, Python och SQL",
+    "Affärsutveckling, leverans och utbildning"
   ],
   "experience": [
     {
@@ -63,20 +63,20 @@
       "years": "Aug 2024 – Present",
       "years_sv": "Aug 2024 – nu",
       "highlights": [
-        "Develop in COBOL and HLASM on IBM z/OS. Design changes and work through dependencies between systems.",
-        "Independently designed and built an information and agent platform, from indexing, routing and memory management to controls and automation.",
-        "Build around the requirement that system knowledge must never become stale. Documentation, supporting material and results must follow changes to the systems, retain their context and remain easy to find and reuse.",
-        "Make development with AI agents accessible to colleagues with different levels of prior experience. The platform brings system knowledge and workflows together; results must also be useful to architects and other roles.",
-        "Guide colleagues and give talks on AI and development tools.",
-        "Troubleshoot production systems and address root causes with the team."
+        "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
+        "Independently initiate and build developer tooling and platforms, from the first idea and code through technical decisions, delivery and continued development, alongside regular software development.",
+        "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
+        "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
+        "Build for reusable, up-to-date system knowledge and make AI-assisted work accessible to people with different roles and experience.",
+        "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working."
       ],
       "highlights_sv": [
-        "Utvecklar i COBOL och HLASM på IBM z/OS. Utformar förändringar och reder ut beroenden mellan system.",
-        "Har självständigt utformat och byggt en informations- och agentplattform, från indexering, routing och minneshantering till styrning och automationer.",
-        "Bygger utifrån kravet att systemkunskap aldrig ska bli inaktuell. Dokumentation, underlag och resultat ska följa systemens förändringar, behålla sitt sammanhang och gå att hitta och återanvända.",
-        "Gör utveckling med AI-agenter tillgänglig för kollegor med olika förkunskaper. Plattformen håller ihop systemkunskap och arbetsflöden; resultaten ska vara användbara även för arkitekter och andra roller.",
-        "Handleder kollegor och håller föredrag om AI och utvecklingsverktyg.",
-        "Felsöker i produktion och åtgärdar grundorsaker tillsammans med teamet."
+        "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
+        "Tar självständigt initiativ till och bygger utvecklarverktyg och plattformar, från första idén och koden till teknikval, leverans och fortsatt utveckling, parallellt med ordinarie systemutveckling.",
+        "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
+        "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
+        "Bygger för återanvändbar, aktuell systemkunskap och gör AI-stött arbete tillgängligt för människor med olika roller och erfarenheter.",
+        "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt."
       ],
       "id": "seb"
     },
