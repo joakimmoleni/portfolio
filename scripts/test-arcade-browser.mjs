@@ -173,6 +173,22 @@ async function check() {
       }
       const projectLink = frame.contentDocument.querySelector('a[href*="projects.html"]');
       if (!projectLink || new URL(projectLink.href).searchParams.get('lang') !== 'en') throw Error('Navigation lost English');
+      const intro = await open('/index.html?lang=sv');
+      const workLink = intro.querySelector('.intro a[href*="#job-seb"]');
+      for (const [lang, label] of [['sv', 'Mitt arbete på SEB'], ['en', 'My work at SEB']]) {
+        intro.querySelector('[data-lang="' + lang + '"]').click();
+        const url = new URL(workLink.href);
+        if (workLink.textContent !== label || url.searchParams.get('lang') !== lang ||
+            !workLink.getClientRects().length) throw Error('Current work link: ' + lang);
+      }
+      workLink.focus();
+      const followed = new Promise(resolve => { frame.onload = resolve; });
+      workLink.click();
+      await followed;
+      const workPage = frame.contentDocument;
+      const job = workPage.getElementById('job-seb');
+      if (!job?.getClientRects().length || workPage.documentElement.lang !== 'en' ||
+          workPage.location.hash !== '#job-seb') throw Error('Current work link missed the SEB role');
       const cv = await open('/resume.html?focus=mainframe-dev&panel=work&lang=en#job-seb');
       const until = Date.now() + 2000;
       while (cv.querySelector('#resumeContent').getAttribute('aria-busy') === 'true' && Date.now() < until) {
