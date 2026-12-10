@@ -290,5 +290,6 @@ try {
     await stopped;
   }
   server.kill();
-  await Promise.all([rm(dir,{force:true,recursive:true}),rm(profile,{force:true,recursive:true})]);
+  // Chrome's helper processes may briefly retain or recreate profile files during shutdown.
+  await Promise.all([rm(dir,{force:true,recursive:true}),rm(profile,{force:true,recursive:true,maxRetries:5,retryDelay:100})]);
 }
