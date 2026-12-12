@@ -225,3 +225,26 @@
 }
 
 .resume-fallback :is(li, p):empty { display: none; }
+
+@media screen {
+  .terminal-screen { --terminal-bg: #04090b; --terminal-hover: #102731; }
+  .terminal-command input { background: #091a20; padding-inline: .5ch; caret-color: var(--terminal-feedback); }
+  .terminal-command input:focus-visible { outline: 1px solid var(--terminal-cyan); outline-offset: 0; border-color: var(--terminal-cyan); }
+  .terminal-command button { color: var(--terminal-feedback); }
+  .resume-menu-option { padding-inline: .65ch; min-height: 38px; }
+  .resume-menu-option:hover, .resume-menu-option:focus-visible { background: var(--terminal-hover); }
+  .resume-menu-option:is(:hover,:focus-visible) .menu-number { color: var(--terminal-feedback); }
+  .terminal-session { padding-block: 7px; color: var(--terminal-cyan); }
+  .terminal-footer { padding-block: 6px; }
+}
+@media screen and (min-width: 1024px) {
+  .terminal-screen { font-size: 15px; padding: 14px 26px 0; }
+}
+@media screen and (max-width: 650px) {
+  .resume-toolbar { justify-content: flex-end; padding: 3px; }
+  .resume-menu-option { min-height: 46px; }
+  .resume-primary-menu { padding-block: 14px; gap: 14px; }
+  .terminal-command { gap: .75ch; }
+  .terminal-actionbar { gap: 2ch; }
+  .terminal-screen .terminal-command input { min-height: 40px; }
+}

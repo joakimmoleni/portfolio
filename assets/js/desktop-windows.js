@@ -58,6 +58,39 @@
     if (active === panel) select(main);
     else sync();
   }
+  // Reuse the native title bars. Small screens keep the original centred layout.
+  function allowMoving(panel) {
+    if (!window.ResizeObserver) return;
+    const movable = matchMedia('(min-width: 760px) and (pointer: fine)');
+    const handle = panel.querySelector('.titlebar');
+    if (!handle) return;
+    let drag;
+    function position(x, y) {
+      const maxX = document.documentElement.clientWidth - panel.offsetWidth;
+      const maxY = bar.getBoundingClientRect().top - panel.offsetHeight;
+      panel.style.setProperty('--window-x', Math.max(0, Math.min(x, maxX)) + 'px');
+      panel.style.setProperty('--window-y', Math.max(0, Math.min(y, maxY)) + 'px');
+      panel.dataset.moved = '';
+    }
+    handle.addEventListener('pointerdown', event => {
+      if (!movable.matches || event.button !== 0 || !event.isPrimary || event.target.closest('button,a,input')) return;
+      const rect = panel.getBoundingClientRect();
+      drag = { x: event.clientX - rect.x, y: event.clientY - rect.y, id: event.pointerId };
+      handle.setPointerCapture(event.pointerId);
+    });
+    handle.addEventListener('pointermove', event => {
+      if (drag?.id === event.pointerId) position(event.clientX - drag.x, event.clientY - drag.y);
+    });
+    handle.addEventListener('lostpointercapture', () => { drag = null; });
+    handle.addEventListener('dblclick', event => {
+      if (!event.target.closest('button,a')) delete panel.dataset.moved;
+    });
+    const fit = () => {
+      if (panel.hasAttribute('data-moved') && panel.offsetWidth) position(panel.offsetLeft, panel.offsetTop);
+    };
+    new ResizeObserver(fit).observe(panel);
+    window.addEventListener('resize', () => { delete panel.dataset.moved; });
+  }
   function register(panel, { title, englishTitle = title, icon, restore, minimize }) {
     function button() {
       const control = document.createElement('button');
@@ -72,6 +105,7 @@
       control.append(image, label);
       return control;
     }
+    allowMoving(panel);
     const task = button(), menu = button();
     task.className = 'task-button';
     task.setAttribute('aria-label', title);

@@ -92,3 +92,35 @@
   .chapter { padding: 12px 0; break-inside: avoid; }
   .chapter > p { max-width: none; font-size: 11pt; line-height: 1.5; }
 }
+
+/* A bound journal, with a woven ribbon and an illuminated initial. */
+@media screen {
+  .book-page::before {
+    content: ''; position: absolute; top: -5px; right: 7%; width: 23px; height: 54px;
+    background: #8d342b; border-inline: 3px double #dda76a;
+    clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+  }
+  .page-running { color: #74613f; padding-right: 12%; }
+  .chapter h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); color: #573622; }
+  .chapter > p:first-of-type::first-letter { float: left; font: 3.45em/.88 Georgia,serif; color: #85372e; margin: .09em .09em 0 0; }
+  .chapter > p { max-width: 62ch; }
+  .book-tabs .chapter-number { color: #725e38; font-size: 12px; }
+  .book-tabs a[aria-current=true] { border-color: #b6a071; box-shadow: inset 3px 0 #8d342b; }
+  .book-signature { color: #705029; font-size: 16px; }
+  .book .page-turn { color: #713e24; font-family: Georgia,serif; border-color: #bca572; margin-top: 10px; }
+  .page-footer { color: #705029; font-size: 13px; padding-top: 6px; }
+  .journal-link { font-size: 15px; }
+  [data-theme=dark] .book { filter: none; background: #302921; border-color: #493426; }
+  [data-theme=dark] .book-page { color: #eaddbf; background: linear-gradient(90deg,#211912,#382f26 9%,#362c23 92%,#2c221c); }
+  [data-theme=dark] .book-left { background: linear-gradient(90deg,#32281e,#3d3326 75%,#211912); }
+  [data-theme=dark] .book :is(.book-heading,.chapter h2,.book-tabs a,.journal-link,.page-turn) { color: #ffe4ab; }
+  [data-theme=dark] .book :is(.page-running,.page-footer,.chapter-number,.book-author,.book-signature,.book-mark) { color: #ddc492; }
+  [data-theme=dark] .chapter > p:first-of-type::first-letter { color: #f9ac83; }
+  [data-theme=dark] .book-tabs a[aria-current=true] { background: #634031; box-shadow: inset 3px 0 #eab279; }
+  [data-theme=dark] .journal-stage { --world-focus: #ffd68d; }
+}
+@media screen and (max-width: 620px) {
+  .book-page::before { width: 17px; height: 39px; top: -1px; }
+  .book-tabs a { padding-inline: 5px; gap: 4px; }
+  .book-tabs .chapter-number { font-size: 10px; }
+}

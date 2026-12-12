@@ -31,9 +31,9 @@
   <link rel="sitemap" type="application/xml" href="https://portfolio.moleni.se/sitemap.xml">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
 
-  <link rel="stylesheet" href="./assets/css/portfolio.css?v=20261119-shortcuts">
+  <link rel="stylesheet" href="./assets/css/portfolio.css?v=20261212">
   <link rel="stylesheet" href="./assets/css/extras.css?v=20261117-arcade">
-  <link rel="stylesheet" href="./assets/css/rally.css?v=20261119-shortcuts">
+  <link rel="stylesheet" href="./assets/css/rally.css?v=20261212">
   <script>
     try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}
   </script>
@@ -102,60 +102,68 @@
       <main id="main" class="document" tabindex="-1">
         <div class="home-opening">
           <section class="intro" id="panel-boot" aria-labelledby="entryTitle">
-            <p class="eyebrow" data-en="Technology · Business · Stockholm">Teknik · Verksamhet · Stockholm</p>
+            <p class="eyebrow" data-en="Software engineer · Stockholm">Systemutvecklare · Stockholm</p>
             <h1 id="entryTitle">Joakim Moléni</h1>
             <p class="intro-lead" data-en="I want to understand the whole thing.">Jag vill förstå hela grejen.</p>
-            <p data-en="I’m an engineer at heart. I want to understand how things work, how the pieces fit together and what we could do better.">Jag är ingenjör i grunden. Jag vill förstå hur saker fungerar, hur delarna hänger ihop och vad vi skulle kunna göra bättre.</p>
-            <p data-en="I take ideas all the way to working software. That means writing code, making technical decisions, understanding the business and making things work for the people who use them.">Jag bygger lösningar från idé till verklighet. Det innebär att skriva kod, göra teknikval, förstå verksamheten och få det hela att fungera för människorna som ska använda det.</p>
-            <p data-en="What drives me is helping more people achieve more through technology.">Det som driver mig är möjligheten att göra fler människor kapabla att åstadkomma mer med hjälp av teknik.</p>
             <p data-en="These days I work with mainframe systems and developer platforms. My experience building businesses and producing shows still shapes how I think.">I dag arbetar jag med stordatorsystem och utvecklarplattformar. Mina erfarenheter från företagsbyggen och produktion följer med i hur jag tänker.</p>
-            <p><a href="./resume.html?panel=work#job-seb" data-en="My work at SEB">Mitt arbete på SEB</a></p>
+            <details class="intro-more">
+              <summary data-en="How I work">Så jobbar jag</summary>
+              <p data-en="I’m an engineer at heart. I want to understand how things work, how the pieces fit together and what we could do better.">Jag är ingenjör i grunden. Jag vill förstå hur saker fungerar, hur delarna hänger ihop och vad vi skulle kunna göra bättre.</p>
+              <p data-en="I take ideas all the way to working software. That means writing code, making technical decisions, understanding the business and making things work for the people who use them.">Jag bygger lösningar från idé till verklighet. Det innebär att skriva kod, göra teknikval, förstå verksamheten och få det hela att fungera för människorna som ska använda det.</p>
+              <p data-en="What drives me is helping more people achieve more through technology.">Det som driver mig är möjligheten att göra fler människor kapabla att åstadkomma mer med hjälp av teknik.</p>
+              <p><a href="./resume.html?panel=work#job-seb" data-en="My work at SEB">Mitt arbete på SEB</a></p>
+            </details>
           </section>
-          <div class="arcade-shelf">
-          <button type="button" id="rally-open" class="rally-cover" aria-haspopup="dialog" aria-controls="rally-window" aria-label="Öppna Spökvarvet, ett rallyspel" hidden data-en-aria-label="Open Spökvarvet, a rally game">
-            <span class="rally-sleeve">
-              <canvas id="rally-art" width="384" height="216" aria-hidden="true"></canvas>
-              <span class="rally-logotype" aria-hidden="true">Spökvarvet</span>
-            </span>
-            <span class="rally-cover-foot"><img src="./assets/images/rally-icon.svg" width="24" height="24" alt=""><span data-en="Race your last lap">Tävla mot ditt spökvarv</span><strong><span data-en="Play">Spela</span> <span aria-hidden="true">↗</span></strong></span>
+          <button type="button" class="stockholm" hidden aria-label="Stockholm. Växla mellan dag och natt" data-en-aria-label="Stockholm. Switch between day and night" title="Växla mellan dag och natt" data-en-title="Switch between day and night">
+            <canvas width="240" height="140" aria-hidden="true"></canvas>
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path class="moon" d="M10 1a7 7 0 1 0 5 10 7 7 0 0 1-5-10" fill="currentColor"/><path class="sun" d="M8 0v3m0 10v3M0 8h3m10 0h3M2 2l2 2m8 8 2 2M2 14l2-2m8-8 2-2M11 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0" fill="none" stroke="currentColor" stroke-width="1.5"/></svg>
           </button>
-          <button type="button" id="space-open" class="rally-cover space-cover" aria-haspopup="dialog" aria-controls="space-window" aria-label="Öppna Periapsis, ett rymdspel" hidden data-en-aria-label="Open Periapsis, a space shooter">
-            <span class="rally-sleeve"><canvas id="space-art" width="384" height="132" aria-hidden="true"></canvas><span class="space-logotype" aria-hidden="true">Periapsis</span></span>
-            <span class="rally-cover-foot"><img src="./assets/images/periapsis-icon.svg" width="28" height="24" alt=""><span data-en="Side-scrolling space shooter">Sidscrollande rymdspel</span><strong><span data-en="Play">Spela</span> <span aria-hidden="true">↗</span></strong></span>
-          </button>
-          </div>
         </div>
         <nav class="program-list" aria-label="Utforska portfolion" data-en-aria-label="Explore the portfolio">
           <div id="panel-identity">
             <a class="program-link" id="panel-dual" href="./resume.html">
               <svg aria-hidden="true"><use href="#icon-document"/></svg>
-              <span class="program-copy"><strong>CV</strong><span data-en="My work in technology and business.">Erfarenhet från teknik och verksamhet.</span><small data-en="Swedish / English · PDF">Svenska / English · PDF</small></span>
-              <span class="program-arrow" aria-hidden="true">→</span>
+              <span class="program-copy"><strong>CV</strong><span data-en="My work in technology and business.">Erfarenhet från teknik och verksamhet.</span></span>
+              <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
           <div id="panel-work">
             <a class="program-link" id="panel-projects" href="./projects.html">
               <svg aria-hidden="true"><use href="#icon-projects"/></svg>
-              <span class="program-copy"><strong data-en="Projects">Projekt</strong><span data-en="From coaching players to building businesses.">Från spelcoaching till företagsbyggen.</span><small data-en="Selected work">Utvalda arbeten</small></span>
-              <span class="program-arrow" aria-hidden="true">→</span>
+              <span class="program-copy"><strong data-en="Projects">Projekt</strong><span data-en="From coaching players to building businesses.">Från spelcoaching till företagsbyggen.</span></span>
+              <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
           <div>
             <a class="program-link" href="./about.html">
               <svg aria-hidden="true"><use href="#icon-about"/></svg>
-              <span class="program-copy"><strong data-en="About me">Om mig</strong><span data-en="How I got here and how I think.">Lite om vägen hit och hur jag tänker.</span><small data-en="Notes">Anteckningar</small></span>
-              <span class="program-arrow" aria-hidden="true">→</span>
+              <span class="program-copy"><strong data-en="About me">Om mig</strong><span data-en="How I got here and how I think.">Lite om vägen hit och hur jag tänker.</span></span>
+              <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
           <div id="panel-signal">
             <a class="program-link" href="./contact.html">
               <svg aria-hidden="true"><use href="#icon-profile"/></svg>
-              <span class="program-copy"><strong data-en="Contact">Kontakt</strong><span data-en="Email, LinkedIn and GitHub.">Mejl, LinkedIn och GitHub.</span><small data-en="Drop me a line">Skriv en rad</small></span>
-              <span class="program-arrow" aria-hidden="true">→</span>
+              <span class="program-copy"><strong data-en="Contact">Kontakt</strong><span data-en="Email, LinkedIn and GitHub.">Mejl, LinkedIn och GitHub.</span></span>
+              <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
         </nav>
-        <div class="home-contact"><a href="mailto:jcrooge@gmail.com">jcrooge@gmail.com</a><a href="./resume.html?lang=en" lang="en" hreflang="en">CV in English <span aria-hidden="true">→</span></a></div>
+        <h2 class="arcade-title" data-en="Arcade">Spelhallen</h2>
+        <div class="arcade-shelf">
+          <button type="button" id="rally-open" class="rally-cover" aria-haspopup="dialog" aria-controls="rally-window" aria-label="Öppna Spökvarvet, ett rallyspel" hidden data-en-aria-label="Open Spökvarvet, a rally game">
+            <span class="rally-sleeve">
+              <canvas id="rally-art" width="384" height="216" aria-hidden="true"></canvas>
+              <span class="rally-logotype" aria-hidden="true">Spökvarvet</span>
+            </span>
+            <span class="rally-cover-foot"><img src="./assets/images/rally-icon.svg" width="24" height="24" alt=""><span data-en="Race your last lap">Tävla mot ditt spökvarv</span><strong><span data-en="Play">Spela</span> <span aria-hidden="true">&#8599;&#xFE0E;</span></strong></span>
+          </button>
+          <button type="button" id="space-open" class="rally-cover space-cover" aria-haspopup="dialog" aria-controls="space-window" aria-label="Öppna Periapsis, ett rymdspel" hidden data-en-aria-label="Open Periapsis, a space shooter">
+            <span class="rally-sleeve"><canvas id="space-art" width="384" height="132" aria-hidden="true"></canvas><span class="space-logotype" aria-hidden="true">Periapsis</span></span>
+            <span class="rally-cover-foot"><img src="./assets/images/periapsis-icon.svg" width="28" height="24" alt=""><span data-en="Side-scrolling space shooter">Sidscrollande rymdspel</span><strong><span data-en="Play">Spela</span> <span aria-hidden="true">&#8599;&#xFE0E;</span></strong></span>
+          </button>
+        </div>
+        <div class="home-contact"><a href="mailto:jcrooge@gmail.com">jcrooge@gmail.com</a><a href="./resume.html?lang=en" lang="en" hreflang="en">CV in English <span aria-hidden="true">&#8594;&#xFE0E;</span></a></div>
       </main>
       <footer class="statusbar"><span data-en="Ready.">Klart.</span><span>Joakim Moléni</span><span data-en="Stockholm, Sweden">Stockholm, Sverige</span></footer>
     </div>
@@ -229,13 +237,15 @@
   </dialog>
   <script src="./assets/js/language.js" defer></script>
   <script src="./assets/js/arcade-scores.js?v=20261119-lang" defer></script>
-  <script src="./assets/js/desktop-windows.js?v=20261119-shortcuts" defer></script>
+  <script src="./assets/js/desktop-windows.js?v=20261212" defer></script>
   <script src="./assets/js/rally-engine.js?v=20261117-sectors" defer></script>
   <script src="./assets/js/rally-scene.js?v=20261119-lang" defer></script>
   <script src="./assets/js/rally.js?v=20261119-shortcuts" defer></script>
   <script src="./assets/js/periapsis-engine.js?v=20261117-sectors" defer></script>
   <script src="./assets/js/periapsis.js?v=20261119-shortcuts" defer></script>
   <script src="./assets/js/portfolio.js?v=20261119-shortcuts" defer></script>
-  <script src="./assets/js/extras.js?v=20261119-lang" defer></script>
+  <script src="./assets/js/stockholm.js" defer></script>
+  <script src="./assets/js/extras.js?v=20261212" defer></script>
+  <script src="./assets/js/run.js" defer></script>
 </body>
 </html>

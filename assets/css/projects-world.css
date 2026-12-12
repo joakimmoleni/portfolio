@@ -138,3 +138,42 @@
   .project-copy p, .project-outcome p { font-size: 11pt; }
   .flow-node { border: 1px solid #aaa; padding: 10px; }
 }
+
+@media screen {
+  .projects-stage { --panel-muted: #42545d; }
+  .project-bar h1 { display: flex; align-items: center; gap: 12px; }
+  .project-bar h1::before { content: ''; display: inline-block; width: 20px; height: 14px; transform: skew(-22deg); background: repeating-linear-gradient(90deg,currentColor 0 4px,transparent 4px 7px); }
+  .project-bar span, .project-category, .project-list-label { font-size: 12px; letter-spacing: .05em; }
+  .project-list-label, .project-list-bottom, .project-list small { color: #b0c2c9; }
+  .project-list small { font-size: 12px; }
+  .project-list a:hover { background-color: #465761; }
+  .project-list a[aria-current=true] { background-color: #423e32; box-shadow: inset 4px 0 #f6bf55; color: #ffda84; }
+  .project-list a[aria-current=true] small { color: #f4e3bf; }
+  .project-id { opacity: 1; font-size: 12px; }
+  .project-lead, .project-copy p, .project-outcome p { font-size: 15px; line-height: 1.65; }
+  .project-copy h3, .project-outcome h3 { font-size: 12px; }
+  .project-heading h2 { font-size: 2rem; }
+  .project-preview::before, .project-preview::after { content: ''; position: absolute; width: 11px; height: 11px; border: 2px solid currentColor; }
+  .project-preview::before { top: -1px; left: -1px; border-right: 0; border-bottom: 0; }
+  .project-preview::after { bottom: -1px; right: -1px; border-top: 0; border-left: 0; }
+  .flow-node { font-size: 13px; overflow-wrap: anywhere; }
+  .flow-node.primary { border-color: #94733d; background: #ffedc5; color: #654516; }
+  .flow-node.primary small { color: #674718; }
+  [data-theme=dark] .flow-node.primary { background: #554630; color: #ffe5ad; }
+  [data-theme=dark] .flow-node.primary small { color: #ffde9e; }
+  .project-link { font-size: 14px; font-weight: 700; }
+  .project-details .page-turn a { font-weight: bold; }
+}
+@media screen and (max-width: 620px) {
+  .project-heading h2 { font-size: 1.65rem; }
+  .project-bar { gap: 7px; padding: 14px 10px; }
+  .project-bar h1 { gap: 8px; }
+  .project-bar span { font-size: 10px; letter-spacing: 0; }
+  .project-list a { padding: 12px 10px; gap: 5px; }
+  .project-list a[aria-current=true]::after, .project-list small { display: none; }
+  .project-id { font-size: 10px; }
+  .project-name { font-size: 13px; }
+  .project-list a:last-of-type { min-height: 44px; }
+  .project-category { display: block; font-size: 10px; white-space: normal; margin: 0; }
+  .project-details { padding: 18px 14px; }
+}
