@@ -69,12 +69,12 @@
   window.addEventListener('portfolio-score', ({detail: {game, value, formatted}}) => {
     if (game !== 'space' && game !== 'rally') return;
     if (game === 'rally') {
-      const previous = Number(read('moleni-best-lap'));
+      const previous = Number(read('moleni-best-lap-v2'));
       if (!previous || value < previous) {
-        save('moleni-best-lap', String(value));
-        save('moleni-best-lap-label', formatted);
+        save('moleni-best-lap-v2', String(value));
+        save('moleni-best-lap-label-v2', formatted);
       }
-    } else memory.set('moleni-periapsis-best', String(Math.max(value, Number(read('moleni-periapsis-best')) || 0)));
+    } else memory.set('moleni-periapsis-best-v2', String(Math.max(value, Number(read('moleni-periapsis-best-v2')) || 0)));
     award(game);
   });
 
@@ -110,8 +110,16 @@
       <div class="prize"><p data-en="Find five to unlock the Midnight desktop.">Hitta fem för att låsa upp skrivbordet Midnatt.</p>
         <button class="system-button" hidden></button></div>`);
     const [lap, score] = panel.querySelectorAll('.personal-bests strong');
-    lap.textContent = (read('moleni-best-lap-label') || '—').replace(/[.,]/,choose(',','.'));
-    score.textContent = read('moleni-periapsis-best') || '—';
+    lap.textContent = (read('moleni-best-lap-label-v2') || '—').replace(/[.,]/,choose(',','.'));
+    score.textContent = read('moleni-periapsis-best-v2') || '—';
+    const oldLap = read('moleni-best-lap-label'), oldScore = read('moleni-periapsis-best');
+    if (oldLap || oldScore) {
+      const archive = document.createElement('p');
+      archive.className = 'record-summary';
+      archive.textContent = choose('Säsong 1','Season 1') + ' · Spökvarvet ' +
+        (oldLap || '—').replace(/[.,]/,choose(',','.')) + ' · Periapsis ' + (oldScore || '—');
+      panel.querySelector('.personal-bests').after(archive);
+    }
     for (const [key, sv, en, hint, english] of secrets) {
       const row = document.createElement('li');
       row.classList.toggle('found',found(key));

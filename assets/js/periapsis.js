@@ -12,7 +12,7 @@
   }));
   let s=Periapsis.flight(), mode='ready', frame, last=null, carry=0, pointer=null;
   let best = 0;
-  try { best = Math.max(0,Number(localStorage.getItem('moleni-periapsis-best')) || 0); } catch {}
+  try { best = Math.max(0,Number(localStorage.getItem('moleni-periapsis-best-v2')) || 0); } catch {}
   const board = ArcadeScores.mount(byId('scores'), 'space', value => value.toLocaleString(PortfolioLanguage.choose('sv-SE', 'en-GB')) + PortfolioLanguage.choose(' p', ' pts'));
   let steps = [];
   const box=(c,color,x,y,w,h)=>{ c.fillStyle=color; c.fillRect(Math.round(x),Math.round(y),w,h); };
@@ -53,7 +53,8 @@
     }
     box(c,'#555670',-21,-5,45,10); box(c,'#988998',-21,-5,33,2);
     box(c,'#30283a',-25,-4,22,8);
-    box(c,t%96>72?'#ffd77b':'#dd6950',-25,-3,18,6);
+    const charge=Periapsis.untilSalvo(t);
+    box(c,charge>0 && charge<=23?'#ffd77b':'#dd6950',-25,-3,18,6);
     box(c,'#fff1b0',-24,-1,10,2); box(c,'#e4bda0',11,-2,13,4);
     c.restore();
   }
@@ -88,16 +89,35 @@
     }
   }
   const weaponNames = ['Pulse', 'Twin laser', 'Prism', 'Homing missile', 'Missile salvo'];
-  const sectorNames = ['Outer Ring', 'The Narrows', 'Shipyard'];
+  const sectorNames = ['Outer Ring', 'The Narrows', 'Crossfire', 'Shipyard'];
+  function laneWarning({y,ticks}) {
+    const active=ticks<=0;
+    box(ctx,active?'#ba342b':'#f55a4129',0,y-11,384,23);
+    if (active) {
+      box(ctx,'#ffb051',0,y-6,384,13);
+      box(ctx,'#fff5cd',0,y-2,384,5);
+    } else {
+      const remaining=Math.ceil(192*ticks/Periapsis.warningTicks);
+      for (const edge of [y-11,y+11]) {
+        for (let x=0;x<384;x+=12) box(ctx,'#ff975f',x,edge,7,1);
+        box(ctx,'#ffe9a7',0,edge,192-remaining,2);
+        box(ctx,'#ffe9a7',192+remaining,edge,192-remaining,2);
+      }
+      for (let x=8;x<384;x+=36) {
+        for (let i=0;i<5;i++) box(ctx,'#ff966a',x+i,y-4+i,2,9-2*i);
+      }
+    }
+  }
   function paint() {
     ctx.imageSmoothingEnabled=false;
     field(ctx,384,192,s.tick);
+    if (s.beam) laneWarning(s.beam);
     for (const e of s.enemies) {
       if(e.boss) {
         boss(ctx,e.x,e.y,e.age);
         box(ctx,'#4d3c42',e.x-23,e.y-25,46,2);
-        box(ctx,'#eeb691',e.x-23,e.y-25,Math.ceil(e.hp/Periapsis.bossHull*46),2);
-      } else drone(ctx,e.x,e.y,e.carrier,s.tick,e.gunner && e.age>=92 && e.age<115);
+        box(ctx,e.enraged?'#ff785f':'#eeb691',e.x-23,e.y-25,Math.ceil(e.hp/Periapsis.bossHull*46),2);
+      } else drone(ctx,e.x,e.y,e.carrier,s.tick,e.shot && e.age>=e.shot-23 && e.age<e.shot);
     }
     for (const b of s.bolts) {
       if (b.rocket) {
@@ -114,6 +134,12 @@
     }
     for (const b of s.hostile) { box(ctx,'#ef7754',b.x-2,b.y-2,5,5); box(ctx,'#ffecae',b.x-1,b.y-1,3,3); }
     for (const cell of s.cells) {
+      if (cell.x>=Periapsis.chargedEdge) {
+        for (const side of [-1,1]) {
+          box(ctx,'#ffce57',cell.x+side*7,cell.y-5,1,11);
+          box(ctx,'#fff197',cell.x-5,cell.y+side*7,11,1);
+        }
+      }
       box(ctx,'#92ead2',cell.x-4,cell.y-4,9,9); box(ctx,'#173f44',cell.x-3,cell.y-3,7,7);
       box(ctx,'#d0ffdb',cell.x,cell.y-2,1,5); box(ctx,'#d0ffdb',cell.x-2,cell.y,5,1);
     }
@@ -123,9 +149,16 @@
     }
     fighter(ctx,s.x,s.y);
     for (const p of s.sparks) box(ctx,p.color,p.x,p.y,p.life>10?2:1,1);
+    if (s.pickup) {
+      const {x,y,value,life}=s.pickup;
+      ctx.fillStyle='#ffdf77'; ctx.font='bold 10px monospace';
+      ctx.fillText('+'+value,Math.min(354,Math.round(x)-10),Math.max(10,Math.round(y)+(y<38?32:-27)+Math.floor(life/4)));
+    }
     const weapon = Periapsis.weapons[s.weapon], next = Periapsis.weapons[s.weapon+1];
     const charge = next ? ' · '+(s.collected-weapon.cells)+'/'+(next.cells-weapon.cells) : '';
-    const sector = (s.sector+1)+' / '+Periapsis.sectors.length+' · '+PortfolioLanguage.choose(Periapsis.sectors[s.sector], sectorNames[s.sector]);
+    const flagship = s.enemies.find(e=>e.boss);
+    const sector = flagship ? PortfolioLanguage.choose('Flaggskepp', 'Flagship') + (flagship.enraged?' II':' I') :
+      (s.sector+1)+' / '+Periapsis.sectors.length+' · '+PortfolioLanguage.choose(Periapsis.sectors[s.sector], sectorNames[s.sector]);
     const values={score:s.score+' · ×'+Periapsis.multiplier(s),hull:s.hull+' / 3',laser:PortfolioLanguage.choose(weapon.name, weaponNames[s.weapon])+charge,sector};
     for(const [name,value] of Object.entries(values)) {
       const node=byId(name); if(node.textContent!==String(value)) node.textContent=value;
@@ -160,11 +193,11 @@
     if(s.result) {
       mode='finished';
       best=Math.max(best,s.score);
-      try { localStorage.setItem('moleni-periapsis-best',String(best)); } catch {}
+      try { localStorage.setItem('moleni-periapsis-best-v2',String(best)); } catch {}
       board.finish(s.score,steps);
       const title = s.result === 'won' ? ['Varvet är fritt', 'Shipyard clear'] :
         s.result === 'escaped' ? ['Flaggskeppet kom undan', 'The flagship got away'] : ['Skrovet gav upp', 'Hull lost'];
-      prompt(title, [s.score + ' poäng · Personbästa ' + best, s.score + ' points · Personal best ' + best], ['Flyg igen', 'Fly again']);
+      prompt(title, [s.score + ' poäng · Bästa ' + best + ' · Celler ' + s.collected, s.score + ' points · Best ' + best + ' · Cells ' + s.collected], ['Flyg igen', 'Fly again']);
     } else frame=requestAnimationFrame(loop);
   }
   function open() {
@@ -193,7 +226,7 @@
   panel.addEventListener('close',()=>{
     hold(); mode='ready'; s=Periapsis.flight();
     prompt(['Redo för start', 'Ready for take-off'],
-      ['Plocka celler från de guldfärgade skeppen för att uppgradera vapnet.', 'Collect cells from the gold ships to upgrade your weapon.'], ['Flyg', 'Fly']);
+      ['Guldskepp släpper vapenceller. Ta dem med gul ram för extra poäng.', 'Gold ships drop weapon cells. Catch them with a gold rim for extra points.'], ['Flyg', 'Fly']);
     paint();
   });
   panel.addEventListener('keydown',e=>{

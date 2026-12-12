@@ -32,25 +32,48 @@ const ArcadeScores = (() => {
     const list=panel.querySelector('ol'), status=panel.querySelector('[role="status"]');
     const refresh=panel.querySelector('[data-refresh]'), submit=form.querySelector('button');
     let pending=null, loading=0, saving=false;
-    let currentEntries = [];
+    const archive=panel.querySelector('[data-archive]');
+    const endpoint=api+'v2/'+game;
+    let currentEntries = [], previousEntries = [];
     const message = (sv, en) => PortfolioLanguage.text(status, sv, en);
-    function render(entries) {
-      currentEntries = entries;
-      list.replaceChildren();
+    function render(entries, target=list) {
+      if (target===previousList) previousEntries=entries;
+      else currentEntries=entries;
+      target.replaceChildren();
       for(const entry of entries) {
         const row=document.createElement('li');
         const label=document.createElement('strong'), score=document.createElement('span');
         label.textContent=entry.name; score.textContent=format(entry.value);
-        row.append(label,score); list.append(row);
+        row.append(label,score); target.append(row);
       }
     }
-    window.addEventListener('portfolio-language', () => render(currentEntries));
+    const previousList=archive.querySelector('ol');
+    window.addEventListener('portfolio-language', () => {
+      render(currentEntries);
+      render(previousEntries,previousList);
+    });
+    let loadingArchive=false;
+    archive.addEventListener('toggle',async()=>{
+      if (!archive.open || loadingArchive) return;
+      const note=archive.querySelector('[role="status"]');
+      loadingArchive=true;
+      PortfolioLanguage.text(note,'Hämtar…','Loading…');
+      try {
+        const response=await fetch(api+game,{signal:AbortSignal.timeout(7000)});
+        if (!response.ok) throw Error();
+        const {entries}=await response.json();
+        render(entries,previousList);
+        PortfolioLanguage.text(note,entries.length?'':'Inga resultat.',entries.length?'':'No scores.');
+      } catch {
+        PortfolioLanguage.text(note,'Kunde inte hämta säsong 1.','Could not load season 1.');
+      } finally { loadingArchive=false; }
+    });
     async function load() {
       if(saving) return;
       const seq=++loading;
       message('Hämtar topplistan…', 'Loading scores…');
       try {
-        const response=await fetch(api+game,{signal:AbortSignal.timeout(7000)});
+        const response=await fetch(endpoint,{signal:AbortSignal.timeout(7000)});
         if(!response.ok) throw Error();
         const {entries}=await response.json();
         if(seq!==loading) return;
@@ -69,7 +92,7 @@ const ArcadeScores = (() => {
       loading++; saving=true; submit.disabled=true;
       message('Sparar resultatet…', 'Saving your score…');
       try {
-        const response=await fetch(api+game,{method:'POST',headers:{'Content-Type':'application/json'},
+        const response=await fetch(endpoint,{method:'POST',headers:{'Content-Type':'application/json'},
           body:JSON.stringify({...run,name:input.value.trim().toUpperCase()}),signal:AbortSignal.timeout(12000)});
         const data=await response.json();
         if(run!==pending) return;
@@ -88,7 +111,7 @@ const ArcadeScores = (() => {
     });
     return {
       visible(show) { panel.hidden=!show; },
-      start() { pending=null; form.hidden=true; panel.open=false; panel.hidden=true; loading++; },
+      start() { pending=null; form.hidden=true; archive.open=false; panel.open=false; panel.hidden=true; loading++; },
       finish(value,steps) {
         window.dispatchEvent(new CustomEvent('portfolio-score', {detail:{game, value, formatted:format(value)}}));
         pending={id:runId(),value,steps};

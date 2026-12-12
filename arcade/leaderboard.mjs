@@ -3,7 +3,7 @@ const blocked = new Set('ASS CUM FAG FIT FAN FCK FUK FUX HOR KKK KUK KYS NAZ NGR
 const limit = 10;
 export function replay(game, steps, engines) {
   const driving = game === 'rally';
-  const state = driving ? engines.rally.newLap() : engines.space.flight();
+  const state = driving ? engines.rally.newLap() : engines.space.flight(false);
   const maxTicks = driving ? 6000 : 18000;
   let ticks = 0;
   if (!Array.isArray(steps) || !steps.length || steps.length>maxTicks) return null;
@@ -27,9 +27,11 @@ export function replay(game, steps, engines) {
   return state.result ? state.score : null;
 }
 
-export async function leaderboard(request, db, engines) {
+export async function leaderboard(request, db, engines, legacy) {
   const url = new URL(request.url);
-  const game = url.pathname.match(/^\/api\/scores\/(space|rally)$/)?.[1];
+  const route = url.pathname.match(/^\/api\/scores\/(v2\/)?(space|rally)$/);
+  const game = route?.[2];
+  const board = route?.[1] ? game+'-v2' : game;
   const headers = {'Access-Control-Allow-Origin':'*','Access-Control-Allow-Headers':'Content-Type',
     'Access-Control-Allow-Methods':'GET, POST, OPTIONS','Cache-Control':'no-store'};
   const reply = (body,status=200) => Response.json(body,{status,headers});
@@ -37,7 +39,7 @@ export async function leaderboard(request, db, engines) {
   if (request.method==='OPTIONS') return new Response(null,{status:204,headers});
   const order = game==='rally' ? 'ASC' : 'DESC';
   const ranking = 'SELECT id, name, value FROM scores WHERE game=? ORDER BY value '+order+', created ASC, id ASC LIMIT '+limit;
-  if (request.method==='GET') return reply({entries:await db.all(ranking,game)});
+  if (request.method==='GET') return reply({entries:await db.all(ranking,board)});
   if (request.method!=='POST') return reply({error:'Ogiltig metod.'},405);
   if (!request.headers.get('content-type')?.startsWith('application/json')) return reply({error:'JSON krävs.'},415);
   const maxBytes = 240000;
@@ -59,10 +61,12 @@ export async function leaderboard(request, db, engines) {
   const name=data.name.toLocaleUpperCase('sv-SE');
   if (!/^[A-ZÅÄÖ]{3}$/.test(name) || blocked.has(name)) return reply({error:'Välj andra initialer.'},400);
   if (typeof data.id!=='string' || !/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/.test(data.id)) return reply({error:'Ogiltig omgång.'},400);
-  const value=replay(game,data.steps,engines);
+  const rules = route[1] ? engines : legacy;
+  if (!rules) return reply({error:'Säsongen är avslutad.'},410);
+  const value=replay(game,data.steps,rules);
   if (value===null || value!==data.value) return reply({error:'Resultatet kunde inte verifieras.'},422);
   await db.save(
-    ['INSERT INTO scores(id,game,name,value,created) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING',data.id,game,name,value,Date.now()],
-    ['DELETE FROM scores WHERE game=? AND id NOT IN (SELECT id FROM scores WHERE game=? ORDER BY value '+order+', created ASC, id ASC LIMIT '+limit+')',game,game]);
-  return reply({entries:await db.all(ranking,game)});
+    ['INSERT INTO scores(id,game,name,value,created) VALUES(?,?,?,?,?) ON CONFLICT DO NOTHING',data.id,board,name,value,Date.now()],
+    ['DELETE FROM scores WHERE game=? AND id NOT IN (SELECT id FROM scores WHERE game=? ORDER BY value '+order+', created ASC, id ASC LIMIT '+limit+')',board,board]);
+  return reply({entries:await db.all(ranking,board)});
 }
