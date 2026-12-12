@@ -6,12 +6,12 @@ A personal Windows 2000 desktop, with a few places to explore. Plain HTML, CSS a
 
 - `index.html`: a compact Windows 2000 desktop with a short introduction and four clear routes into the portfolio.
 - `resume.html`: a mainframe-inspired CV with three perspectives on the same career, Swedish/English, clickable terminal panels and ordinary print/PDF output.
-- `about.html`: a reading journal with four linked chapters in an open book.
-- `projects.html`: five selected works in a game-inspired selector, with project details and flow diagrams.
-- `contact.html`: a Lunarstorm-inspired profile, using the personal nickname `exposure_`.
+- `about.html`: a reading journal with four illustrated chapters and a hidden loose page.
+- `projects.html`: five selected works in a game-inspired selector, plus two interactive, explicitly fictional debugging examples.
+- `contact.html`: a Lunarstorm-inspired profile, using the personal nickname `exposure_` and three pixel skies.
 - Start → Program: a completely silent Winamp toy, a local mIRC bot and a temporary editable Notepad. They do not connect to chat servers or load music.
 
-Winamp has a scrollable 16-track nostalgia playlist spanning dance, nu metal and classic rock, starting with Freestyler, Wait and Bleed, Detroit Rock City, 9 PM and Black Dog. Titles and a visual playback clock are the whole demo; there are no audio files. Selecting a playlist track starts its clock; Play/Pause, Stop, seeking and compact mode share the same playback state. Try `/whois exposure_` for the local nickname entry. There are also a few Easter eggs: `/join #exposure_` opens a hidden local channel (return with `/join #lobby`); slapping the bot three times costs you the trout for the current page session; and `how much is the fish?` selects Scooter in Winamp. `/np` reports that selection, and `/winamp` opens the player. The hidden channel's delayed greeting is cancelled when leaving, minimizing or closing it. Track 7 appears as `Track07.mp3`; selecting it reveals a Spårinformation disclosure with Unknown artist/album, Other genre and a comment pointing to the hidden channel.
+Winamp has a scrollable 16-track nostalgia playlist spanning dance, nu metal and classic rock, starting with Freestyler, Wait and Bleed, Detroit Rock City, 9 PM and Black Dog. Titles and a visual playback clock are the whole demo; there are no audio files. Selecting a playlist track starts its clock; Play/Pause, Stop, seeking and compact mode share the same playback state. Try `/whois exposure_` for the local nickname entry. There are also a few Easter eggs: `/join #exposure_` opens a hidden local channel (return with `/join #lobby`); slapping the bot three times costs you the trout for the current chat session; and `how much is the fish?` selects Scooter in Winamp. `/np` reports that selection, and `/winamp` opens the player. The hidden channel's delayed greeting is cancelled when leaving, minimizing or closing it. Track 7 appears as `Track07.mp3`; selecting it reveals a Spårinformation disclosure with Unknown artist/album, Other genre and a comment pointing to the hidden channel.
 
 All five main programs share the same desktop shortcuts, Start menu, taskbar, theme control, language switch and system dialog. Theme and extras live in Start. The CV toolbar has the print control. Each main program has its own URL. Ordinary links and browser history keep navigation predictable; closing a program returns to the desktop. The original homepage anchor IDs and resume variant URLs remain valid. The home overview and personal pages remain readable without JavaScript.
 
@@ -31,6 +31,11 @@ Periapsis is a horizontal pixel shooter. Fly through three sectors of eight form
 
 
 ## Shortcuts and secrets
+
+- Minimise or maximise the main window from the title bar. Restore it from the taskbar. Click the Stockholm clock to browse the calendar. The city follows the local season in Stockholm, with an optional season picker and illustrated weather. No weather service or visitor location is used.
+- Open tools follow you between the five pages in the same tab. Session storage carries window positions, Winamp playback, an open mIRC conversation and draft, and the Notepad text. Games stay on their own page.
+- Try the red bookmark in the journal. Pick up the disk and type or tap `MOUNT` in the CV to debug a fictional COBOL counter. Try the Recycle Bin for a simulated crash. The status bar on each page links to an implementation note and source.
+- Personal bests and eight discoveries are local to the browser. Five discoveries unlock a reversible Midnight wallpaper. With storage blocked, progress may reset on navigation. The journal link can still carry the disk to the CV.
 
 - Click Stockholm to switch the whole desktop between day and night. Three switches summon a visitor from Periapsis. Try its hint in Winamp.
 - Start → Run (Alt+K) filters the existing pages and programs. Arrow keys move through the results. Enter opens the first match or the focused button. Run only invokes local controls, never arbitrary URLs, files or shell commands.

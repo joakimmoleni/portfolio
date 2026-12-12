@@ -17,7 +17,6 @@
 .book-left { padding:35px 27px 25px;position:relative;background:linear-gradient(90deg,#e4d8b9,#f2e9d3 14%,#eee3c6 83%,#c8b992);border-right:1px solid #74634650;display:flex;flex-direction:column }
 .book-left:after { content:"";position:absolute;top:0;bottom:0;right:7px;border-right:1px solid #fff6 }
 .book-heading { font:italic 34px Georgia,'Times New Roman',serif;color:#443b2c;letter-spacing:-.05em;margin:9px 0 23px }
-.book-mark { width:40px;height:40px;color:#8b7242;margin-bottom:10px }
 .book-tabs { display:flex;flex-direction:column;gap:5px;margin:0 -10px }
 .book-tabs a { display:flex;align-items:center;gap:15px;background:none;border:1px solid transparent;border-radius:2px;padding:11px 10px;text-align:left;font:15px Georgia,serif;color:#5b5140 }
 .book-tabs .chapter-number { font:10px 'Courier New',monospace;color:#938266 }
@@ -48,7 +47,7 @@
 .journal-stage { padding:21px 13px 27px;min-height:0 }
 .book { grid-template-columns:1fr;border-width:6px;min-height:0 }
 .book-left { padding:17px 18px 13px;border-right:0;border-bottom:1px solid #baaa85;background:linear-gradient(90deg,#e6dbbd,#f2e8cf) }
-.book-left:after,.book-mark,.book-author,.book-signature { display:none }
+.book-left:after,.book-author,.book-signature { display:none }
 .book-tabs { margin:0;display:grid;grid-template-columns:1fr 1fr;gap:3px }
 .book-tabs a { padding:9px 6px;font-size:12px }
 .book-tabs .chapter-number { font-size:9px }
@@ -87,7 +86,7 @@
 }
 @media print {
   .book, .book-left, .book-page, .chapter { display: block; background: white; border: 0; padding: 0; box-shadow: none; min-height: 0; }
-  .book::before, .book::after, .book-left::after, .book-mark, .book-signature, .page-running, .page-footer, .journal-actions { display: none; }
+  .book::before, .book::after, .book-left::after, .book-art, .book-ribbon, #mellan-bladen, .book-signature, .page-running, .page-footer, .journal-actions { display: none; }
   .book-heading { position: static; width: auto; height: auto; clip-path: none; margin: 0 0 20px; }
   .chapter { padding: 12px 0; break-inside: avoid; }
   .chapter > p { max-width: none; font-size: 11pt; line-height: 1.5; }
@@ -95,11 +94,27 @@
 
 /* A bound journal, with a woven ribbon and an illuminated initial. */
 @media screen {
-  .book-page::before {
-    content: ''; position: absolute; top: -5px; right: 7%; width: 23px; height: 54px;
-    background: #8d342b; border-inline: 3px double #dda76a;
-    clip-path: polygon(0 0,100% 0,100% 100%,50% 77%,0 100%);
+  .book-art {
+    width: 100%; max-width: 230px; height: auto; margin: -4px auto 24px;
+    color: #583821; --wash: #cb802732; transform: rotate(-2deg);
   }
+  .book-ribbon {
+    position: absolute; z-index: 1; top: -6px; right: 6%; width: 46px; text-align: center;
+    filter: drop-shadow(2px 3px 1px #32180945);
+  }
+  .book-ribbon svg { display: block; width: 32px; height: 68px; margin: auto; transition: transform .18s ease; transform-origin: top; }
+  .book-ribbon:is(:hover,:focus-visible) svg { transform: scaleY(1.2); }
+  .loose-disk {
+    display: grid; justify-items: center; gap: 12px; align-self: center; margin: 8px 0;
+    padding: 8px 16px; border: 0; background: none; font: italic 17px Georgia, serif;
+  }
+  .loose-disk svg { width: 106px; height: 108px; filter: drop-shadow(3px 5px 2px #32180955); transform: rotate(-8deg); transition: transform .18s; }
+  .loose-disk:is(:hover,:focus-visible) svg { transform: rotate(0) translateY(-4px); }
+  .loose-disk[aria-disabled] { cursor: default; }
+  .loose-disk[aria-disabled] svg { display: none; }
+  [data-mount-hint] { text-align: center; border: 1px dashed currentColor; padding: 16px; }
+  [data-mount-hint] p { margin: auto; }
+  [data-theme=dark] .book-art { color: #efcf97; --wash: #ba703c4a; }
   .page-running { color: #74613f; padding-right: 12%; }
   .chapter h2 { font-size: clamp(1.75rem,3.2vw,2.4rem); color: #573622; }
   .chapter > p:first-of-type::first-letter { float: left; font: 3.45em/.88 Georgia,serif; color: #85372e; margin: .09em .09em 0 0; }
@@ -114,13 +129,25 @@
   [data-theme=dark] .book-page { color: #eaddbf; background: linear-gradient(90deg,#211912,#382f26 9%,#362c23 92%,#2c221c); }
   [data-theme=dark] .book-left { background: linear-gradient(90deg,#32281e,#3d3326 75%,#211912); }
   [data-theme=dark] .book :is(.book-heading,.chapter h2,.book-tabs a,.journal-link,.page-turn) { color: #ffe4ab; }
-  [data-theme=dark] .book :is(.page-running,.page-footer,.chapter-number,.book-author,.book-signature,.book-mark) { color: #ddc492; }
+  [data-theme=dark] .book :is(.page-running,.page-footer,.chapter-number,.book-author,.book-signature) { color: #ddc492; }
   [data-theme=dark] .chapter > p:first-of-type::first-letter { color: #f9ac83; }
   [data-theme=dark] .book-tabs a[aria-current=true] { background: #634031; box-shadow: inset 3px 0 #eab279; }
+  [data-theme=dark] .book-tabs a[aria-current=true] .chapter-number { color: #ffe4ab; }
   [data-theme=dark] .journal-stage { --world-focus: #ffd68d; }
 }
 @media screen and (max-width: 620px) {
-  .book-page::before { width: 17px; height: 39px; top: -1px; }
+  .book-ribbon { right: 4%; top: -2px; }
+  .book-ribbon svg { width: 24px; height: 51px; }
+  .book-left { display: grid; grid-template-columns: minmax(0, 25%) minmax(0, 1fr); align-items: center; padding: 10px 8px; gap: 4px; }
+  .book-art { margin: 0; }
+  .book-tabs { grid-template-columns: minmax(0,1fr) minmax(0,1.3fr); }
   .book-tabs a { padding-inline: 5px; gap: 4px; }
   .book-tabs .chapter-number { font-size: 10px; }
+}
+@media (max-width: 390px) {
+  .book-tabs a { font-size: 12px; padding: 6px 2px; }
+  .book-tabs .chapter-number { flex-basis: 2ch; }
+}
+@media print {
+  .book #mellan-bladen[data-world-panel] { display: none !important; }
 }

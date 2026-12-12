@@ -94,7 +94,7 @@
       <header class="titlebar extras-titlebar"><h2 id="extras-notepad-title">${programIcon('notepad')}<span data-en="todo.txt — Notepad">todo.txt — Anteckningar</span></h2><button type="button" class="title-button extras-title-button" data-window-minimize aria-label="Minimera Anteckningar" data-en-aria-label="Minimise Notepad" title="Minimera" data-en-title="Minimise">${controlIcon('minimize')}</button><button type="button" class="title-button extras-title-button" data-extra-close="notepad" aria-label="Stäng Anteckningar" data-en-aria-label="Close Notepad">${controlIcon('close')}</button></header>
       <p id="extras-notepad-description" class="extras-dialog-note" data-en="Scratchpad">Tillfälliga anteckningar</p>
       <label class="extras-progress-label" for="extras-notepad-text" data-en="Your note">Din anteckning</label>
-      <textarea id="extras-notepad-text" maxlength="12000" spellcheck="false" autofocus></textarea>
+      <textarea id="extras-notepad-text" autocomplete="off" maxlength="12000" spellcheck="false" autofocus></textarea>
       <p class="extras-notepad-status" role="status" data-en="Saved in this tab. Only you can see it.">Sparas i den här fliken. Skickas ingenstans.</p>
     </dialog>`;
   PortfolioLanguage.render(markup);
@@ -109,7 +109,7 @@
   for (const [name, panel] of Object.entries(panels)) {
     window.DesktopWindows.register(panel, {
       title: names[name], englishTitle: name === 'notepad' ? 'Notepad' : names[name], icon: './assets/images/' + name + '-icon.svg',
-      restore: () => openExtra(name),
+      remember: true, restore: () => openExtra(name),
       minimize: () => {
         if (name === 'mirc') clearTimeout(channelGreeting);
         markOpen(name, false);
@@ -179,8 +179,8 @@
     if (panel instanceof HTMLDialogElement) {
       if (!panel.open) panel.show();
       panel.querySelector('[autofocus]')?.focus({ preventScroll: true });
+      if (name === 'mirc') log.scrollTop = log.scrollHeight;
     } else {
-      panel.hidden = false;
       const playControl = panel.classList.contains('is-compact') ? '[data-player-shade-play]' : '[data-player-play]';
       panel.querySelector(playControl).focus({ preventScroll: true });
     }
@@ -337,7 +337,6 @@
     drawPlayer();
     drawCompactLabel(player.classList.contains('is-compact'));
   });
-  window.addEventListener('pagehide', stopPlayer);
 
   const log = mirc.querySelector('.extras-chat-log');
   const chatInput = document.getElementById('extras-chat-input');
@@ -362,25 +361,28 @@
     chatInput.value = historyIndex === chatHistory.length ? chatDraft : chatHistory[historyIndex];
     chatInput.setSelectionRange(chatInput.value.length, chatInput.value.length);
   });
-  function addLine(text, kind = 'system', english = text) {
+  function addLine(text, kind = 'system', english = text, scroll = true) {
     const line = document.createElement('p');
     line.className = `extras-chat-${kind}`;
     PortfolioLanguage.text(line, text, english);
     log.append(line);
     while (log.children.length > 80) log.firstElementChild.remove();
-    log.scrollTop = log.scrollHeight;
+    if (scroll) log.scrollTop = log.scrollHeight;
   }
   function bot(text, english) { addLine(`<bot> ${text}`, 'bot', `<bot> ${english}`); }
+  function showChannel(nextChannel) {
+    channel = nextChannel;
+    mirc.querySelector('[data-chat-title]').textContent = `mIRC — ${channel}`;
+    mirc.querySelector('[data-chat-channel]').textContent = channel;
+    mirc.querySelector('[data-chat-host]').hidden = channel !== '#exposure_';
+  }
   function joinChannel(nextChannel) {
     if (nextChannel === channel) {
       bot(`Du är redan i ${channel}.`, `You’re already in ${channel}.`);
       return;
     }
     clearTimeout(channelGreeting);
-    channel = nextChannel;
-    mirc.querySelector('[data-chat-title]').textContent = `mIRC — ${channel}`;
-    mirc.querySelector('[data-chat-channel]').textContent = channel;
-    mirc.querySelector('[data-chat-host]').hidden = channel !== '#exposure_';
+    showChannel(nextChannel);
     log.replaceChildren();
     addLine(`*** Du har anslutit till ${channel}.`, 'system', `*** You’ve joined ${channel}.`);
     if (channel === '#exposure_') {
@@ -394,8 +396,7 @@
       addLine('*** Skriv /help för kommandon.', 'system', '*** Type /help for commands.');
     }
   }
-  addLine('*** Du har anslutit till #lobby.', 'system', '*** You’ve joined #lobby.');
-  addLine('*** Skriv /help för kommandon.', 'system', '*** Type /help for commands.');
+
   mirc.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
     const message = chatInput.value.trim();
@@ -408,6 +409,8 @@
     const command = message.split(/\s+/)[0].toLowerCase();
     const argument = message.slice(command.length).trim();
     if (command === '/clear') {
+      chatHistory.length = 0;
+      historyIndex = 0;
       log.replaceChildren();
       addLine('*** Rensat.', 'system', '*** Cleared.');
     } else if (command === '/help') {
@@ -466,11 +469,87 @@
     }
   }
   loadNote();
-  window.addEventListener('pageshow', event => {
-    if (event.persisted) loadNote();
-  });
+
   note.addEventListener('input', () => {
     try { sessionStorage.setItem(noteKey, note.value); }
     catch { PortfolioLanguage.text(noteStatus, 'Finns i minnet tills du lämnar sidan. Skickas ingenstans.', 'Kept in memory until you leave this page. Only you can see it.'); }
+  });
+
+  // A tab-local handoff between documents, consumed on arrival. Never persist a
+  // closed chat or turn messages into HTML. Timers belong to one page only.
+  const sessionKey = 'moleni-desktop-v1';
+  window.addEventListener('pagehide', () => {
+    if (playing) tick();
+    const windows = window.DesktopWindows.snapshot();
+    const music = { track, position, playing, compact: player.classList.contains('is-compact'), info: trackInfo.open };
+    const chat = windows[mirc.id] && {
+      channel, draft: chatInput.value, history: chatHistory, botSlaps,
+      lines: Array.from(log.children, line => ({
+        kind: line.className.slice('extras-chat-'.length), sv: line.dataset.sv, en: line.dataset.en
+      }))
+    };
+    try {
+      sessionStorage.setItem(sessionKey, JSON.stringify({ windows, music, chat, savedAt: Date.now() }));
+    } catch { /* Optional, like the note. */ }
+    stopPlayer();
+  });
+
+  function resumeSession() {
+    let saved;
+    try {
+      const raw = sessionStorage.getItem(sessionKey);
+      sessionStorage.removeItem?.(sessionKey);
+      saved = JSON.parse(raw);
+    } catch { /* A fresh desktop works with storage disabled. */ }
+    if (saved?.windows && typeof saved.windows === 'object') {
+      window.DesktopWindows.restoreWindows(saved.windows);
+      for (const [name, panel] of Object.entries(panels)) {
+        markOpen(name, !panel.hidden);
+        if (saved.windows[panel.id]) returnFocus.set(name, document.getElementById('startButton'));
+      }
+      const music = saved.music;
+      if (Number.isInteger(music?.track) && tracks[music.track] && Number.isFinite(music.position)) {
+        selectTrack(music.track);
+        const compact = music.compact === true;
+        player.classList.toggle('is-compact', compact);
+        player.querySelector('[data-player-compact]').setAttribute('aria-pressed', String(compact));
+        drawCompactLabel(compact);
+        trackInfo.open = !trackInfo.hidden && music.info === true;
+        const resume = music.playing === true && !!saved.windows[player.id];
+        const elapsed = resume && Number.isFinite(saved.savedAt) ? Math.max(0, Date.now() - saved.savedAt) / 1000 : 0;
+        position = Math.min(tracks[track].duration, Math.max(0, music.position) + elapsed);
+        if (resume && position < tracks[track].duration) togglePlayback();
+        else drawPlayer();
+      }
+    }
+    const chat = mirc.open && saved?.chat;
+    showChannel(chat?.channel === '#exposure_' ? '#exposure_' : '#lobby');
+    log.replaceChildren();
+    chatInput.value = typeof chat?.draft === 'string' ? chat.draft.slice(0, 300) : '';
+    chatDraft = '';
+    chatHistory.length = 0;
+    if (Array.isArray(chat?.history)) {
+      chatHistory.push(...chat.history.slice(-20).filter(line => typeof line === 'string' && line.length <= 300));
+    }
+    historyIndex = chatHistory.length;
+    botSlaps = Number.isInteger(chat?.botSlaps) ? chat.botSlaps : 0;
+    if (Array.isArray(chat?.lines)) {
+      for (const line of chat.lines.slice(-80)) {
+        if (['visitor','system','action','bot'].includes(line?.kind) && typeof line.sv === 'string' && typeof line.en === 'string') {
+          addLine(line.sv.slice(0, 500), line.kind, line.en.slice(0, 500), false);
+        }
+      }
+    }
+    log.scrollTop = log.scrollHeight;
+    if (!log.children.length) {
+      addLine(`*** Du har anslutit till ${channel}.`, 'system', `*** You’ve joined ${channel}.`);
+      addLine('*** Skriv /help för kommandon.', 'system', '*** Type /help for commands.');
+    }
+  }
+  resumeSession();
+  window.addEventListener('pageshow', event => {
+    if (!event.persisted) return;
+    loadNote();
+    resumeSession();
   });
 })();

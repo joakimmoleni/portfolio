@@ -90,6 +90,7 @@ const ArcadeScores = (() => {
       visible(show) { panel.hidden=!show; },
       start() { pending=null; form.hidden=true; panel.open=false; panel.hidden=true; loading++; },
       finish(value,steps) {
+        window.dispatchEvent(new CustomEvent('portfolio-score', {detail:{game, value, formatted:format(value)}}));
         pending={id:runId(),value,steps};
         form.hidden=false; panel.hidden=false;
         if(panel.open) load(); else panel.open=true;

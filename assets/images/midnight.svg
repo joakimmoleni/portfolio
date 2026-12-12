@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 240" preserveAspectRatio="xMidYMax slice" shape-rendering="crispEdges">
+  <defs>
+    <linearGradient id="sky" x2="0" y2="100%">
+      <stop stop-color="#081735"/><stop offset=".52" stop-color="#203364"/><stop offset=".82" stop-color="#934e85"/><stop offset="1" stop-color="#ff965f"/>
+    </linearGradient>
+    <pattern id="stars" width="79" height="65" patternUnits="userSpaceOnUse">
+      <path fill="#c6d9fc" d="M7 4h1v1H7zm29 14h1v1h-1zm4 40h1v1h-1zm34-29h1v1h-1zM10 38h1v3h-1zm-1 1h3v1H9z"/>
+    </pattern>
+    <path id="pine" d="M0 0h3v-6h10L7-14h4l-5-8h3l-5-8h3l-5-12-5 12h3l-5 8h3l-5 8h4l-6 8h9Z"/>
+  </defs>
+  <path fill="url(#sky)" d="M0 0h400v240H0z"/><path fill="url(#stars)" d="M0 0h400v194H0z"/>
+  <circle cx="356" cy="50" r="15" fill="#ffefb9"/><circle cx="350" cy="44" r="14" fill="#132449"/>
+  <path fill="#3c3b70" d="M0 163l31 20 24-9 68 25 86-42 105 50 42-35 22 5 22-12v75H0Z"/>
+  <path fill="#151d44" d="M0 177l80 28 58-12 111 19 41-21 25 9 85-22v62H0Z"/>
+  <g fill="#07142d"><path d="M0 207l70 19 180-4 80-4 70-18v40H0Z"/>
+    <use href="#pine" x="6" y="215"/><use href="#pine" x="27" y="230"/><use href="#pine" x="354" y="223"/><use href="#pine" x="376" y="211"/><use href="#pine" x="393" y="222"/></g>
+</svg>

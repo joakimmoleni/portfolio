@@ -1,0 +1,83 @@
+/* Title controls use the same bevels as the other programs. */
+[data-main-minimize]::before, [data-main-maximize]::before {
+  content: '';
+  width: 10px;
+  height: 8px;
+  border: 2px solid currentColor;
+  border-top-width: 3px;
+}
+[data-main-minimize]::before { height: 3px; border: 0; background: currentColor; margin-top: 9px; }
+[data-maximized] [data-main-maximize]::before {
+  width: 7px;
+  height: 5px;
+  margin: 3px 3px 0 0;
+  box-shadow: 2px -2px var(--surface), 4px -4px currentColor;
+}
+@media screen {
+  .desktop[data-maximized]:not([data-minimized]) { display: block; max-width: none; padding: 0 0 calc(46px + env(safe-area-inset-bottom)); }
+  .desktop[data-maximized]:not([data-minimized]) > :is(nav,.desktop-caption),
+  .desktop[data-minimized] > .desktop-caption { display: none; }
+  .desktop[data-maximized] > .window { min-height: calc(100dvh - 46px - env(safe-area-inset-bottom)); display: flex; flex-direction: column; }
+  .desktop[data-maximized] > .window > :is(main,.terminal-screen) { flex: 1; }
+  .desktop[data-maximized] > .window > .statusbar { margin-top: auto; }
+}
+@media screen and (max-width: 650px) {
+  .desktop[data-minimized] .desktop-shortcuts {
+    display: grid;
+    grid-template-columns: repeat(auto-fit,minmax(90px,1fr));
+    gap: 20px 4px;
+  }
+  .desktop[data-maximized] > .window { min-height: calc(100dvh - 55px - env(safe-area-inset-bottom)); }
+  .desktop[data-maximized]:not([data-minimized]) { padding-bottom: calc(55px + env(safe-area-inset-bottom)); }
+}
+@media print {
+  .desktop > .window[hidden] { display: block !important; }
+}
+
+/* Stockholm date and time. The calendar follows the clock in tab order. */
+button.tray { border: 0; background: var(--surface); align-items: center; }
+button.tray:hover, button.tray[aria-expanded="true"] { color: var(--link); text-decoration: underline; }
+.calendar {
+  position: absolute;
+  right: 4px;
+  bottom: 100%;
+  width: min(292px, calc(100% - 8px));
+  max-height: calc(100dvh - 64px - env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.calendar h2 { font-size: .9375rem; }
+.calendar h2::first-letter { text-transform: uppercase; }
+.calendar .title-button::before { content: ''; border-block: 5px solid transparent; border-right: 7px solid currentColor; }
+.calendar .title-button:last-child::before { transform: rotate(180deg); }
+.calendar table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  background: var(--paper);
+  box-shadow: var(--inset);
+  padding: 4px;
+  margin-block: 4px;
+}
+.calendar th { color: var(--muted); font-size: .8125rem; border-bottom: 1px solid var(--line); }
+.calendar td { height: 29px; }
+.calendar td[aria-current] { background: var(--title); color: white; font-weight: bold; outline: 1px solid currentColor; outline-offset: -3px; }
+.calendar .system-button { width: 100%; padding: 6px; font-size: .8125rem; }
+.start-extras [data-extras-menu] { max-height: calc(100dvh - 276px); overflow-y: auto; }
+@media (max-width: 760px) {
+  .taskbar[data-running] .tray { display: flex; flex: none; }
+  .taskbar[data-running] > .task-button { flex: none; }
+  .taskbar[data-running] .tray-city { display: none; }
+  button.tray { min-height: 42px; }
+}
+@media (max-width: 650px), (max-height: 639px) {
+  .start-extras [data-extras-menu] { max-height: none; }
+}
+@media (max-width: 380px) {
+  .taskbar[data-running] .start-button { padding-inline: 7px; }
+  .taskbar[data-running] .start-button svg { display: none; }
+  .extras-player.is-compact .extras-titlebar h2 img { display: none; }
+  .taskbar[data-running] .tray { padding-inline: 4px; }
+  .taskbar[data-running] > .task-button { padding-inline: 5px; }
+}

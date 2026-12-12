@@ -37,8 +37,8 @@
       "description_sv": "Webbapplikationer från dataflöde och integration till gränssnitt och drift."
     }
   ],
-  "profile": "I’m a hands-on software engineer who connects systems, software and the people using it. I like taking an idea all the way to something that works: understanding the problem, making technical decisions, writing the code and taking responsibility for delivery and continued improvement.\n\nI approach architecture as a series of practical decisions: what to build, what to reuse, what to leave out, and how to keep systems adaptable as requirements and technologies change. Security, reliability and usability are part of that work.\n\nMy background spans software engineering, building businesses, technical operations and delivery. What drives me is making technology useful to more people and helping them become more independent.",
-  "profile_sv": "Jag är en praktiskt arbetande systemutvecklare som håller ihop system, kod och människorna som ska använda det. Jag tar gärna en idé hela vägen till något som fungerar: förstår problemet, gör teknikval, skriver koden och tar ansvar för leverans och fortsatt utveckling.\n\nFör mig handlar arkitektur om praktiska vägval: vad vi ska bygga själva, vad vi kan återanvända, vad vi kan välja bort och hur systemen kan anpassas när krav och teknik förändras. Säkerhet, tillförlitlighet och användbarhet hör till arbetet.\n\nMin bakgrund spänner över systemutveckling, företagsbyggen, teknisk drift och leverans. Det som driver mig är att göra tekniken användbar för fler och hjälpa människor att bli mer självständiga.",
+  "profile": "I write code and take responsibility for how systems fit together. I work on mainframes and build tools that help more people understand, change and troubleshoot those systems.\n\nI like to follow a question all the way through. What does the person doing the work need? Which other systems will it affect? What happens if something goes wrong in production? The answers shape what I build, reuse or leave out.\n\nI’ve also helped build businesses, trained colleagues and managed deliveries. That experience shapes the problems I take on and how I bring people along.",
+  "profile_sv": "Jag skriver kod och tar ansvar för hur systemen hänger ihop. Jag jobbar med stordatorer och bygger verktyg som hjälper fler att förstå, ändra och felsöka systemen.\n\nJag vill gärna följa en fråga hela vägen. Vad behöver den som ska göra jobbet? Vilka andra system påverkas? Vad händer när något går fel i drift? Svaren avgör vad jag bygger själv, vad jag återanvänder och vad jag väljer bort.\n\nJag har också byggt upp verksamheter, utbildat kollegor och ansvarat för leveranser. Den erfarenheten påverkar vilka problem jag tar mig an och hur jag får med mig andra.",
   "coreStack": [
     "Software engineering and end-to-end product development",
     "Architecture, technology choices and system dependencies",
@@ -64,18 +64,18 @@
       "years_sv": "Aug 2024 – nu",
       "highlights": [
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
-        "Independently initiate and build developer tooling and platforms, from the first idea and code through technical decisions, delivery and continued development, alongside regular software development.",
+        "Initiated, designed and built a platform that connects system knowledge, developer tools and AI agents. I continue to develop it alongside my mainframe work.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
-        "Build for reusable, up-to-date system knowledge and make AI-assisted work accessible to people with different roles and experience.",
+        "Start with the questions developers and their colleagues need answered. A design requirement is for documentation to keep pace with system changes.",
         "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working."
       ],
       "highlights_sv": [
         "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
-        "Tar självständigt initiativ till och bygger utvecklarverktyg och plattformar, från första idén och koden till teknikval, leverans och fortsatt utveckling, parallellt med ordinarie systemutveckling.",
+        "Har tagit initiativ till och själv utformat och byggt en plattform som kopplar ihop systemkunskap, utvecklarverktyg och AI-agenter. Jag vidareutvecklar den parallellt med arbetet på stordatorn.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
-        "Bygger för återanvändbar, aktuell systemkunskap och gör AI-stött arbete tillgängligt för människor med olika roller och erfarenheter.",
+        "Utgår från frågor som både utvecklare och andra roller behöver svar på. Ett krav är att dokumentationen ska följa med när systemen ändras.",
         "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt."
       ],
       "id": "seb"
