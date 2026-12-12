@@ -38,7 +38,7 @@ test('invalid and partial stored laps cannot become ghosts', () => {
   }
 });
 
-test('coasting on asphalt ramps to 115% and steering immediately restores the normal distance per tick', () => {
+test('coasting on asphalt ramps to 115% and short corrections only spend part of the bonus', () => {
   const lap = game.newLap();
   lap.baseSpeed = 58;
   function onAsphalt(steering) {
@@ -57,6 +57,8 @@ test('coasting on asphalt ramps to 115% and steering immediately restores the no
   onAsphalt(0);
   assert.equal(game.pace(lap), 1.15);
   onAsphalt(-1);
+  assert.ok(game.pace(lap)>1 && game.pace(lap)<1.15);
+  for (let i=0;i<11;i++) onAsphalt(-1);
   assert.equal(game.pace(lap), 1);
   for (let i = 0; i < 36; i++) onAsphalt(0);
   assert.equal(game.pace(lap), 1);
@@ -90,4 +92,36 @@ test('a brief shoulder touch costs a fraction of a second and a deeper excursion
   assert.ok(edge>clear && edge-clear<15);
   assert.ok(brush>clear && brush-clear<30);
   assert.ok(wide>brush && wide-clear<95);
+});
+
+test('racing line rewards precision once per pad and gravel cancels both boosts',()=>{
+  function cross(offset) {
+    const lap=game.newLap(), [distance,lane]=game.pads[0];
+    lap.distance=distance-.2;
+    lap.lane=lane+offset;
+    game.step(lap,0);
+    assert.equal(lap.pad,1);
+    return lap;
+  }
+  const centre=cross(0), edge=cross(.3), wide=cross(-.4);
+  assert.ok(game.pace(centre)>game.pace(edge) && game.pace(edge)>game.pace(wide));
+  assert.equal(wide.hits,0);
+  for (let i=0;i<10;i++) game.step(centre,0);
+  assert.equal(centre.hits,1);
+  centre.lane=1.2; centre.coastTicks=90;
+  game.step(centre,0);
+  assert.equal(game.pace(centre),1);
+});
+test('all eight pads are reachable with discrete steering and beat centring the car',()=>{
+  function lapTime(aim) {
+    return drive(lap=>{
+      const pad=game.pads[lap.pad];
+      const goal=aim && pad && pad[0]-lap.distance<50 ? pad[1] : 0;
+      const error=goal-lap.lane;
+      return Math.abs(error)>.15 ? Math.sign(error) : 0;
+    });
+  }
+  const fast=lapTime(true), middle=lapTime(false);
+  assert.equal(fast.hits,8);
+  assert.ok(fast.ticks<middle.ticks);
 });

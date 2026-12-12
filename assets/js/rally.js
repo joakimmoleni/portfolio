@@ -4,7 +4,7 @@
   const dialog = byId('window'), opener = byId('open'), go = byId('go'), pause = byId('pause');
   const screen = byId('screen'), steering = [...dialog.querySelectorAll('[data-steer]')];
   if (!screen.getContext('2d') || typeof dialog.show !== 'function') return;
-  const key = 'moleni-rally-last-v1';
+  const key = 'moleni-rally-last-v2';
   const keys = new Set(), pointers = new Map();
   let previous = null, lap, mode = 'ready', frame = 0, lastFrame, carry = 0;
   const wallpaper = byId('wallpaper');
@@ -40,6 +40,7 @@
     }
     byId('time').textContent = format(lap.ticks);
     byId('pace').textContent = Math.round(GhostLap.pace(lap) * 100) + ' %';
+    byId('pads').textContent = lap.hits + '/' + GhostLap.pads.length;
     byId('progress').textContent = Math.floor(lap.distance / GhostLap.length * 100) + (lap.distance<GhostLap.length && Math.abs(lap.lane)>0.9? PortfolioLanguage.choose(' % · Grus', '% · Gravel') : ' %');
   }
   function prompt(next, title, message, action) {
@@ -73,6 +74,8 @@
       message[0] += ' Inspelningen finns kvar tills du lämnar sidan.';
       message[1] += ' Your ghost is available until you leave this page.';
     }
+    message[0] += ' Fartplattor ' + lap.hits + '/' + GhostLap.pads.length + '.';
+    message[1] += ' Boost pads ' + lap.hits + '/' + GhostLap.pads.length + '.';
     const title = ['I mål på ' + format(lap.ticks, 'sv'), 'Finished in ' + format(lap.ticks, 'en')];
     PortfolioLanguage.text(byId('status'), title[0] + '. ' + message[0], title[1] + '. ' + message[1]);
     prompt('finished', title, message, ['Kör igen', 'Race again']);

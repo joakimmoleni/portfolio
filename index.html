@@ -206,7 +206,7 @@
   </dialog>
   <dialog id="rally-window" class="window rally-window" aria-labelledby="rally-title" aria-describedby="rally-help">
     <header class="titlebar"><h2 id="rally-title"><img src="./assets/images/rally-icon.svg" width="22" height="22" alt="">Spökvarvet</h2><button class="title-button" type="button" data-window-minimize aria-label="Minimera Spökvarvet" data-en-aria-label="Minimise Spökvarvet">_</button><button type="button" class="title-button" id="rally-close" aria-label="Stäng spelet" data-en-aria-label="Close game">×</button></header>
-    <div class="rally-hud"><span><span data-en="Lap time">Varvtid</span> <b id="rally-time">0:00,00</b></span><span><span data-en="Pace">Tempo</span> <b id="rally-pace">100 %</b></span><span id="rally-reference" data-en="First lap">Första varvet</span></div>
+    <div class="rally-hud"><span><span data-en="Lap time">Varvtid</span> <b id="rally-time">0:00,00</b></span><span><span data-en="Pace">Tempo</span> <b id="rally-pace">100 %</b></span><span><span data-en="Pads">Plattor</span> <b id="rally-pads">0/8</b></span><span id="rally-reference" data-en="First lap">Första varvet</span></div>
     <div class="rally-track">
       <canvas id="rally-screen" width="384" height="216" role="img" aria-label="Rallybana längs en sjö, sedd bakifrån bilen" data-en-aria-label="A lakeside rally course seen from behind the car"></canvas>
       <div class="rally-prompt" id="rally-prompt"><div>
@@ -219,41 +219,43 @@
       <button type="button" class="system-button" data-steer="1" aria-label="Styr höger" data-en-aria-label="Steer right">▶</button>
     </div><span id="rally-progress">0 %</span><button type="button" class="system-button" id="rally-pause" disabled data-en="Pause">Paus</button></div>
     <button class="system-button rally-wallpaper" id="rally-wallpaper" type="button" hidden data-en="Use the finish-line image as your wallpaper">Använd målbilden som skrivbordsbakgrund</button>
-    <p id="rally-help" data-en="Steer with ← →, A/D or the buttons. Let go on the tarmac to gain up to 15% more speed. Turning ends the boost. A wheel on the gravel costs a little speed. The wider you run, the more you lose.">Styr med ← →, A/D eller knapparna. Släpp styrningen på asfalten för upp till 15 % extra fart. När du svänger försvinner påslaget. Ett hjul i gruset kostar lite fart. Ju bredare du går, desto mer tappar du.</p>
+    <p id="rally-help" data-en="Steer with ← →, A/D or the buttons. Aim for the centre of each blue boost pad. Let go on straights to gain speed. Gravel cancels both boosts.">Styr med ← →, A/D eller knapparna. Sikta mitt på de blå fartplattorna. Släpp styrningen på rakorna för extra fart. Gruset tar båda bonusarna.</p>
     <p id="rally-status" class="rally-sr" role="status"></p>
-    <details class="arcade-scores" id="rally-scores"><summary data-en="Leaderboard · Fastest laps">Topplista · Snabbaste varven</summary>
+    <details class="arcade-scores" id="rally-scores"><summary data-en="Leaderboard · Season 2">Topplista · Säsong 2</summary>
       <form hidden><label for="rally-initials" data-en="Your initials">Dina initialer</label>
         <input id="rally-initials" minlength="3" maxlength="3" pattern="[A-Za-zÅÄÖåäö]{3}" title="Tre bokstäver, A–Ö" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAA" data-en-title="Three letters (A–Z, Å, Ä or Ö)">
         <button type="submit" class="system-button" data-en="Save score">Spara resultat</button></form>
       <ol></ol><div class="scores-foot"><p role="status"></p><button class="system-button" type="button" data-refresh data-en="Refresh">Uppdatera</button></div>
+      <details data-archive><summary data-en="Season 1">Säsong 1</summary><ol></ol><p role="status"></p></details>
     </details>
   </dialog>
   <dialog id="space-window" class="window rally-window" aria-labelledby="space-title" aria-describedby="space-help">
     <header class="titlebar"><h2 id="space-title"><img src="./assets/images/periapsis-icon.svg" width="26" height="20" alt="">Periapsis</h2><button type="button" class="title-button" data-window-minimize aria-label="Minimera Periapsis" data-en-aria-label="Minimise Periapsis">_</button><button type="button" class="title-button" id="space-close" aria-label="Stäng Periapsis" data-en-aria-label="Close Periapsis">×</button></header>
-    <div class="rally-hud space-hud"><span><span data-en="Score">Poäng</span> <b id="space-score">0</b></span><span><span data-en="Hull">Skrov</span> <b id="space-hull">3 / 3</b></span><span><span data-en="Weapon">Vapen</span> <b id="space-laser" data-en="Pulse">Puls</b></span><span><span data-en="Sector">Sektor</span> <b id="space-sector" data-en="1 / 3 · Outer Ring">1 / 3 · Yttre ringen</b></span></div>
+    <div class="rally-hud space-hud"><span><span data-en="Score">Poäng</span> <b id="space-score">0</b></span><span><span data-en="Hull">Skrov</span> <b id="space-hull">3 / 3</b></span><span><span data-en="Weapon">Vapen</span> <b id="space-laser" data-en="Pulse">Puls</b></span><span><span data-en="Sector">Sektor</span> <b id="space-sector" data-en="1 / 4 · Outer Ring">1 / 4 · Yttre ringen</b></span></div>
     <div class="rally-track"><canvas id="space-screen" width="384" height="192" tabindex="-1" role="img" aria-label="Spelfält. Ditt skepp flyger åt höger." data-en-aria-label="Playfield. Your ship flies to the right."></canvas>
     </div>
-    <div class="space-briefing" id="space-prompt"><div><h3 id="space-heading" data-en="Ready for take-off">Redo för start</h3><p id="space-message" data-en="Collect cells from the gold ships to upgrade your weapon.">Plocka celler från de guldfärgade skeppen för att uppgradera vapnet.</p></div><button type="button" class="system-button" id="space-go" data-en="Fly">Flyg</button></div>
-    <div class="space-controls"><p id="space-help" data-en="Use the arrow keys or WASD, or drag on the playfield. Your ship fires automatically. Take enemies out early. Five in a row raise your multiplier. Taking a hit or letting a ship through breaks the chain.">Styr med piltangenterna, WASD eller dra på spelytan. Skeppet skjuter själv. Slå ut fiender tidigt. Fem i rad höjer poängfaktorn. Tar du skada eller släpper förbi ett skepp bryts serien.</p><button class="system-button" type="button" id="space-pause" disabled data-en="Pause">Paus</button></div>
-    <details class="arcade-scores" id="space-scores"><summary data-en="Leaderboard · High scores">Topplista · Högsta poängen</summary>
+    <div class="space-briefing" id="space-prompt"><div><h3 id="space-heading" data-en="Ready for take-off">Redo för start</h3><p id="space-message" data-en="Gold ships drop weapon cells. Catch them with a gold rim for extra points.">Guldskepp släpper vapenceller. Ta dem med gul ram för extra poäng.</p></div><button type="button" class="system-button" id="space-go" data-en="Fly">Flyg</button></div>
+    <div class="space-controls"><p id="space-help" data-en="Drag or use arrows or WASD. Auto-fire is on. Dodge the red warning lanes. Every five kills raise your multiplier. Taking a hit or letting a ship through breaks the chain.">Dra eller styr med pilarna eller WASD. Skeppet skjuter själv. Undvik röda varningsfält. Fem i rad höjer poängfaktorn. Tar du skada eller släpper förbi ett skepp bryts serien.</p><button class="system-button" type="button" id="space-pause" disabled data-en="Pause">Paus</button></div>
+    <details class="arcade-scores" id="space-scores"><summary data-en="Leaderboard · Season 2">Topplista · Säsong 2</summary>
       <form hidden><label for="space-initials" data-en="Your initials">Dina initialer</label>
         <input id="space-initials" minlength="3" maxlength="3" pattern="[A-Za-zÅÄÖåäö]{3}" title="Tre bokstäver, A–Ö" required autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="AAA" data-en-title="Three letters (A–Z, Å, Ä or Ö)">
         <button type="submit" class="system-button" data-en="Save score">Spara resultat</button></form>
       <ol></ol><div class="scores-foot"><p role="status"></p><button class="system-button" type="button" data-refresh data-en="Refresh">Uppdatera</button></div>
+      <details data-archive><summary data-en="Season 1">Säsong 1</summary><ol></ol><p role="status"></p></details>
     </details>
   </dialog>
   <script src="./assets/js/language.js" defer></script>
-  <script src="./assets/js/arcade-scores.js?v=20261212b" defer></script>
+  <script src="./assets/js/arcade-scores.js?v=20261213" defer></script>
   <script src="./assets/js/desktop-windows.js?v=20261212b" defer></script>
-  <script src="./assets/js/rally-engine.js?v=20261117-sectors" defer></script>
-  <script src="./assets/js/rally-scene.js?v=20261119-lang" defer></script>
-  <script src="./assets/js/rally.js?v=20261119-shortcuts" defer></script>
-  <script src="./assets/js/periapsis-engine.js?v=20261117-sectors" defer></script>
-  <script src="./assets/js/periapsis.js?v=20261119-shortcuts" defer></script>
+  <script src="./assets/js/rally-engine.js?v=20261213" defer></script>
+  <script src="./assets/js/rally-scene.js?v=20261213" defer></script>
+  <script src="./assets/js/rally.js?v=20261213" defer></script>
+  <script src="./assets/js/periapsis-engine.js?v=20261213" defer></script>
+  <script src="./assets/js/periapsis.js?v=20261213" defer></script>
   <script src="./assets/js/portfolio.js?v=20261212b" defer></script>
   <script src="./assets/js/stockholm.js?v=20261212b" defer></script>
   <script src="./assets/js/extras.js?v=20261212b" defer></script>
-  <script src="./assets/js/discoveries.js?v=20261212b" defer></script>
+  <script src="./assets/js/discoveries.js?v=20261213" defer></script>
   <script src="./assets/js/run.js?v=20261212b" defer></script>
 </body>
 </html>

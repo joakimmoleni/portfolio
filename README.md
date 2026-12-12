@@ -25,9 +25,9 @@ The full profile opens first; mainframe and web/backend views adjust emphasis wh
 
 The overview uses `assets/data/resume-data.json` directly. Two specialist profiles override selected fields and jobs. Project links open the matching employer in the CV. Run `npm run cv:sync` after changing base data to refresh the printable bilingual HTML fallback. Validation checks that it is current. Public copy describes general bank responsibilities, not internal assignments, environments or unverified project/adoption figures. Earlier career entries cover sales, business development, customer websites, production and logistics. The personal narrative is deliberately selective: employers remain in CV and project headings, while private anecdotes and explanations of the interface references stay out of the page copy.
 
-Spökvarvet opens from its illustrated sleeve on the desktop. Steering works with the arrow keys, A/D and the two touch buttons. Releasing the steering on asphalt for 0.6 seconds starts a smooth speed increase to 115% over the next 0.9 seconds. Steering or reaching the gravel cancels the bonus. Running wide gradually bleeds speed. Going deeper into gravel costs more, with no time added at the finish. The last completed lap is recorded locally and becomes the ghost on the next run. Minimizing the window or leaving the tab pauses the race. After finishing, the player can use the frame as the portfolio desktop wallpaper and restore the original in Start.
+Spökvarvet opens from its illustrated sleeve on the desktop. Steering works with the arrow keys, A/D and the two touch buttons. Releasing the steering on asphalt for 0.6 seconds starts a smooth speed increase to 115% over the next 0.9 seconds. Small corrections spend only part of that bonus. Eight blue pads on the inside of bends add a fading boost of up to 28% for a dead-centre hit. Gravel cancels both bonuses. Running wide gradually bleeds speed. Going deeper into gravel costs more, with no time added at the finish. The last completed lap is recorded locally and becomes the ghost on the next run. Minimizing the window or leaving the tab pauses the race. After finishing, the player can use the frame as the portfolio desktop wallpaper and restore the original in Start.
 
-Periapsis is a horizontal pixel shooter. Fly through three sectors of eight formations and intercept the flagship. Cells unlock twin lasers, prism fire, guided missiles and a paired salvo at 3, 6, 10 and 15 pickups. Early interceptions, unbroken kill chains and a fast, clean boss fight reward repeat runs. It supports arrow keys, WASD and relative dragging. Both games and the desktop programs have taskbar buttons and are listed in Start under Öppna fönster while open or minimized. Closing a game ends that run.
+Periapsis is a horizontal pixel shooter. Fly through four sectors of eight formations and intercept the flagship. In Crossfire and the Shipyard, move out of the marked lane before it lights up. The flagship switches to a wider spread at half health. Cells unlock twin lasers, prism fire, guided missiles and a paired salvo at 3, 6, 10 and 15 pickups. Collecting a cell while it still has a gold rim adds a distance bonus. Early interceptions, unbroken kill chains and a fast, clean boss fight reward repeat runs. It supports arrow keys, WASD and relative dragging. Both games and the desktop programs have taskbar buttons and are listed in Start under Öppna fönster while open or minimized. Closing a game ends that run.
 
 
 ## Shortcuts and secrets
@@ -47,7 +47,18 @@ Periapsis is a horizontal pixel shooter. Fly through three sectors of eight form
 
 Both games have a shared top ten. Periapsis ranks points and Spökvarvet ranks lap ticks. A player enters three initials after finishing. The server filters initials and reproduces the game from its controls before ranking a score. It keeps just the ranked entries. The local preview uses Node 24+ and stores the two boards in `.local/arcade.sqlite`. Set `ARCADE_SCORE_DB=:memory:` for a disposable preview.
 
-Production uses the Cloudflare Worker `moleni-arkad.jcrooge.workers.dev` with the D1 database `moleni-arkad-scores` bound as `DB`. The public endpoints are `/api/scores/space` and `/api/scores/rally`. The initial deployment bundle and schema are on the `arkad-deploy` branch under `cloudflare-deploy/`. When the game rules change, rebuild the server with the matching engines and deploy the Worker alongside the client.
+Production uses the Cloudflare Worker `moleni-arkad.jcrooge.workers.dev` with the D1 database `moleni-arkad-scores` bound as `DB`. Season 2 uses `/api/scores/v2/space` and `/api/scores/v2/rally`. Each has its own top ten, separate from the original `/api/scores/space` and `/api/scores/rally` boards. The Worker accepts old tabs with the original engines. Local preview serves the old boards read-only. Ghosts and local bests also use season-specific keys. The initial deployment bundle and schema are on the `arkad-deploy` branch under `cloudflare-deploy/`. When the game rules change, rebuild the server with the matching engines and deploy the Worker alongside the client.
+
+Build the single Worker module from the project root using the original season's pinned engines. Deploy it with the existing DB binding before publishing the new client. No schema change is needed.
+
+```sh
+legacy=$(mktemp -d)
+for engine in rally-engine.js periapsis-engine.js; do
+  git show "3f4e4bdb542107372852aa7503a39810c5b940ef:assets/js/$engine" > "$legacy/$engine"
+done
+node scripts/build-arcade-worker.mjs "$legacy" > "$legacy/worker.mjs"
+node --check "$legacy/worker.mjs"
+```
 
 ## Preview and validate
 

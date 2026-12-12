@@ -28,20 +28,67 @@ test('streak breaks on damage or an escaping ship, and simultaneous hits only co
   assert.equal(s.result,'lost');
   const tick=s.tick;game.step(s);assert.equal(s.tick,tick);
 });
-function play(x,follow) {
+function play(x,follow,dodge=false) {
   const s=game.flight();
-  while(!s.result && s.tick<14000) {
-    const target=s.cells.find(c=>c.x>s.x-8) || s.enemies.find(e=>e.carrier && e.x>s.x) || s.enemies.find(e=>e.x>s.x);
-    game.step(s,Math.sign(x-s.x),follow && target?Math.sign(target.y-s.y):0);
+  let dx=0, dy=0, locks=0;
+  while(!s.result && s.tick<15000) {
+    if (s.beam?.ticks===1) locks++;
+    // Use normal keyboard resolution and only change course every 100 ms.
+    if (s.tick && s.tick%6===0) {
+      const target=s.cells.find(c=>c.x>s.x-8) || s.enemies.find(e=>e.carrier && e.x>s.x) || s.enemies.find(e=>e.x>s.x);
+      let aim=target?.y ?? 96;
+      if (dodge && s.beam && s.beam.ticks<30) aim=s.beam.y+(s.beam.y<96?36:-36);
+      dy=follow && Math.abs(aim-s.y)>5 ? Math.sign(aim-s.y) : 0;
+      dx=Math.abs(x-s.x)>6 ? Math.sign(x-s.x) : 0;
+    }
+    const scale=dx && dy ? 90/127 : 1;
+    game.step(s,dx*scale,dy*scale);
   }
-  return s;
+  return {...s,locks};
 }
-test('two winning routes can earn different scores, while passive play falls behind',()=>{
-  const rear=play(48,true), forward=play(130,true), idle=play(48,false);
+test('four sectors and both flagship phases can be cleared with different scores',()=>{
+  const rear=play(32,true,true), forward=play(120,true,true);
   for (const s of [rear,forward]) {
-    assert.equal(s.wave,25); assert.equal(s.weapon,4); assert.equal(s.result,'won');
-    assert.ok(s.tick>=90*60);
+    assert.equal(s.wave,33); assert.equal(s.weapon,4); assert.equal(s.result,'won');
+    assert.equal(s.locks,8);
+    assert.ok(s.tick>=120*60 && s.tick<135*60);
   }
   assert.notEqual(rear.score,forward.score);
-  assert.equal(idle.result,'lost'); assert.ok(idle.score<Math.min(rear.score, forward.score));
+  const idle=play(48,false), follow=play(120,true);
+  assert.equal(idle.result,'lost');
+  assert.equal(follow.result,'lost');
+  assert.ok(follow.weapon===4 && follow.score<forward.score);
+});
+test('a locked lane gives time to react, then hits once only inside its bounds',()=>{
+  for (const dodge of [false,true]) {
+    const s=game.flight();
+    s.enemies=[]; s.beam={y:s.y,ticks:game.warningTicks};
+    for (let i=0;i<game.warningTicks-1;i++) game.step(s,0,dodge && i>36?1:0);
+    assert.equal(s.hull,3);
+    for(let i=0;i<20;i++) game.step(s);
+    assert.equal(s.hull,dodge?3:2);
+    assert.equal(s.beam,null);
+  }
+});
+test('a fresh cell is worth more while both count toward the next weapon',()=>{
+  const collect=x=>{
+    const s=game.flight(); s.x=x; s.cells.push({x,y:s.y}); game.step(s);
+    assert.equal(s.collected,1);
+    return s.score;
+  };
+  assert.equal(collect(80),100);
+  assert.ok(collect(240)>collect(175) && collect(175)>100);
+});
+
+test('flagship countdown predicts each salvo and replay skips only cosmetic particles',()=>{
+  const s=game.flight(false);
+  s.enemies=[{boss:true,hp:game.bossHull,x:317,y:96,age:120}];
+  s.nextWave=9999;
+  for (let age=121;age<=240;age++) {
+    s.hostile=[];
+    game.step(s);
+    if (age===121 || age===217) assert.equal(game.untilSalvo(age),23);
+    assert.equal(s.hostile.length,age===144 || age===240?3:0);
+  }
+  assert.equal(s.sparks.length,0);
 });

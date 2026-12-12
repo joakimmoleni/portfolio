@@ -111,6 +111,7 @@ const RallyScene = (() => {
     function centre(depth) {
       return width/2 + (GhostLap.position(distance+depth)-origin-depth*slope-lane*6)*lens/depth;
     }
+    const pad = GhostLap.pads[lap.pad];
     for (let y=horizon+1;y<height;y++) {
       const depth=lens*cameraHeight/(y-horizon), z=distance+depth;
       const x=Math.round(centre(depth)), half=Math.round(6*lens/depth), stripe=Math.floor(z/7)%2;
@@ -124,6 +125,15 @@ const RallyScene = (() => {
       box(ctx,stripe?'#d4c7ab':'#a79c86',x-half*1.04,y,half*2.08,1);
       box(ctx,stripe?'#53545c':'#55565d',x-half,y,2*half,1);
       if (z%18<8) box(ctx,'#e1cfa7',x-half*.014,y,half*.028,1);
+      if (pad && z>=pad[0] && z<pad[0]+13) {
+        const middle=x+pad[1]*half, radius=half*GhostLap.padRadius;
+        const tip=1-((z-pad[0])%4.3)/4.3;
+        box(ctx,'#116078',middle-radius,y,radius*2,1);
+        for (const sign of [-1,1]) {
+          box(ctx,'#70f3ff',middle+sign*radius,y,half*.03,1);
+          box(ctx,'#d7ffff',middle+sign*tip*radius*.78-radius*.14,y,radius*.28,1);
+        }
+      }
       if ((z%GhostLap.length)<2.4) {
         for (let j=0;j<14;j++) box(ctx,j%2===Math.floor(z*1.5)%2?'#ded8c5':'#343943',x-half+j*half/7,y,half/7+1,1);
       }
@@ -149,6 +159,13 @@ const RallyScene = (() => {
           box(ctx,'#ddd7c2',x+sign*7.6*k,y-1.2*k,.15*k,1.2*k);
           box(ctx,'#773f36',x+sign*7.6*k,y-.96*k,.15*k,.25*k);
         }
+      }
+    }
+    if (lap.remaining && !cover) {
+      const wake = Math.ceil(27*lap.remaining/105);
+      for (const x of [171,213]) {
+        box(ctx,'#147596',x-4,188,9,wake);
+        box(ctx,'#85ffff',x-2,188,5,wake*.76);
       }
     }
     const carY=horizon+lens*cameraHeight/6.65;

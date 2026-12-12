@@ -25,6 +25,7 @@ async function check() {
         const r = node.getBoundingClientRect();
         return r.width > 0 && r.left >= -1 && r.right <= width + 1;
       };
+      assert(id('space-sector').textContent.startsWith('1 / 4'), 'four sectors');
       assert(visible(id('space-open')) && visible(id('rally-open')), 'both sleeves');
       assert(fits(id('space-open')) && fits(id('rally-open')), 'sleeve layout');
       assert(doc.documentElement.scrollWidth <= width + 1, 'document overflow');
@@ -104,12 +105,18 @@ async function check() {
       assert(doc.querySelector('.personal-bests strong').textContent.includes(':'), 'best lap saved');
       doc.querySelector('.discovery').close();
       const board=id('rally-scores'), initials=id('rally-initials');
+      assert(id('rally-pads').textContent.endsWith('/8'), 'eight pads');
       assert(board.open && fits(initials), 'initials fit after finishing');
       initials.value=width===320?'PIX':'ÅKE';
       const form=board.querySelector('form');
       form.requestSubmit();
       for(let i=0;i<80 && !form.hidden;i++) await new Promise(resolve=>setTimeout(resolve,50));
       assert(form.hidden && board.querySelector('ol').textContent.includes(initials.value),'shared score accepted');
+      const archive=board.querySelector('[data-archive]');
+      archive.open=true;
+      for(let i=0;i<80 && !archive.textContent.includes('Inga resultat.');i++) await new Promise(resolve=>setTimeout(resolve,50));
+      assert(archive.textContent.includes('Inga resultat.') && board.querySelector('ol').textContent.includes(initials.value),'separate seasons');
+      archive.open=false;
       if(width===1024) assert(board.querySelector('ol').textContent.includes('PIX'),'another player remains on the board');
       if (width === 1024) {
         for (const key of ['blue','stars','trace','flyby']) win.localStorage.setItem('moleni-found-' + key,'1');

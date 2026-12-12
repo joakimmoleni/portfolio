@@ -9,14 +9,16 @@ const Periapsis = (() => {
     {name:'Sökrobot', cells:10, interval:15},
     {name:'Robotsalva', cells:15, interval:14}
   ];
-  const sectors = ['Yttre ringen', 'Sundpassagen', 'Varvet'];
+  const sectors = ['Yttre ringen', 'Sundpassagen', 'Korselden', 'Varvet'];
   const wavesPerSector = 8;
   const finalWave = sectors.length * wavesPerSector;
-  const bossHull = 96;
+  const bossHull = 216;
+  const warningTicks = 54, beamTicks = 16;
+  const chargedEdge = 160;
   const clamp = (n, lo, hi) => Math.max(lo, Math.min(hi, n));
-  function flight() {
-    const s = {tick: 0, x: 48, y: 97, hull: 3, weapon: 0, collected: 0, sector: 0, grace: 0, score: 0, chain: 0,
-      enemies: [], bolts: [], hostile: [], cells: [], sparks: [], wave: 0, result: null};
+  function flight(effects=true) {
+    const s = {effects, tick: 0, x: 48, y: 97, hull: 3, weapon: 0, collected: 0, sector: 0, grace: 0, score: 0, chain: 0,
+      enemies: [], bolts: [], hostile: [], cells: [], sparks: [], wave: 0, nextWave: 1, beam: null, pickup: null, result: null};
     spawn(s);
     return s;
   }
@@ -27,17 +29,22 @@ const Periapsis = (() => {
       return;
     }
     s.sector = Math.floor(wave / wavesPerSector);
+    s.nextWave += s.sector === 3 ? 195 : 230;
     const position = wave % wavesPerSector;
     const centre = [94, 60, 128, 90, 51, 136, 74, 113][position];
     const startX = wave === 0 ? width - 105 : width + 10;
+    const crossing = s.sector === 3;
     const count = 5 + s.sector;
     for (let i=0; i<count; i++) {
-      const phase = i * .59;
+      const phase = crossing ? i * .28 + position * .83 : i * .59;
       const spread = s.sector === 2 ? (i % 2 ? -30 : 30) : 0;
-      const mid = centre + spread;
+      const mid = crossing ? 96 : centre + spread;
       const direction = s.sector > 0 && i % 2 ? -1 : 1;
-      s.enemies.push({x:startX+i*24, y:mid+Math.sin(phase)*19, mid, age:0, phase,
-        direction, gunner:s.sector>0 && (i===0 || (s.sector===2 && i===5)), hp:i===2?3:1, carrier:i===2, wave});
+      const amplitude = crossing ? 68 * direction : 19;
+      const gunner = s.sector > 0 && (i === 0 || (s.sector >= 2 && i === 5));
+      s.enemies.push({x:startX+i*24, y:mid+Math.sin(phase)*amplitude, mid, amplitude, age:0, phase,
+        rate:crossing ? .021 : direction*.036, shot:gunner ? (crossing ? 70 + i*10 : 115) : i===2 ? 157 : 0,
+        hp:i===2?3:1, carrier:i===2, wave});
     }
   }
   function fire(s) {
@@ -72,6 +79,7 @@ const Periapsis = (() => {
     b.y+=b.vy;
   }
   function burst(s, x, y, color) {
+    if (!s.effects) return;
     for (let i=0; i<10; i++) {
       const angle=i*Math.PI*.2;
       const speed=.6+(i%3)*.45;
@@ -86,25 +94,37 @@ const Periapsis = (() => {
     burst(s,s.x,s.y,'#e87859');
     if (!s.hull) s.result='lost';
   }
+  // Lock the warning to the current lane. Movement after lock always lets the player evade.
+  function lockLane(s) {
+    s.beam = {y:s.y, ticks:warningTicks};
+  }
+  function untilSalvo(age) {
+    return age<144 ? 144-age : (96-(age-144)%96)%96;
+  }
   function updateEnemy(s,e) {
     e.age++;
     if (e.boss) {
       e.x=Math.max(317,e.x-.78);
       e.y=95+Math.sin(e.age/69)*49;
       if (e.age >= 7200) { s.result='escaped'; return; }
-      if (e.age>108 && e.age%96===0) {
+      const finalPhase = e.hp <= bossHull/2;
+      if (e.age===76 || (finalPhase && !e.enraged)) {
+        lockLane(s);
+        if (finalPhase) e.enraged=true;
+      }
+      if (untilSalvo(e.age)===0) {
         const aim=Math.atan2(s.y-e.y,s.x-e.x);
-        for (const angle of [aim-.19,aim,aim+.19])
-          s.hostile.push({x:e.x-23,y:e.y,vx:1.6*Math.cos(angle),vy:1.6*Math.sin(angle)});
+        for (const angle of (finalPhase ? [aim-.36,aim-.18,aim,aim+.18,aim+.36] : [aim-.19,aim,aim+.19]))
+          s.hostile.push({x:e.x-23,y:e.y,vx:1.95*Math.cos(angle),vy:1.95*Math.sin(angle)});
       }
     } else {
       e.x-=1.13+e.wave*.028;
-      e.y=e.mid+Math.sin(e.direction*e.age*.036+e.phase)*19;
-      if (e.gunner && e.age===115) {
+      e.y=e.mid+Math.sin(e.age*e.rate+e.phase)*e.amplitude;
+      if (!e.carrier && e.age===e.shot) {
         const aim=Math.atan2(s.y-e.y,s.x-e.x);
         s.hostile.push({x:e.x-6,y:e.y,vx:1.75*Math.cos(aim),vy:1.75*Math.sin(aim)});
       }
-      if (e.carrier && e.age===157) s.hostile.push({x:e.x-6,y:e.y,vx:-2,vy:clamp((s.y-e.y)/100,-1,1)});
+      if (e.carrier && e.age===e.shot) s.hostile.push({x:e.x-6,y:e.y,vx:-2,vy:clamp((s.y-e.y)/100,-1,1)});
     }
     const rx=e.boss?25:8, ry=e.boss?17:6;
     for (const b of s.bolts) {
@@ -136,7 +156,16 @@ const Periapsis = (() => {
     const scale=2.15/Math.max(1,Math.hypot(dx,dy));
     s.x=clamp(s.x+dx*scale,12,width-18);
     s.y=clamp(s.y+dy*scale,9,height-10);
-    if (s.tick===1+230*s.wave && s.wave<=finalWave) spawn(s);
+    if (s.tick===s.nextWave && s.wave<=finalWave) spawn(s);
+    // Two practice locks in Crossfire, then alternating lanes between the crossing formations.
+    if (s.wave<=finalWave && s.tick===s.nextWave-145 &&
+        (s.wave===19 || s.wave===23 || (s.sector===3 && s.wave%2===1))) lockLane(s);
+    if (s.beam) {
+      if (--s.beam.ticks <= -beamTicks) s.beam=null;
+      else if (s.beam.ticks<=0 && Math.abs(s.y-s.beam.y)<12) damage(s);
+      if (s.result) return;
+    }
+    if (s.pickup && --s.pickup.life===0) s.pickup=null;
     if ((s.tick-1)%weapons[s.weapon].interval===0) fire(s);
     for (const b of s.bolts) moveBolt(s,b);
     for (const e of s.enemies) {
@@ -157,14 +186,16 @@ const Periapsis = (() => {
       if (!s.result && Math.abs(cell.x-s.x)<13 && Math.abs(cell.y-s.y)<10) {
         s.collected++;
         if (weapons[s.weapon+1] && s.collected >= weapons[s.weapon+1].cells) s.weapon++;
-        s.score+=100; cell.used=true;
+        const bonus = cell.x >= chargedEdge ? Math.round((cell.x-chargedEdge)*2)+150 : 0;
+        s.score+=100+bonus; cell.used=true;
+        if (bonus) s.pickup={x:s.x,y:s.y,value:100+bonus,life:38};
         burst(s,s.x,s.y,'#78e3ce');
       }
     }
     s.cells=s.cells.filter(c=>!c.used && c.x>-10);
     for (const p of s.sparks) { p.x+=p.vx; p.y+=p.vy; p.life--; }
-    s.sparks=s.sparks.filter(p=>p.life>0);
+    if (s.sparks.length) s.sparks=s.sparks.filter(p=>p.life>0);
   }
   function multiplier(s) { return 1+Math.min(3,Math.floor(s.chain/5)); }
-  return {width, height, weapons, sectors, bossHull, multiplier, flight, step};
+  return {width, height, weapons, sectors, bossHull, chargedEdge, warningTicks, untilSalvo, multiplier, flight, step};
 })();
