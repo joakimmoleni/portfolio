@@ -34,7 +34,7 @@
     }
     tasks.hidden = group.hidden = !any;
     bar.toggleAttribute('data-running', any);
-    mainTask.dataset.inactive = String(active !== main);
+    mainTask.dataset.inactive = String(main.hidden || active !== main);
   }
   window.addEventListener('portfolio-language', sync);
   function select(panel) {
@@ -86,12 +86,12 @@
       if (!event.target.closest('button,a')) delete panel.dataset.moved;
     });
     const fit = () => {
-      if (panel.hasAttribute('data-moved') && panel.offsetWidth) position(panel.offsetLeft, panel.offsetTop);
+      if (movable.matches && panel.hasAttribute('data-moved') && panel.offsetWidth) position(panel.offsetLeft, panel.offsetTop);
     };
     new ResizeObserver(fit).observe(panel);
-    window.addEventListener('resize', () => { delete panel.dataset.moved; });
+    window.addEventListener('resize', fit);
   }
-  function register(panel, { title, englishTitle = title, icon, restore, minimize }) {
+  function register(panel, { title, englishTitle = title, icon, restore, minimize, remember = false }) {
     function button() {
       const control = document.createElement('button');
       control.type = 'button';
@@ -130,7 +130,7 @@
     menu.addEventListener('click', show);
     panel.querySelector('[data-window-minimize], [data-mirc-minimize]')?.addEventListener('click', hide);
     if (panel instanceof HTMLDialogElement) panel.addEventListener('close', () => { if (!panel.open) closed(panel); });
-    entries.set(panel, { task, menu, title, englishTitle, open: false, hide });
+    entries.set(panel, { task, menu, title, englishTitle, open: false, hide, remember });
     sync();
   }
   function selectTarget(event) {
@@ -142,13 +142,120 @@
   document.addEventListener('focusin', event => {
     if (bar.contains(event.target) || start.contains(event.target)) active?.dispatchEvent(new Event('desktop-deactivate'));
   });
-  mainTask.addEventListener('click', () => {
-    for (const [panel, entry] of entries) if (entry.open && !panel.hidden) entry.hide();
-    select(main);
-    document.querySelector('main')?.focus({preventScroll:true});
-  });
+  // Keep the main program in the document so links, print and history still work.
+  const desktop = document.querySelector('.desktop');
+  if (desktop) {
+    const titlebar = main.querySelector('.titlebar');
+    const help = titlebar.querySelector('[data-about]');
+    if (!help.closest('.window-actions')) {
+      const actions = document.createElement('div');
+      actions.className = 'window-actions';
+      titlebar.append(actions);
+      actions.append(help);
+    }
+    const minimize = document.createElement('button');
+    const maximize = document.createElement('button');
+    for (const button of [minimize, maximize]) {
+      button.className = 'title-button';
+      button.type = 'button';
+    }
+    minimize.dataset.mainMinimize = '';
+    maximize.dataset.mainMaximize = '';
+    help.after(minimize, maximize);
+    function labels() {
+      const enlarged = desktop.hasAttribute('data-maximized');
+      minimize.title = PortfolioLanguage.choose('Minimera', 'Minimise');
+      maximize.title = enlarged ? PortfolioLanguage.choose('Återställ', 'Restore') : PortfolioLanguage.choose('Maximera', 'Maximise');
+      for (const button of [minimize, maximize]) button.setAttribute('aria-label', button.title);
+    }
+    labels();
+    window.addEventListener('portfolio-language', labels);
+    const toggleSize = () => {
+      desktop.toggleAttribute('data-maximized');
+      labels();
+    };
+    maximize.addEventListener('click', toggleSize);
+    titlebar.addEventListener('dblclick', event => {
+      if (!event.target.closest('button,a')) toggleSize();
+    });
+    let scroll = 0;
+    minimize.addEventListener('click', () => {
+      scroll = window.scrollY;
+      main.hidden = true;
+      desktop.dataset.minimized = '';
+      mainTask.focus({preventScroll:true});
+      sync();
+    });
+    function restoreMain() {
+      main.hidden = false;
+      delete desktop.dataset.minimized;
+      window.scrollTo(0, scroll);
+      select(main);
+      const content = document.querySelector('main');
+      content.tabIndex = -1;
+      content.focus({preventScroll:true});
+    }
+    // Preserve the current chapter, case or CV panel on restore.
+    document.addEventListener('click', event => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target.closest('a[href^="#"]');
+      if (!link || !main.contains(document.getElementById(link.hash.slice(1)))) return;
+      if (link !== mainTask && !main.hidden) return;
+      for (const [panel, entry] of entries) if (entry.open && !panel.hidden) entry.hide();
+      if (main.hidden) {
+        event.preventDefault();
+        restoreMain();
+      } else {
+        select(main);
+        document.querySelector('main')?.focus({preventScroll:true});
+      }
+    });
+    window.addEventListener('hashchange', () => {
+      if (main.hidden && main.contains(document.getElementById(location.hash.slice(1)))) restoreMain();
+    });
+  }
+
+  // Restore non-modal tools without stealing focus or opening the touch keyboard.
+  // Games have their own lifecycle and only exist on the home page.
+  function snapshot() {
+    const windows = {};
+    for (const [panel, entry] of entries) {
+      if (!entry.remember || !entry.open || (panel instanceof HTMLDialogElement && !panel.open)) continue;
+      const state = { hidden: !!panel.hidden, active: panel === active };
+      windows[panel.id] = state;
+      if (panel.dataset.moved !== undefined) {
+        state.x = parseFloat(panel.style.getPropertyValue('--window-x'));
+        state.y = parseFloat(panel.style.getPropertyValue('--window-y'));
+      }
+    }
+    return windows;
+  }
+  function restoreWindows(windows) {
+    let front = main;
+    for (const [panel, entry] of entries) {
+      if (!entry.remember) continue;
+      const state = windows[panel.id];
+      entry.open = typeof state?.hidden === 'boolean';
+      panel.hidden = true;
+      if (panel instanceof HTMLDialogElement) {
+        if (entry.open && !panel.open) panel.show();
+        if (!entry.open && panel.open) panel.close();
+      }
+      delete panel.dataset.moved;
+      if (!entry.open) continue;
+      if (Number.isFinite(state.x) && Number.isFinite(state.y)) {
+        panel.style.setProperty('--window-x', state.x + 'px');
+        panel.style.setProperty('--window-y', state.y + 'px');
+        panel.dataset.moved = '';
+      }
+      panel.hidden = state.hidden;
+      if (!panel.hidden && state.active) front = panel;
+    }
+    select(front);
+  }
+
   const menu = start.querySelector('[data-extras-menu]');
-  const desktop = document.querySelector('.desktop-shortcuts');
+  const shortcuts = document.querySelector('.desktop-shortcuts');
   for (const [key, title, icon, width] of [['rally','Spökvarvet','rally',36], ['space','Periapsis','periapsis',40]]) {
     const opener = document.getElementById(key + '-open');
     const panel = document.getElementById(key + '-window');
@@ -186,7 +293,7 @@
     }
     const shortcut = launcher(true);
     const menuItem = launcher(false);
-    desktop?.append(shortcut);
+    shortcuts?.append(shortcut);
     menu?.append(menuItem);
     if (!opener) continue;
     opener.addEventListener('click', () => { returnTo = opener; });
@@ -205,5 +312,5 @@
       if (!opener.hidden && new URLSearchParams(location.search).get('spel') === key) opener.click();
     });
   }
-  window.DesktopWindows = {register, opened, closed};
+  window.DesktopWindows = {register, opened, closed, snapshot, restoreWindows};
 })();

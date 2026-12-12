@@ -6,9 +6,9 @@
   <meta name="color-scheme" content="light">
   <meta name="theme-color" content="#3a6ea5">
   <title data-en="Projects — Joakim Moléni">Projekt — Joakim Moléni</title>
-  <meta name="description" content="Några arbeten inom teknik, affärsutveckling och produktion." data-en-content="A selection of my work in technology, business development and live production.">
+  <meta name="description" content="Fem arbeten inom teknik, affärsutveckling och produktion. Prova också två fiktiva exempel." data-en-content="Five projects in technology, business development and live production, plus two fictional examples to try.">
   <meta property="og:title" content="Projekt — Joakim Moléni" data-en-content="Projects — Joakim Moléni">
-  <meta property="og:description" content="Några arbeten inom teknik, affärsutveckling och produktion." data-en-content="A selection of my work in technology, business development and live production.">
+  <meta property="og:description" content="Fem arbeten inom teknik, affärsutveckling och produktion. Prova också två fiktiva exempel." data-en-content="Five projects in technology, business development and live production, plus two fictional examples to try.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://portfolio.moleni.se/projects.html">
   <meta property="og:locale" content="sv_SE">
@@ -20,9 +20,11 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./assets/css/portfolio.css?v=20261212">
   <link rel="stylesheet" href="./assets/css/worlds.css?v=20261212">
-  <link rel="stylesheet" href="./assets/css/projects-world.css?v=20261212">
+  <link rel="stylesheet" href="./assets/css/projects-world.css?v=20261212b">
   <link rel="stylesheet" href="./assets/css/extras.css?v=20261117-arcade">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
+  <link rel="stylesheet" href="./assets/css/shell.css?v=20261212b">
+  <link rel="stylesheet" href="./assets/css/discoveries.css?v=20261212b">
 </head>
 <body class="world-page">
   <a class="skip-link" href="#main" data-en="Skip to content">Hoppa till innehåll</a>
@@ -32,6 +34,70 @@
     <symbol id="icon-about" viewBox="0 0 32 32"><path d="M8 5h18v19h3v5H10l-3-3V10H4V7Z" fill="#1b160e" opacity=".35"/><path d="M7 4h18v22H10l-3-2Z" fill="#ead49b" stroke="#513b22"/><path d="M8 5h15v2H8Z" fill="#fff1c5"/><path d="M23 7h2v17h-2Z" fill="#b99759"/><path d="M5 3h18l2 2v3H7V6H5v3H3V6l1-2Z" fill="#cfad69" stroke="#513b22"/><path d="M5 4h18v1H5Z" fill="#fff1c5"/><path d="M7 24h18v-2h3v4l-2 2H10l-3-2Z" fill="#c9a664" stroke="#513b22"/><path d="M9 24h14v1H9Z" fill="#fff1c5"/><path d="M10 12h8v1h-8Zm0 4h10v1H10Zm0 4h7v1h-7Z" fill="#8a6334"/><path d="M23 2h5v8l-1 2h-3l-1-2Zm1 12h3v3h-3Z" fill="#f4c542" stroke="#493019" stroke-linejoin="round"/><path d="M24 3h1v6h-1Z" fill="#fff2a1"/></symbol>
     <symbol id="icon-projects" viewBox="0 0 32 32"><path d="M4 6h26v22H4Z" fill="#131820" opacity=".4"/><path d="M2 4h27v22H2Z" fill="#788390" stroke="#28313d"/><path d="M3 5h25v1H3Zm0 1h1v19H3Z" fill="#c5cbd1"/><path d="M4 6h23v5H4Z" fill="#394656"/><path d="M6 8h10v1H6Zm17-1h3v3h-3Z" fill="#d1b86d"/><path d="M4 12h23v12H4Z" fill="#252f3b"/><path d="M6 14h2v2H6Zm0 4h2v2H6Z" fill="#b8b874"/><path d="M10 14h12v1H10Zm0 4h9v1h-9Z" fill="#d0d3cd"/><path d="M10 16h9v1h-9Zm0 4h6v1h-6Z" fill="#788997"/><path d="M21 19h7v2h2v7h-2v2h-7v-2h-2v-7h2Z" fill="#27313c" stroke="#b9aa70"/><path d="M24 20v3m0 3v3m-4-5h3m3 0h3" fill="none" stroke="#e2c77e"/><path d="M24 24h1v1h-1Z" fill="#f3e5b3"/></symbol>
     <symbol id="icon-profile" viewBox="0 0 32 32"><path d="M3 3h26v26H3Z" fill="#d3e8e4" stroke="#456f73"/><path d="M4 4h24v5H4Z" fill="#df7327"/><circle cx="16" cy="15" r="4" fill="#36717b"/><path d="M8 26v-3a8 8 0 0 1 16 0v3" fill="#36717b"/><path d="m25 11 1 3 3 1-3 1-1 3-1-3-3-1 3-1Z" fill="#fff7b5"/></symbol>
+    <!-- Small in-page sprites for the project flow diagrams. -->
+    <symbol id="diagram-replay" viewBox="0 0 48 32">
+      <path fill="#688ba3" d="M4 3h35v24H4z"/><path fill="#bcd4d8" d="M7 6h37v24H7z"/><path fill="#203647" d="M9 8h33v20H9z"/>
+      <path fill="#5a8596" d="M10 9h31v13H10z"/><path fill="#2f5668" d="M10 17h4v-4h5v9h-9zm23 5v-6h4v-5h4v11z"/>
+      <path fill="#ffce76" d="M23 11v9l8-5zM10 24h18v2H10z"/><path fill="#93b9c9" d="M28 24h13v2H28z"/>
+    </symbol>
+    <symbol id="diagram-model" viewBox="0 0 48 32">
+      <path fill="none" stroke="#90b6c4" stroke-width="1.5" d="M7 8h10l7-3m-17 3 17 8M7 24l17-8M7 24h10l7 3M24 5l17 11-17 11m0-11h17"/>
+      <path fill="#76bbe0" d="M3 4h8v8H3zm0 16h8v8H3z"/><path fill="#c6e0e4" d="M20 1h8v8h-8zm0 11h8v8h-8zm0 11h8v8h-8z"/><path fill="#ffcb67" d="M36 11h10v10H36z"/>
+    </symbol>
+    <symbol id="diagram-advice" viewBox="0 0 48 32">
+      <path fill="#638799" d="M4 9h27v16H18l-8 6v-6H4z"/><path fill="#233846" d="M11 1h34v23h-5v7l-10-7H11z"/>
+      <path fill="#ffcc72" d="M13 3h30v19h-5v5l-7-5H13z"/><path fill="#524535" d="M18 8h19v2H18zm0 5h14v2H18z"/>
+    </symbol>
+    <symbol id="diagram-solar" viewBox="0 0 48 32">
+      <path stroke="#badddf" stroke-width="2" fill="#397292" d="M11 3h34l-8 21H3zM22 3l-8 21M34 3l-8 21M7 13h34"/>
+      <path fill="#a2c6cb" d="M18 25h5v3h6v2H12v-2h6z"/><path fill="#ffcf77" d="M37 1h10v3H37z"/>
+    </symbol>
+    <symbol id="diagram-truck" viewBox="0 0 48 32">
+      <path fill="#adcbd2" d="M2 5h27v18H2z"/><path fill="#ffcd75" d="M31 10h10l6 8v7H31z"/>
+      <path fill="#42738b" d="M34 12h6l4 6H34zM3 22h26v3H3zM6 8h18v2H6z"/><path fill="#233948" stroke="#c3dce0" stroke-width="2" d="M7 22h7v7H7zm28 0h7v7h-7z"/>
+    </symbol>
+    <symbol id="diagram-house" viewBox="0 0 48 32">
+      <path fill="#e7d6a5" d="M7 16h35v13H7z"/><path fill="#ffbf5d" d="M1 17 14 2h22l11 15z"/>
+      <path fill="#36536a" d="M15 5h19l7 10H23zM12 20h6v9h-6zm14 0h10v5H26z"/><path stroke="#b4d7e4" d="M21 5l7 10m0-10 7 10m-16-5h19"/>
+    </symbol>
+    <symbol id="diagram-browser" viewBox="0 0 48 32">
+      <path fill="#c6dce1" d="M4 3h40v26H4z"/><path fill="#477896" d="M6 5h36v5H6zm1 8h12v13H7z"/><path fill="#ffcf70" d="M37 6h3v3h-3z"/><path fill="#526e80" d="M22 13h18v3H22zm0 6h18v2H22zm0 5h11v2H22z"/>
+    </symbol>
+    <symbol id="diagram-server" viewBox="0 0 48 32">
+      <path fill="#adced6" d="M7 2h34v8H7zm0 10h34v8H7zm0 10h34v8H7z"/><path fill="#37637c" d="M10 5h15v3H10zm0 10h15v3H10zm0 10h15v3H10zM30 4h8v4h-8zm0 10h8v4h-8zm0 10h8v4h-8z"/>
+      <path fill="#ffc65d" d="M34 5h3v2h-3zm0 10h3v2h-3zm0 10h3v2h-3z"/>
+    </symbol>
+    <symbol id="diagram-person" viewBox="0 0 48 32">
+      <path fill="#699eb6" d="M4 16h12v-5H9V4h7v7h2v5h12v-5h2V4h7v7h-7v5h12v10H4z"/>
+      <path fill="#253b48" d="M16 1h16v13H16zM12 15h24v13H12z"/><path fill="#f3d09a" d="M19 3h10v10H19z"/><path fill="#bed9e1" d="M18 16h12v2h4v12H14V18h4z"/>
+    </symbol>
+    <symbol id="diagram-mixer" viewBox="0 0 48 32">
+      <path fill="#9bbdca" d="M4 4h40v25H4z"/><path fill="#2e4a5e" d="M6 6h36v21H6z"/><path fill="#a1c4d1" d="M10 8h2v17h-2zm9 0h2v17h-2zm9 0h2v17h-2zm9 0h2v17h-2z"/>
+      <path fill="#ffbf5f" d="M8 11h6v4H8zm9 7h6v4h-6zm9-9h6v4h-6zm9 4h6v4h-6z"/>
+    </symbol>
+    <symbol id="diagram-stage" viewBox="0 0 48 32">
+      <path fill="#aacbd4" d="M3 2h42v3H3zm1 3h2v22H4zm38 0h2v22h-2zM1 27h46v3H1z"/>
+      <path fill="#96794c" d="M11 7h4l22 18H21zm22 0h4L27 25H11z"/><path fill="#ffce70" d="M9 5h8v4H9zm22 0h8v4h-8zM24 14l13 11H11z"/>
+    </symbol>
+    <symbol id="diagram-controls" viewBox="0 0 48 32">
+      <path fill="#c2dae0" d="M4 17h12v12H4zm14 0h12v12H18zm14 0h12v12H32z"/><path fill="#ffcc74" d="M18 3h12v12H18z"/>
+      <path fill="#284658" d="m7 23 5-4v8zm13-13 4-5 4 5zm0 11h8l-4 5zm21 2-5 4v-8z"/>
+    </symbol>
+    <symbol id="diagram-ranking" viewBox="0 0 48 32">
+      <path fill="#a3c4d4" d="M5 14h11v15H5zm27 6h11v9H32z"/><path fill="#ffd178" d="M18 9h12v20H18zm4-8h4v5h-4z"/>
+      <path fill="#3c4448" d="M23 14h3v10h-3zm-2 2h2v2h-2z"/>
+    </symbol>
+    <symbol id="diagram-file" viewBox="0 0 48 32">
+      <path fill="#7297ad" d="M9 5h19l7 7v19H9z"/><path fill="#c6e0e6" d="M13 1h17l8 8v19H13z"/><path fill="#ffc05e" d="M30 1l8 8h-8z"/>
+      <path fill="#315166" d="M17 11h16v2H17zm0 5h16v2H17zm0 5h10v2H17z"/>
+    </symbol>
+    <symbol id="diagram-code" viewBox="0 0 48 32">
+      <path fill="#c0dbe5" d="M3 3h42v26H3z"/><path fill="#203849" d="M5 6h38v21H5z"/><path stroke="#ffcb6e" stroke-width="2.5" fill="none" d="M16 11l-6 5 6 5m16-10 6 5-6 5M27 9l-6 14"/>
+    </symbol>
+    <symbol id="diagram-box" viewBox="0 0 48 32">
+      <path fill="#ffcc73" d="M6 8h36v21H6z"/><path fill="#bd8f57" d="M6 8l6-6h24l6 6z"/><path fill="#e8e1c4" d="M20 2h8v12h-8zm-9 16h15v7H11z"/>
+      <path fill="#314554" d="M13 19h2v5h-2zm4 0h1v5h-1zm3 0h3v5h-3z"/>
+    </symbol>
   </svg>
   <div class="desktop">
     <nav class="desktop-shortcuts" aria-label="Genvägar på skrivbordet" data-en-aria-label="Desktop shortcuts"><a href="./index.html"><svg aria-hidden="true"><use href="#icon-computer"/></svg><span data-en="Desktop">Skrivbord</span></a><a href="./about.html"><svg aria-hidden="true"><use href="#icon-about"/></svg><span data-en="About me">Om mig</span></a><a href="#main" aria-current="page"><svg aria-hidden="true"><use href="#icon-projects"/></svg><span data-en="Projects">Projekt</span></a><a href="./resume.html"><svg aria-hidden="true"><use href="#icon-document"/></svg><span>CV</span></a><a href="./contact.html"><svg aria-hidden="true"><use href="#icon-profile"/></svg><span data-en="Contact">Kontakt</span></a></nav>
@@ -42,22 +108,24 @@
       </header>
       <nav class="window-menu" aria-label="Huvudnavigation" data-en-aria-label="Main navigation"><a href="./index.html" data-en="Desktop">Skrivbord</a><a href="./about.html" data-en="About me">Om mig</a><a href="#main" aria-current="page" data-en="Projects">Projekt</a><a href="./resume.html">CV</a><a href="./contact.html" data-en="Contact">Kontakt</a></nav>
       <main id="main" class="world-document projects-stage" tabindex="-1">
-        <header class="project-bar"><h1 data-en="Selected work">Utvalda arbeten</h1><span aria-hidden="true" data-en="PROJECTS / 01—05">PROJEKT / 01—05</span></header>
+        <header class="project-bar"><h1 data-en="Projects">Projekt</h1><span aria-hidden="true" data-en="5 PROJECTS + 2 EXAMPLES">5 ARBETEN + 2 EXEMPEL</span></header>
         <div class="projects-grid" data-world-switcher>
           <nav class="project-list" aria-label="Välj ett arbete" data-world-nav data-en-aria-label="Choose a project">
-            <p class="project-list-label" data-en="Project selection">Välj projekt</p>
+            <p class="project-list-label" data-en="Selected work">Utvalda arbeten</p>
             <a href="#fragsheet"><span class="project-id" aria-hidden="true">01</span><span><strong class="project-name">Fragsheet</strong><small data-en="Coaching from match data.">Coaching utifrån speldata.</small></span></a>
             <a href="#cell-solar"><span class="project-id" aria-hidden="true">02</span><span><strong class="project-name">Cell Solar</strong><small data-en="Building sales and delivery from the ground up.">Bygga upp försäljning och leverans.</small></span></a>
             <a href="#pinevision"><span class="project-id" aria-hidden="true">03</span><span><strong class="project-name">Pinevision / ePage</strong><small data-en="Selling and building websites for clients.">Affären och kundernas hemsidor.</small></span></a>
             <a href="#genom-historien"><span class="project-id" aria-hidden="true">04</span><span><strong class="project-name">Genom Historien</strong><small data-en="Live shows, stage and crew.">Shower, scen och teknik.</small></span></a>
-            <a href="#portfolio"><span class="project-id" aria-hidden="true">05</span><span><strong class="project-name" data-en="This portfolio">Den här portfolion</strong><small data-en="HTML, CSS and JavaScript.">HTML, CSS och JavaScript.</small></span></a>
-            <p class="project-list-bottom" aria-hidden="true">JOAKIM MOLÉNI<br><span data-en="SELECTED WORK">UTVALDA ARBETEN</span></p>
+            <a href="#portfolio"><span class="project-id" aria-hidden="true">05</span><span><strong class="project-name" data-en="This portfolio">Den här portfolion</strong><small data-en="Checking arcade scores.">Kontroll av spelresultat.</small></span></a>
+            <p class="project-list-label" data-en="Try it · Fictional examples">Prova själv · Fiktiva exempel</p>
+            <a href="#flytten"><span class="project-id" aria-hidden="true">A</span><span><strong class="project-name" data-en="Moving an export">Flytta en export</strong><small data-en="Mainframe and file formats">Stordator och filformat</small></span></a>
+            <a href="#kodsparet"><span class="project-id" aria-hidden="true">B</span><span><strong class="project-name" data-en="Tracing the code">Spåra koden</strong><small data-en="Tools for developers">Verktyg för utvecklare</small></span></a>
           </nav>
           <div class="project-panels">
             <article class="project-details" id="fragsheet" data-world-panel aria-labelledby="fragsheetTitle">
               <header class="project-heading"><h2 id="fragsheetTitle">Fragsheet</h2><p class="project-category" data-en="Web and ML · 2023">Webb och ML · 2023</p></header>
-              <p class="project-lead" data-en="Fragsheet was a game coach that got to know the player over time. The matches gave us the data. The interesting part was turning that into advice a player could actually use.">Fragsheet var en spelcoach som lärde känna spelaren över tid. Matcherna gav underlaget. Utmaningen var att göra något användbart av det.</p>
-              <div class="project-preview"><div class="preview-caption"><span data-en="From match data to coaching">Från speldata till coaching</span><span aria-hidden="true">01</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><strong data-en="Match data">Speldata</strong><small data-en="APIs · recordings">API:er · inspelningar</small></li><li class="flow-node"><strong data-en="Individual models">Personliga modeller</strong><small data-en="Player data">Spelarens data</small></li><li class="flow-node primary"><strong>Coaching</strong><small data-en="Before and after matches">Inför · efter match</small></li></ol></div>
+              <p class="project-lead" data-en="Fragsheet was a game coach that got to know the player over time. The matches gave us the data. The interesting part was turning that into advice a player could actually use.">Fragsheet var en spelcoach som lärde känna spelaren över tid. Vi hade data från matcherna. Men vad skulle spelaren ha nytta av att veta inför nästa match?</p>
+              <div class="project-preview"><div class="preview-caption"><span data-en="From match data to coaching">Från speldata till coaching</span><span aria-hidden="true">01</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-replay"/></svg><strong data-en="Match data">Speldata</strong><small data-en="APIs · recordings">API:er · inspelningar</small></li><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-model"/></svg><strong data-en="Individual models">Personliga modeller</strong><small data-en="Player data">Spelarens data</small></li><li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-advice"/></svg><strong>Coaching</strong><small data-en="Before and after matches">Inför · efter match</small></li></ol></div>
               <div class="project-copy">
                 <section><h3 data-en="How we built it">Tekniken</h3><p data-en="I was responsible for the technology, from collecting match data to what the player saw on screen. I built the web app and worked with our machine learning developer to connect it to the models. When we changed platforms, I designed the new setup and moved it to AWS.">Jag höll ihop tekniken, från insamlad speldata till det spelaren mötte. Jag byggde webbapplikationen och kopplade ihop den med modellerna tillsammans med ML-utvecklaren. När vi bytte plattform utformade jag lösningen och genomförde flytten till AWS.</p></section>
               </div>
@@ -68,7 +136,7 @@
             <article class="project-details" id="cell-solar" data-world-panel aria-labelledby="cellSolarTitle">
               <header class="project-heading"><h2 id="cellSolarTitle">Cell Solar</h2><p class="project-category" data-en="Solar energy · business development">Solenergi · verksamhetsutveckling</p></header>
               <p class="project-lead" data-en="I joined as the first employee. Most of what we needed to run the business was still ahead of us.">Jag kom in som första anställd, när det mesta fortfarande behövde byggas upp.</p>
-              <div class="project-preview"><div class="preview-caption"><span data-en="From supplier to installation site">Från leverantör till installationsplats</span><span aria-hidden="true">02</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><strong data-en="Product">Produkt</strong><small data-en="Requirements · quality">Krav · kvalitet</small></li><li class="flow-node"><strong data-en="Delivery">Leverans</strong><small data-en="Purchasing · logistics">Inköp · logistik</small></li><li class="flow-node primary"><strong data-en="Site">Anläggning</strong><small data-en="Customer · installation">Kund · installation</small></li></ol></div>
+              <div class="project-preview"><div class="preview-caption"><span data-en="From supplier to installation site">Från leverantör till installationsplats</span><span aria-hidden="true">02</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-solar"/></svg><strong data-en="Product">Produkt</strong><small data-en="Requirements · quality">Krav · kvalitet</small></li><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-truck"/></svg><strong data-en="Delivery">Leverans</strong><small data-en="Purchasing · logistics">Inköp · logistik</small></li><li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-house"/></svg><strong data-en="Site">Anläggning</strong><small data-en="Customer · installation">Kund · installation</small></li></ol></div>
               <div class="project-copy">
                 <section><h3 data-en="Building the business">Bygga upp verksamheten</h3><p data-en="I came in through sales and ended up working all the way through to delivery. That meant choosing products, working with suppliers abroad and providing technical support. I put those processes in place and trained the sales team.">Försäljningen blev min ingång, men arbetet sträckte sig hela vägen till leverans. Produktval, internationella leverantörer, teknikstöd och arbetssätten runt alltihop. Jag byggde upp flödena och utbildade säljare.</p></section>
               </div>
@@ -78,7 +146,7 @@
             <article class="project-details" id="pinevision" data-world-panel aria-labelledby="pinevisionTitle">
               <header class="project-heading"><h2 id="pinevisionTitle">Pinevision / ePage</h2><p class="project-category" data-en="Websites for businesses">Hemsidor för företag</p></header>
               <p class="project-lead" data-en="Pinevision built websites for businesses. I joined early, built up sales and worked with the founders on how we’d run the company.">Pinevision gjorde hemsidor åt företag. Jag kom in tidigt och byggde upp försäljningen, samtidigt som jag arbetade med grundarna kring hur verksamheten skulle fungera.</p>
-              <div class="project-preview"><div class="preview-caption"><span data-en="From the first conversation to a live site">Från behov till publicerad webb</span><span aria-hidden="true">03</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><strong data-en="Client">Kund</strong><small data-en="Needs · agreement">Behov · affär</small></li><li class="flow-node"><strong data-en="Website">Webb</strong><small data-en="Design · content">Design · innehåll</small></li><li class="flow-node primary"><strong data-en="Delivery">Leverans</strong><small data-en="Domain · hosting">Domän · drift</small></li></ol></div>
+              <div class="project-preview"><div class="preview-caption"><span data-en="From the first conversation to a live site">Från behov till publicerad webb</span><span aria-hidden="true">03</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-person"/></svg><strong data-en="Client">Kund</strong><small data-en="Needs · agreement">Behov · affär</small></li><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-browser"/></svg><strong data-en="Website">Webb</strong><small data-en="Design · content">Design · innehåll</small></li><li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong data-en="Delivery">Leverans</strong><small data-en="Domain · hosting">Domän · drift</small></li></ol></div>
               <div class="project-copy">
                 <section><h3 data-en="From sale to website">Från affär till webbplats</h3><p data-en="The sale and the work itself were closely connected. I sold, designed and built the sites for our clients. I also worked through the questions that came with hosting, storage and domains.">Det var nära mellan affären och det vi byggde. Jag sålde, formgav och byggde kundernas hemsidor, och arbetade med frågorna runt drift, lagring och domäner.</p></section>
               </div>
@@ -87,7 +155,7 @@
             <article class="project-details" id="genom-historien" data-world-panel aria-labelledby="productionTitle">
               <header class="project-heading"><h2 id="productionTitle">Genom Historien</h2><p class="project-category" data-en="Live production">Showproduktion</p></header>
               <p class="project-lead" data-en="I produced shows and ran things on site. That covered the stage, sound, lighting, transport and the people bringing it all together.">Jag producerade shower och höll ihop arbetet på plats. Scen, ljud, ljus, transporter och människorna runt alltihop.</p>
-              <div class="project-preview"><div class="preview-caption"><span data-en="What comes together on site">Delar som möts på plats</span><span aria-hidden="true">04</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><strong data-en="People">Människor</strong><small data-en="Performers · crew">Artister · team</small></li><li class="flow-node"><strong data-en="Production">Produktion</strong><small data-en="Stage · sound · lighting">Scen · ljud · ljus</small></li><li class="flow-node primary"><strong>Show</strong><small data-en="On site">På plats</small></li></ol></div>
+              <div class="project-preview"><div class="preview-caption"><span data-en="What comes together on site">Delar som möts på plats</span><span aria-hidden="true">04</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-person"/></svg><strong data-en="People">Människor</strong><small data-en="Performers · crew">Artister · team</small></li><li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-mixer"/></svg><strong data-en="Production">Produktion</strong><small data-en="Stage · sound · lighting">Scen · ljud · ljus</small></li><li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-stage"/></svg><strong>Show</strong><small data-en="On site">På plats</small></li></ol></div>
               <div class="project-copy">
                 <section><h3 data-en="Backstage">Bakom scenen</h3><p data-en="Some days it was a delivery that needed sorting out. Other days it was the equipment, or something backstage that needed a pair of hands. I moved between directing the work and doing it myself.">Det kunde handla om att styra upp en leverans, få tekniken att fungera eller lösa något bakom scenen. Jag växlade mellan att leda arbetet och att göra det själv.</p></section>
               </div>
@@ -95,19 +163,93 @@
               <div class="project-actions"><a class="project-link" href="./resume.html?focus=platform-dev&amp;panel=work#job-genom-historien"><span data-en="More in my CV">Mer i CV:t</span> <span aria-hidden="true">→</span></a></div>
             </article>
             <article class="project-details" id="portfolio" data-world-panel aria-labelledby="portfolioTitle">
-              <header class="project-heading"><h2 id="portfolioTitle" data-en="This portfolio">Den här portfolion</h2><p class="project-category" data-en="Personal project">Eget projekt</p></header>
-              <p class="project-lead" data-en="A desktop of my own on the web, with a few things to discover.">Ett eget skrivbord på webben, med lite att upptäcka.</p>
-              <div class="project-preview"><div class="preview-caption"><span data-en="One foundation, a few different worlds">Liten grund, flera uttryck</span><span aria-hidden="true">05</span></div><ol class="flow" aria-label="Förenklat flöde" data-en-aria-label="Simplified workflow"><li class="flow-node"><strong data-en="Content">Innehåll</strong><small>HTML</small></li><li class="flow-node"><strong data-en="Appearance">Uttryck</strong><small>CSS</small></li><li class="flow-node primary"><strong data-en="Behaviour">Beteende</strong><small>JavaScript</small></li></ol></div>
-              <div class="project-copy">
-                <section><h3 data-en="In the browser">I webbläsaren</h3><p data-en="Underneath it all are HTML, CSS and JavaScript. You can read the pages with the scripts turned off. Beyond that, I’ve added things I enjoy playing with myself.">Grunden är enkel: HTML, CSS och JavaScript. Innehållet går att läsa även utan skripten. Sedan har jag lagt till sådant jag själv tycker är kul.</p></section>
+              <header class="project-heading"><h2 id="portfolioTitle" data-en="This portfolio">Den här portfolion</h2><p class="project-category" data-en="Personal project · Arcade">Eget projekt · Arkad</p></header>
+              <p class="project-lead" data-en="The games on my desktop share a problem. The browser tells the server how well you did. How can the leaderboard check that?">Spelen på mitt skrivbord har ett gemensamt problem. Webbläsaren talar om hur bra det gick. Hur ska topplistan kunna kontrollera det?</p>
+              <div class="project-preview">
+                <div class="preview-caption"><span data-en="How a lap time is checked">Så kontrolleras varvtiden</span><span aria-hidden="true">05</span></div>
+                <ol class="flow" aria-label="Kontroll av ett varv" data-en-aria-label="Lap verification">
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-controls"/></svg><strong data-en="Browser">Webbläsare</strong><small data-en="Inputs and time">Styrning och tid</small></li>
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong>Server</strong><small data-en="Replay the lap">Kör om varvet</small></li>
+                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-ranking"/></svg><strong data-en="Leaderboard">Topplista</strong><small data-en="Compare times">Jämför tiderna</small></li>
+                </ol>
               </div>
-              <dl class="project-data"><dt data-en="Technology">Teknik</dt><dd data-en="HTML · CSS · vanilla JavaScript · Node.js tests">HTML · CSS · vanilla JavaScript · tester med Node.js</dd></dl>
-              <div class="project-actions"><a class="project-link" href="https://github.com/joakimmoleni/portfolio" target="_blank" rel="noopener noreferrer"><span data-en="Read the code on GitHub">Läs koden på GitHub</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="./resume.html" data-en="Open CV">Öppna CV</a></div>
+              <div class="project-copy">
+                <section><h3 data-en="Drive the lap twice">Kör varvet två gånger</h3>
+                  <p data-en="In Spökvarvet I record how you steer and for how long. When you submit your time, the server runs the same game engine with those inputs. If the car never crosses the line or the time differs, the result is rejected.">I Spökvarvet sparar jag hur du styr och hur länge. När du skickar in din tid kör servern samma spelmotor med din styrning. Kommer bilen aldrig i mål eller blir tiden en annan, så går resultatet inte vidare till topplistan.</p>
+                </section>
+              </div>
+              <div class="project-outcome"><h3 data-en="What does that prove?">Vad vet vi då?</h3>
+                <p data-en="The recorded inputs can produce that time. Who was at the wheel is another question. And when I change the physics, I have to update both ends or a valid lap could be rejected.">Att det går att köra på den tiden med den styrningen. Vem som satt bakom ratten är en annan fråga. Ändrar jag fysiken behöver jag uppdatera båda sidor, annars kan ett riktigt varv underkännas.</p>
+              </div>
+              <dl class="project-data"><dt data-en="Technology">Teknik</dt><dd>HTML · CSS · JavaScript · Node.js · SQLite</dd></dl>
+              <div class="project-actions"><a class="project-link" href="https://github.com/joakimmoleni/portfolio/blob/main/arcade/leaderboard.mjs" target="_blank" rel="noopener noreferrer"><span data-en="Read the verification code">Läs koden för kontrollen</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/joakimmoleni/portfolio" target="_blank" rel="noopener noreferrer"><span data-en="Full project on GitHub">Hela projektet på GitHub</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="./resume.html" data-en="Open CV">Öppna CV</a></div>
+            </article>
+            <article id="flytten" class="project-details" data-world-panel aria-labelledby="migrationTitle">
+              <header class="project-heading">
+                <h2 id="migrationTitle" data-en="Where did 0042 go?">Vart tog 0042 vägen?</h2>
+                <p class="project-category" data-en="Fictional example · Mainframe">Fiktivt exempel · Stordator</p>
+              </header>
+              <p class="project-lead" data-en="We’re moving an export off a mainframe. The new file has the right number of rows. So why is one item missing from the warehouse pick list?">Vi ska flytta en export från stordatorn. Den nya filen har precis så många rader som den ska ha. Ändå saknas en vara på lagrets plocklista. Varför?</p>
+              <div class="project-preview experiment">
+                <fieldset>
+                  <legend data-en="Export the item number as">Exportera artikelnumret som</legend>
+                  <label><input type="radio" name="format" value="number" checked><span data-en="Number">Tal</span></label>
+                  <label><input type="radio" name="format" value="text"><span data-en="Text">Text</span></label>
+                </fieldset>
+                <ol class="flow" aria-label="Artikelnumrets väg" data-en-aria-label="Item number through the system">
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong data-en="Mainframe">Stordator</strong><small>0042</small></li>
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-file"/></svg><strong data-en="New file">Ny fil</strong><small><span class="initial">42</span><span class="changed">0042</span></small></li>
+                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-box"/></svg><strong data-en="Pick list">Plocklista</strong><small><span class="initial" data-en="No match">Ingen träff</span><span class="changed" data-en="Item 0042">Artikel 0042</span></small></li>
+                </ol>
+                <p class="experiment-result" role="status" aria-atomic="true">
+                  <span class="initial" data-en="Exporting a number drops the leading zeros. The warehouse looks for “42” but only knows “0042”.">Som tal tappar artikelnumret sina nollor i början. Lagret letar efter ”42” men har bara ”0042” i registret.</span>
+                  <span class="changed" data-en="Exporting as text keeps all four characters. The warehouse finds the item and adds it to the pick list.">Som text behåller artikelnumret alla fyra tecknen. Lagret hittar artikeln och tar med den på plocklistan.</span>
+                </p>
+              </div>
+              <div class="project-copy">
+                <section><h3 data-en="What I’d check before switching over">Det jag skulle testa före bytet</h3>
+                  <p data-en="I’d treat the item number as text and run the same orders through both exports. Then I’d compare the pick lists, item by item, with someone who uses them. Counting rows alone would miss this.">Jag skulle behandla artikelnumret som text och köra samma beställningar genom båda exporterna. Sedan skulle jag jämföra plocklistorna, artikel för artikel, med någon som använder dem. Här hade det inte räckt att räkna rader.</p>
+                </section>
+              </div>
+              <div class="project-outcome"><h3 data-en="Could we just put the zeros back?">Kan vi bara lägga tillbaka nollorna?</h3>
+                <p data-en="Only if we know every number has four characters. If 42 and 0042 are different items, converting them to numbers has already lost that distinction.">Bara om vi vet att numren alltid har fyra tecken. Om 42 och 0042 är olika artiklar har vi redan tappat skillnaden när vi gjort om dem till tal.</p>
+              </div>
+            </article>
+            <article id="kodsparet" class="project-details" data-world-panel aria-labelledby="codeTitle">
+              <header class="project-heading">
+                <h2 id="codeTitle" data-en="Which code is running?">Vilken kod körs?</h2>
+                <p class="project-category" data-en="Fictional example · Developer tools">Fiktivt exempel · Utvecklarverktyg</p>
+              </header>
+              <p class="project-lead" data-en="A new colleague asks why the evening report goes out at six. The code says eight. Which file should a search tool point them to?">En ny kollega undrar varför kvällsrapporten går ut klockan sex. I koden står det åtta. Vilken fil ska ett sökverktyg visa för kollegan?</p>
+              <div class="project-preview experiment">
+                <fieldset>
+                  <legend data-en="Look up the report in">Sök efter rapporten i</legend>
+                  <label><input type="radio" name="version" value="latest" checked><span data-en="Latest code">Senaste koden</span></label>
+                  <label><input type="radio" name="version" value="running"><span data-en="Deployed code">Koden i drift</span></label>
+                </fieldset>
+                <ol class="flow" aria-label="Från version till schemalagd tid" data-en-aria-label="From version to scheduled time">
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-code"/></svg><strong>Version</strong><small><span class="initial">v2.4</span><span class="changed">v2.3</span></small></li>
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-file"/></svg><strong data-en="Schedule">Schema</strong><small>report.yml</small></li>
+                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong data-en="Send time">Utskick</strong><small><span class="initial">20:00</span><span class="changed">18:00</span></small></li>
+                </ol>
+                <p class="experiment-result" role="status" aria-atomic="true">
+                  <span class="initial" data-en="The latest code says 20:00. That’s the schedule for the next release.">I senaste koden står det 20:00. Det schemat gäller först i nästa version.</span>
+                  <span class="changed" data-en="The run log points to v2.3. Its schedule matches the 18:00 send time.">Körloggen pekar på v2.3. Där stämmer schemat med utskicket klockan 18.</span>
+                </p>
+              </div>
+              <div class="project-copy">
+                <section><h3 data-en="Start with the run">Börja i körningen</h3>
+                  <p data-en="I’d give the colleague a link from the run log to the exact version of the schedule used for that run. Then they could check the answer themselves and see what changed in the next release.">Jag skulle ge kollegan en länk från körloggen till exakt den version av schemat som användes. Då går det att själv kontrollera svaret och se vad som ändrats till nästa version.</p>
+                </section>
+              </div>
+              <div class="project-outcome"><h3 data-en="What if there’s no version in the log?">Om versionen saknas i loggen?</h3>
+                <p data-en="I’d have the job record its version and the schedule it actually loaded. Until then, the tool can show possible matches and flag what we still don’t know.">Då skulle jag låta jobbet logga sin version och vilket schema det faktiskt läste in. Fram till dess får verktyget visa möjliga träffar och säga vad vi fortfarande inte vet.</p>
+              </div>
             </article>
           </div>
         </div>
       </main>
-      <footer class="statusbar"><span data-en="Project archive · 5 projects">Projektarkiv · 5 arbeten</span><span>Joakim Moléni</span><span data-en="Stockholm, Sweden">Stockholm, Sverige</span></footer>
+      <footer class="statusbar"><span data-en="Project archive · 5 projects and 2 examples">Projektarkiv · 5 arbeten och 2 exempel</span><span>Joakim Moléni</span><span data-en="Stockholm, Sweden">Stockholm, Sverige</span></footer>
     </div>
     <p class="desktop-caption">© <span id="copyrightYear">2026</span> Joakim Moléni</p>
   </div>
@@ -132,10 +274,11 @@
     <form method="dialog" class="dialog-actions"><button class="system-button" autofocus>OK</button></form>
   </dialog>
   <script src="./assets/js/language.js" defer></script>
-  <script src="./assets/js/desktop-windows.js?v=20261212" defer></script>
-  <script src="./assets/js/portfolio.js?v=20261119-shortcuts" defer></script>
-  <script src="./assets/js/worlds.js?v=20261212" defer></script>
-  <script src="./assets/js/extras.js?v=20261212" defer></script>
-  <script src="./assets/js/run.js" defer></script>
+  <script src="./assets/js/desktop-windows.js?v=20261212b" defer></script>
+  <script src="./assets/js/portfolio.js?v=20261212b" defer></script>
+  <script src="./assets/js/worlds.js?v=20261212b" defer></script>
+  <script src="./assets/js/extras.js?v=20261212b" defer></script>
+  <script src="./assets/js/discoveries.js?v=20261212b" defer></script>
+  <script src="./assets/js/run.js?v=20261212b" defer></script>
 </body>
 </html>

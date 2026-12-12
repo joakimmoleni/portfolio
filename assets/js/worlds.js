@@ -6,7 +6,7 @@
   if (copy && navigator.clipboard?.writeText) {
     copy.hidden = false;
     const message = document.querySelector('.copy-feedback');
-    const address = document.querySelector('.contact-email').textContent;
+    const address = document.querySelector('.contact-email').href.slice('mailto:'.length);
     copy.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(address);
@@ -17,11 +17,52 @@
     });
   }
 
+  const wallpaper = document.querySelector?.('[data-wallpaper]');
+  if (wallpaper) {
+    const themes = [
+      ['sunset', 'Solnedgång', 'Sunset'],
+      ['midnight', 'Midnatt', 'Midnight'],
+      ['daylight', 'Dagsljus', 'Daylight']
+    ];
+    let current = 0;
+    wallpaper.hidden = false;
+    wallpaper.addEventListener('click', () => {
+      current = (current + 1) % themes.length;
+      const [id, sv, en] = themes[current];
+      wallpaper.closest('.contact-stage').dataset.sky = id;
+      PortfolioLanguage.text(wallpaper.querySelector('[role=status]'), sv, en);
+    });
+  }
+
+  const floppy = document.querySelector?.('[data-floppy]');
+  if (floppy) {
+    const hint = document.querySelector('[data-mount-hint]');
+    function showHint() {
+      floppy.setAttribute('aria-disabled', 'true');
+      PortfolioLanguage.text(floppy.querySelector('span'), 'Disketten är din.', 'You’ve got the floppy.');
+      hint.hidden = false;
+    }
+    try {
+      if (localStorage.getItem('moleni-found-floppy') === '1') showHint();
+    } catch { /* The disk also works just for this visit. */ }
+    if (hint.hidden) floppy.addEventListener('click', () => {
+      showHint();
+      window.dispatchEvent(new Event('portfolio-floppy'));
+      hint.querySelector('a').focus();
+    }, { once: true });
+  }
+
   for (const program of document.querySelectorAll('[data-world-switcher]')) {
     const navigation = program.querySelector('[data-world-nav]');
     const panels = [...program.querySelectorAll('[data-world-panel]')];
     const links = [...navigation.querySelectorAll('a[href^="#"]')];
     if (!panels.length || !links.length) continue;
+
+    const ribbon = program.matches?.('.book') && program.querySelector('.book-ribbon');
+    if (ribbon) {
+      ribbon.hidden = false;
+      ribbon.addEventListener('click', event => activate(event, true));
+    }
 
     const panelForHash = () => panels.find(panel => `#${panel.id}` === location.hash);
     const panelForHistory = () => panels.find(panel => panel.id === history.state?.worldPanel);
@@ -36,6 +77,11 @@
       for (const link of links) {
         if (link.hash === `#${panel.id}`) link.setAttribute('aria-current', 'true');
         else link.removeAttribute('aria-current');
+      }
+      if (ribbon) {
+        const art = program.querySelectorAll('[data-art]');
+        const loosePage = ribbon.hash === '#' + panel.id;
+        for (const drawing of art) drawing.toggleAttribute('hidden', drawing.dataset.art !== (loosePage ? 'nyfikenheten' : panel.id));
       }
       if (moveFocus) {
         const heading = panel.querySelector('h2');
@@ -54,7 +100,8 @@
         nav.dataset.enAriaLabel = book ? 'Chapters' : 'Projects';
         for (const step of [-1, 1]) {
           const destination = panels[i + step];
-          if (!destination) continue;
+          // The loose page has a way back but isn't in the table of contents.
+          if (!destination || ribbon?.hash === '#' + destination.id) continue;
           const link = document.createElement('a');
           link.href = '#' + destination.id;
           link.rel = step < 0 ? 'prev' : 'next';

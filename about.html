@@ -20,9 +20,11 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./assets/css/portfolio.css?v=20261212">
   <link rel="stylesheet" href="./assets/css/worlds.css?v=20261212">
-  <link rel="stylesheet" href="./assets/css/about-world.css?v=20261212">
+  <link rel="stylesheet" href="./assets/css/about-world.css?v=20261212b">
   <link rel="stylesheet" href="./assets/css/extras.css?v=20261117-arcade">
   <script>try { document.documentElement.dataset.theme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light'; } catch (e) {}</script>
+  <link rel="stylesheet" href="./assets/css/shell.css?v=20261212b">
+  <link rel="stylesheet" href="./assets/css/discoveries.css?v=20261212b">
 </head>
 <body class="world-page">
   <a class="skip-link" href="#main" data-en="Skip to content">Hoppa till innehåll</a>
@@ -44,9 +46,52 @@
       <main id="main" class="world-document journal-stage" tabindex="-1">
         <div class="book" data-world-switcher>
           <aside class="book-left">
-            <svg class="book-mark" viewBox="0 0 44 44" fill="none" aria-hidden="true"><path d="m22 1 5 16 16 5-16 5-5 16-5-16L1 22l16-5Z" stroke="currentColor"/><path d="m22 9 3 10 10 3-10 3-3 10-3-10-10-3 10-3Z" stroke="currentColor" opacity=".4"/><circle cx="22" cy="22" r="3" fill="currentColor"/></svg>
             <p class="book-author">Joakim Moléni</p>
             <h1 class="book-heading" data-en="About me">Om mig</h1>
+            <svg class="book-art" viewBox="0 0 220 132" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.6" aria-hidden="true">
+              <defs>
+                <pattern id="ink-lines" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                  <path d="M1 0v4" stroke-width=".85"/>
+                </pattern>
+                <path id="spark" d="M0-8Q1 0 6 0Q1 0 0 8Q-1 0-6 0Q-1 0 0-8Z"/>
+              </defs>
+              <circle cx="123" cy="63" r="52" fill="var(--wash)" stroke="none"/>
+              <path d="M21 117q82-3 176 0m-161 4 41-1m31 1h68" opacity=".6"/>
+              <g data-art="vagen-hit">
+                <path d="M52 84V23l77-5 24 11v54l-23 8-78-7Z"/>
+                <path d="m129 18 1 73 23-8V29Z" fill="url(#ink-lines)"/>
+                <path d="M59 30q30-4 63-4l1 47q-32 1-64-2Zm7 5 51-3v35l-51-1Z"/>
+                <path d="m73 44 6 4-6 5m10 1h9m21 27h9M75 87v8h41v-5m-51 8 64 1 18 13-106-1 16-13Z"/>
+                <path d="M61 102h63m-70 4h78" stroke-dasharray="4 4" stroke-width="2.3"/>
+                <path d="M153 75c39-19 28 16 13 3s34-30 20 1c-4 9-25 12-15 21m-10 10q5-18 17-8l6 8q-8 6-23 0Zm9-8 4 4"/>
+                <path d="M135 40v17m5-15v13m5-11v10M38 43H21m18 6-9 2m10-15-9-5"/>
+                <use href="#spark" x="170" y="24"/>
+              </g>
+              <g data-art="verksamheten" hidden>
+                <path d="m26 81 140 1 31-9-24 30H52Zm6 5 134 1 23-6-16 22H52Z" fill="url(#ink-lines)"/>
+                <path d="M48 80V52h28v29M44 52v-9h36v9m-19-9V21m-8 9h17M50 47h25M54 61h14m-14 6h14m-14 6h14"/>
+                <path d="M84 81V66h76v14m-51-14v15m26 0V66m-36 0V51h48v15m-24-15v15"/>
+                <path d="M90 73h65m-51-15h39" stroke-width="10" stroke-dasharray="1 4"/>
+                <path d="M171 78V38l-14 16m14-16 15 23M21 104q8-5 17 0t17 0 17 0 17 0 17 0 17 0 17 0 17 0 17 0 17 0M63 110h25m13 0h62M88 23q7-2 12 4 2-7 11-8m19 16q6-1 9 2 3-6 9-5"/>
+              </g>
+              <g data-art="tekniken" hidden>
+                <path d="M53 36l59-23 57 23-58 23Zm0 0v6l58 23 58-23v-6m-58 23v6"/>
+                <path d="m77 53-24 9 58 23 58-23-23-9M53 62v6l58 23 58-23v-6m-58 23v6" fill="url(#ink-lines)"/>
+                <path d="m77 79-24 9 58 23 58-23-23-9m-93 9V42m116 46V42m-58 69V91" stroke-dasharray="3 3"/>
+                <path d="m88 36 23-9 22 9-22 9Zm45 0h46l14-13m-130 40H26l-8-10m119 36h41l14 11M69 37l4-2m76 2-4-2m-36 16h4"/>
+                <circle cx="195" cy="20" r="4"/><circle cx="15" cy="50" r="4"/><circle cx="195" cy="103" r="4"/>
+              </g>
+              <g data-art="nyfikenheten" hidden>
+                <g transform="rotate(-20 113 65)">
+                  <circle cx="113" cy="65" r="38"/>
+                  <path d="M85 39q43-9 64 14m-73 4q51-14 74 9M78 80q39-15 70 0M96 99q15-9 35 0"/>
+                  <path d="M121 28c21 17 21 55-16 74 42 5 67-56 16-74Z" fill="url(#ink-lines)"/>
+                  <path d="M77 53C-90 72 324 89 149 53M76 58C-32 71 254 80 151 58"/>
+                </g>
+                <use href="#spark" x="46" y="41"/><use href="#spark" x="174" y="82"/><use href="#spark" x="65" y="18"/>
+                <path d="M28 66h6m-3-3v6m148-51h6m-3-3v6M64 98h6m-3-3v6m85-61h4m-2-2v4"/>
+              </g>
+            </svg>
             <nav class="book-tabs" aria-label="Kapitel om mig" data-world-nav data-en-aria-label="About me chapters">
               <a href="#vagen-hit"><span class="chapter-number" aria-hidden="true">I</span><span data-en="These days">Just nu</span></a>
               <a href="#verksamheten"><span class="chapter-number" aria-hidden="true">II</span><span data-en="How I got here">Vägen hit</span></a>
@@ -56,41 +101,68 @@
             <span class="book-signature" aria-hidden="true">Joakim Moléni</span>
           </aside>
           <div class="book-page">
+            <a class="book-ribbon" href="#mellan-bladen" hidden aria-label="Dra i bokmärket" data-en-aria-label="Pull the bookmark" title="Dra i bokmärket" data-en-title="Pull the bookmark">
+              <svg viewBox="0 0 32 68" aria-hidden="true">
+                <path d="M0 0h32v66L16 53 0 66Z" fill="#932f29"/>
+                <path d="M3 0v60l13-10 13 10V0M6 0v54m20 0V0" fill="none" stroke="#dcac67"/>
+                <path d="m16 15 2 9 5 3-5 2-2 10-2-10-5-2 5-3Z" fill="#ffe5a7"/>
+              </svg>
+            </a>
             <div class="page-running" aria-hidden="true" data-en="About me">Om mig</div>
             <article class="chapter" id="vagen-hit" data-world-panel aria-labelledby="pathTitle">
               <h2 id="pathTitle" data-en="These days">Just nu</h2>
-              <p data-en="I develop mainframe systems in my current job. I’ve also designed and built a platform that gives people and AI agents access to what we know about those systems. I work out how the pieces fit together and write the code that connects them.">På mitt nuvarande jobb utvecklar jag stordatorsystem och har självständigt utformat och byggt en informations- och agentplattform. Jag arbetar med hur delarna ska hänga ihop och bygger dem ner till detaljerna.</p>
-              <p data-en="I started with one requirement. When a system changes, its documentation has to keep up. Someone coming back to a piece of work should be able to find what went into it, make sense of the result and use it again.">Ett grundkrav styr plattformen: systemkunskapen får inte bli inaktuell. När ett system förändras ska dokumentationen följa med. Underlag och resultat ska behålla sitt sammanhang och gå att hitta, förstå och använda igen.</p>
-              <p data-en="I want people to be able to work with AI agents whatever their experience. They should be able to start with what they need to change. The platform brings the relevant knowledge, rules and automation together, including when the code is old and the dependencies run deep.">Jag bygger också för att fler ska kunna arbeta med AI-agenter, oavsett tidigare erfarenhet. Användaren ska kunna börja med vad som behöver ändras. Plattformen håller ihop kunskapen, styrningen och automationerna runt arbetet, även för äldre och komplexa kodbaser.</p>
-              <p data-en="What one person learns on a task should still be there for the next person. A developer and an architect can come to the same system with quite different questions. They should both be able to draw on the same knowledge, even when the work crosses systems and programming languages.">Det som skapas ska finnas kvar för nästa person och nästa uppgift. Utvecklare, arkitekter och andra roller behöver kunna använda samma kunskap utifrån sina frågor. Jag bygger för att det ska fungera över olika system och programmeringsspråk.</p>
-              <p data-en="I mentor colleagues and give talks. The questions people ask give me a good sense of what works and what I still need to make simpler.">Jag handleder kollegor och håller föredrag. Det ger mig också en nära bild av vad som fungerar och vad jag behöver göra enklare.</p>
+              <p data-en="Say you need to change one line of code. The change itself takes a minute. How do you work out what else it affects? And how do you know the documentation is still up to date?">Säg att du ska ändra en rad kod. Själva ändringen tar en minut. Men hur tar du reda på vad mer som påverkas? Och hur vet du att det som står i dokumentationen fortfarande stämmer?</p>
+              <p data-en="I develop mainframe systems in my current job. I also designed and built a platform that gives people and AI agents access to what we know about those systems.">På mitt nuvarande jobb utvecklar jag stordatorsystem. Jag har också själv utformat och byggt en plattform där både människor och AI-agenter kan ta del av det vi vet om systemen.</p>
+              <p data-en="I want the documentation to keep up as the code changes. The next person should be able to see what I found, how I got there and what’s changed since.">Det är viktigt för mig att dokumentationen följer med när koden ändras. Den som kommer efter mig ska kunna se vad jag kom fram till, hur jag kom fram till det och vad som har hänt sedan dess.</p>
+              <p data-en="Even if you’ve never worked with an agent, I want you to be able to start by describing what you need to change. The platform brings together the relevant information, rules and automation, even when the work spans several systems and languages.">Jag vill att även den som aldrig har jobbat med en agent ska kunna börja med att beskriva vad som behöver ändras. Plattformen håller ihop underlag, regler och automatiseringar, även när flera system och programmeringsspråk är inblandade.</p>
+              <p data-en="I mentor colleagues and give talks. The questions people ask usually give me a good sense of what I need to make simpler.">Jag handleder kollegor och håller föredrag. Frågorna jag får brukar ge mig en bra bild av vad jag behöver göra enklare.</p>
               <div class="journal-actions"><a class="journal-link" href="./resume.html" data-en="My CV">Mitt CV</a></div>
             <div class="page-footer" aria-hidden="true"><span>01</span></div>
             </article>
             <article class="chapter" id="verksamheten" data-world-panel aria-labelledby="businessTitle">
               <h2 id="businessTitle" data-en="How I got here">Vägen hit</h2>
-              <p data-en="I started in sales. I learned to work out what someone needed, find a way forward and make sure we could deliver what we’d promised.">Försäljningen kom först. Jag lärde mig att förstå vad någon behövde, hitta en väg framåt och se till att det vi lovade gick att leverera.</p>
-              <p data-en="Over time I took on decisions about products, technology, deliveries and how we ran the business. I worked out how things should get done and trained the people doing the work, including their managers. That pattern has come up in several businesses since.">Därifrån växte ansvaret till produktval, teknik, leveranser och hur verksamheten skulle fungera. Jag byggde upp arbetssätt och utbildade medarbetare och chefer. Det mönstret har återkommit i flera olika verksamheter.</p>
-              <p data-en="Building businesses, moving goods across borders and putting on shows have all stayed with me. When we build something, I still think about who’ll buy it, who’ll use it and what it’ll take to keep it running.">Företagsbyggen, internationell logistik och showproduktion har satt sina spår. Jag tänker fortfarande på hur det vi bygger ska säljas, användas och hållas igång.</p>
+              <p data-en="I started in sales. What does the person in front of me need? If I say we can do it, how are we going to make it happen?">Jag började med försäljning. Vad behöver den jag har framför mig? Och om jag lovar att vi kan ordna det, hur ska det gå till?</p>
+              <p data-en="Over time, my job grew to include choosing products and technology, coordinating deliveries and making things work day to day. I developed ways of working and trained both staff and managers.">Med tiden blev det också mitt jobb att välja produkter och teknik, få ihop leveranserna och se till att det fungerade i vardagen. Jag tog fram arbetssätt och utbildade både medarbetare och chefer.</p>
+              <p data-en="Building businesses, working in international logistics and producing shows have all stayed with me. Even when I’m writing code, I think about who’ll buy what we’re building, who’ll use it and how we’ll keep it running.">Jag har varit med och byggt företag, jobbat med internationell logistik och producerat shower. Det har satt sina spår. Även när jag sitter och skriver kod funderar jag på vem som ska köpa det vi bygger, vem som ska använda det och hur vi ska hålla det igång.</p>
               <div class="journal-actions"><a class="journal-link" href="./projects.html" data-en="Some of that work">Några av arbetena</a></div>
             <div class="page-footer" aria-hidden="true"><span>02</span></div>
             </article>
             <article class="chapter" id="tekniken" data-world-panel aria-labelledby="technologyTitle">
               <h2 id="technologyTitle" data-en="How I think">Hur jag tänker</h2>
-              <p data-en="I like to follow an idea a couple of steps further. What would it need from the rest of the system? Who’s going to work with it? What happens when things change?">Jag brukar följa en lösning ett par led bort. Vad behöver den av andra delar? Vem ska arbeta med den? Vad händer när förutsättningarna ändras?</p>
-              <p data-en="I want to be able to take it apart, understand it and change it. I ask early what it’ll take to run, what it’ll cost and what it depends on. Something that’s easy to get started with should be easy to live with, too.">Jag vill kunna plocka isär den, förstå den och ändra den. Drift, kostnader och beroenden hör till de tidiga frågorna. Det som är enkelt att börja med ska helst också gå att leva med.</p>
-              <p data-en="I like trying things out. Before we use something for real, I want to know what we gain and what we’re taking on. What should we build ourselves, what can we reuse and what can we leave out?">Jag provar gärna nytt. När det ska användas på riktigt vill jag veta vad vi vinner på det och vad vi tar på oss. Vad ska vi bygga själva, vad kan vi återanvända och vad kan vi välja bort?</p>
-              <p data-en="I like taking responsibility all the way from the first idea and first line of code to security, delivery and how the software works day to day. I still want to be writing code and learning what works in practice.">Jag vill kunna ta ansvar hela vägen, från första idén och första kodraden till säkerhet, leverans och hur lösningen fungerar i vardagen. Jag vill fortfarande vara den som skriver kod och lär mig vad som fungerar i praktiken.</p>
+              <p data-en="If we replace this part, what else will we have to replace? I like to follow an idea a couple of steps further, preferably before I get too attached to it.">Om vi byter ut den här delen, vad mer måste vi då byta? Jag brukar följa en lösning ett par led till, gärna innan jag har hunnit bli för förtjust i den.</p>
+              <p data-en="I want to be able to take apart what we build, understand it and change it. What will it cost to keep it running? Who’s going to do that? Something that’s easy to get started with should be easy to live with, too.">Jag vill kunna plocka isär det vi bygger, förstå det och ändra det. Vad kostar det att hålla igång? Vem ska göra det? Det som är enkelt att börja med ska helst också gå att leva med.</p>
+              <p data-en="I like trying things out. Before we use something for real, I want to know what we gain and what we’re taking on. What do we need to build ourselves? What can we reuse? And what can we leave out altogether?">Jag provar gärna nytt. När det ska användas på riktigt vill jag veta vad vi vinner och vad vi tar på oss. Vad behöver vi bygga själva? Vad kan vi återanvända? Och vad kan vi strunta i helt?</p>
+              <p data-en="I want to be involved from the first idea through to delivery, take responsibility for security and see how it works for the people using it. And I want to keep writing the code myself.">Jag vill vara med hela vägen från idé till leverans, ta ansvar för säkerheten och se hur det fungerar för dem som använder det. Och jag vill fortsätta skriva koden själv.</p>
               <div class="journal-actions"><a class="journal-link" href="./projects.html#fragsheet" data-en="An example">Ett exempel</a></div>
             <div class="page-footer" aria-hidden="true"><span>03</span></div>
             </article>
             <article class="chapter" id="nyfikenheten" data-world-panel aria-labelledby="curiosityTitle">
               <h2 id="curiosityTitle" data-en="Curiosity and the future">Nyfikenhet och framtiden</h2>
-              <p data-en="I’ve always wanted to understand how things work and what we could do with them. What excites me most about the future of technology is not necessarily what technology itself will become, but what people will become capable of because of it.">Jag har alltid velat förstå hur saker fungerar och vad man skulle kunna göra med dem. Det som fascinerar mig mest med teknikens framtid är egentligen inte vad tekniken kommer att bli, utan vad människor kommer att kunna göra tack vare den.</p>
-              <p data-en="I want to help build a future where people's ability to realise their ideas isn't limited by their technical knowledge. I believe we've only scratched the surface of what we're capable of.">Jag vill bidra till en framtid där människors möjligheter att förverkliga sina idéer inte begränsas av deras tekniska förkunskaper. Jag tror att vi bara har skrapat på ytan av vad vi som människor är kapabla till.</p>
               <p data-en="Space, maths and questions I can’t quite put down. I can spend a while there. Sometimes I end up building something. Sometimes I’m happy just turning it over in my head.">Rymden, matematik och frågor som inte riktigt släpper. Där kan jag bli kvar ett tag. Ibland leder det till något jag bygger. Ibland räcker det att fundera.</p>
+              <p data-en="I’ve always wanted to understand how things work. As soon as I start to get the hang of something, another question usually comes up. What else could we do with this?">Jag har alltid velat förstå hur saker fungerar. Och så fort jag börjar förstå brukar nästa fråga dyka upp. Vad mer skulle man kunna göra med det här?</p>
+              <p data-en="That’s probably what makes me most curious about the future. Think of all the people who know exactly what they’d like to do but lack the technical skills to get started. I want to help make it easier for them to try out their ideas.">Det är nog det som gör mig mest nyfiken på framtiden. Tänk på alla som vet precis vad de skulle vilja göra men saknar de tekniska kunskaperna för att komma igång. Jag vill vara med och göra det lättare för dem att prova sina idéer.</p>
               <div class="journal-actions"><a class="journal-link" href="./contact.html" data-en="Drop me a line">Skriv en rad</a></div>
             <div class="page-footer" aria-hidden="true"><span>04</span></div>
+            </article>
+            <article class="chapter" id="mellan-bladen" data-world-panel hidden aria-labelledby="looseTitle">
+              <h2 id="looseTitle" data-en="A loose page">Ett löst blad</h2>
+              <p data-en="How far can you go off on a tangent and still call it a CV? After a lap around the track and a trip through space, I’ll leave that one open.">Hur långt kan man egentligen gå på ett sidospår och fortfarande kalla det ett CV? Efter ett varv på racerbanan och en tur i rymden låter jag den frågan hänga i luften.</p>
+              <button type="button" class="loose-disk" data-floppy>
+                <svg viewBox="0 0 106 108" aria-hidden="true">
+                  <path d="M3 2h89l11 11v92H3Z" fill="#253952" stroke="#0f1822" stroke-width="3"/>
+                  <path d="M19 3h64v34H19Z" fill="#b9c3c6"/><path d="M28 4h19v32H28Z" fill="#101c2a"/>
+                  <path d="M15 47h76v57H15Z" fill="#fcf1d4"/><path d="M15 94h76v10H15Z" fill="#bd4935"/>
+                  <path d="M19 62h68m-68 13h68M19 88h68" stroke="#bfa88b"/>
+                  <text x="24" y="72" font-size="16" fill="#293d60" font-family="monospace" transform="rotate(-8 52 72)">A:&#92;??</text>
+                  <path d="M6 91h5v7H6Zm89 0h5v7h-5Z" fill="#141619"/>
+                </svg>
+                <span data-en="Pick up the floppy">Ta disketten</span>
+              </button>
+              <div class="journal-actions" data-mount-hint hidden>
+                <p data-en="Type MOUNT on the command line in my CV and press Enter.">Skriv MOUNT på kommandoraden i mitt CV och tryck på Enter.</p>
+                <a class="journal-link" href="./resume.html" data-en="Open my CV">Öppna mitt CV</a>
+              </div>
+              <div class="page-footer" aria-hidden="true"><span>04 ½</span></div>
             </article>
           </div>
         </div>
@@ -120,10 +192,11 @@
     <form method="dialog" class="dialog-actions"><button class="system-button" autofocus>OK</button></form>
   </dialog>
   <script src="./assets/js/language.js" defer></script>
-  <script src="./assets/js/desktop-windows.js?v=20261212" defer></script>
-  <script src="./assets/js/portfolio.js?v=20261119-shortcuts" defer></script>
-  <script src="./assets/js/worlds.js?v=20261212" defer></script>
-  <script src="./assets/js/extras.js?v=20261212" defer></script>
-  <script src="./assets/js/run.js" defer></script>
+  <script src="./assets/js/desktop-windows.js?v=20261212b" defer></script>
+  <script src="./assets/js/portfolio.js?v=20261212b" defer></script>
+  <script src="./assets/js/worlds.js?v=20261212b" defer></script>
+  <script src="./assets/js/extras.js?v=20261212b" defer></script>
+  <script src="./assets/js/discoveries.js?v=20261212b" defer></script>
+  <script src="./assets/js/run.js?v=20261212b" defer></script>
 </body>
 </html>

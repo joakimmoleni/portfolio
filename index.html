@@ -73,6 +73,9 @@
     ]
   }
   </script>
+  <link rel="stylesheet" href="./assets/css/shell.css?v=20261212b">
+  <link rel="stylesheet" href="./assets/css/discoveries.css?v=20261212b">
+  <link rel="stylesheet" href="./assets/css/stockholm.css?v=20261212b">
 </head>
 <body>
   <a class="skip-link" href="#main" data-en="Skip to content">Hoppa till innehåll</a>
@@ -105,14 +108,15 @@
             <p class="eyebrow" data-en="Software engineer · Stockholm">Systemutvecklare · Stockholm</p>
             <h1 id="entryTitle">Joakim Moléni</h1>
             <p class="intro-lead" data-en="I want to understand the whole thing.">Jag vill förstå hela grejen.</p>
-            <p data-en="These days I work with mainframe systems and developer platforms. My experience building businesses and producing shows still shapes how I think.">I dag arbetar jag med stordatorsystem och utvecklarplattformar. Mina erfarenheter från företagsbyggen och produktion följer med i hur jag tänker.</p>
+            <p data-en="I write COBOL and assembler on the mainframe. I also build tools that help people find their way around systems that took decades to build.">Jag skriver COBOL och assembler på stordator. Jag bygger också verktyg som gör det lättare att hitta rätt i system som vuxit fram under flera decennier.</p>
             <details class="intro-more">
               <summary data-en="How I work">Så jobbar jag</summary>
-              <p data-en="I’m an engineer at heart. I want to understand how things work, how the pieces fit together and what we could do better.">Jag är ingenjör i grunden. Jag vill förstå hur saker fungerar, hur delarna hänger ihop och vad vi skulle kunna göra bättre.</p>
-              <p data-en="I take ideas all the way to working software. That means writing code, making technical decisions, understanding the business and making things work for the people who use them.">Jag bygger lösningar från idé till verklighet. Det innebär att skriva kod, göra teknikval, förstå verksamheten och få det hela att fungera för människorna som ska använda det.</p>
-              <p data-en="What drives me is helping more people achieve more through technology.">Det som driver mig är möjligheten att göra fler människor kapabla att åstadkomma mer med hjälp av teknik.</p>
-              <p><a href="./resume.html?panel=work#job-seb" data-en="My work at SEB">Mitt arbete på SEB</a></p>
+              <p data-en="When someone asks if we can change a field, I want to know where that value ends up. Who reads it? What runs overnight? What happens to the records we already have?">Om någon frågar om vi kan ändra ett fält vill jag gärna veta var värdet tar vägen. Vem läser det? Vad körs i natt? Vad händer med allt som redan finns sparat?</p>
+              <p data-en="I like working that out. Even better when I can build something that lets the next person figure it out on their own.">Jag gillar att reda ut sånt. Ännu roligare är det när jag kan bygga något som gör att nästa person kan ta reda på det själv.</p>
+              <p data-en="I’ve sold and built websites, helped build businesses and produced shows. All of that comes in handy when I’m deciding what’s worth building and what we can leave out.">Jag har sålt och byggt hemsidor, varit med och byggt upp företag och producerat shower. Det har jag nytta av när jag ska avgöra vad som är värt att bygga och vad vi kan strunta i.</p>
+              <a href="./resume.html?panel=work#job-seb" data-en="My work at SEB">Mitt arbete på SEB</a>
             </details>
+            <a class="try-case" href="./projects.html#flytten" data-en="Try it · What happens to 0042?">Prova själv · Vad händer med 0042?</a>
           </section>
           <button type="button" class="stockholm" hidden aria-label="Stockholm. Växla mellan dag och natt" data-en-aria-label="Stockholm. Switch between day and night" title="Växla mellan dag och natt" data-en-title="Switch between day and night">
             <canvas width="240" height="140" aria-hidden="true"></canvas>
@@ -123,14 +127,14 @@
           <div id="panel-identity">
             <a class="program-link" id="panel-dual" href="./resume.html">
               <svg aria-hidden="true"><use href="#icon-document"/></svg>
-              <span class="program-copy"><strong>CV</strong><span data-en="My work in technology and business.">Erfarenhet från teknik och verksamhet.</span></span>
+              <span class="program-copy"><strong>CV</strong><span data-en="Experience, skills and a printable CV.">Erfarenhet, kompetenser och PDF.</span></span>
               <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
           <div id="panel-work">
             <a class="program-link" id="panel-projects" href="./projects.html">
               <svg aria-hidden="true"><use href="#icon-projects"/></svg>
-              <span class="program-copy"><strong data-en="Projects">Projekt</strong><span data-en="From coaching players to building businesses.">Från spelcoaching till företagsbyggen.</span></span>
+              <span class="program-copy"><strong data-en="Projects">Projekt</strong><span data-en="Real projects and two problems to solve.">Utvalda arbeten och två problem att lösa.</span></span>
               <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
@@ -149,7 +153,10 @@
             </a>
           </div>
         </nav>
-        <h2 class="arcade-title" data-en="Arcade">Spelhallen</h2>
+        <div class="arcade-title">
+          <h2 data-en="Arcade">Spelhallen</h2>
+          <button type="button" class="record-book" data-discover="records" hidden><span data-en="Personal bests &amp; discoveries">Rekord och upptäckter</span> <b data-progress></b></button>
+        </div>
         <div class="arcade-shelf">
           <button type="button" id="rally-open" class="rally-cover" aria-haspopup="dialog" aria-controls="rally-window" aria-label="Öppna Spökvarvet, ett rallyspel" hidden data-en-aria-label="Open Spökvarvet, a rally game">
             <span class="rally-sleeve">
@@ -236,16 +243,17 @@
     </details>
   </dialog>
   <script src="./assets/js/language.js" defer></script>
-  <script src="./assets/js/arcade-scores.js?v=20261119-lang" defer></script>
-  <script src="./assets/js/desktop-windows.js?v=20261212" defer></script>
+  <script src="./assets/js/arcade-scores.js?v=20261212b" defer></script>
+  <script src="./assets/js/desktop-windows.js?v=20261212b" defer></script>
   <script src="./assets/js/rally-engine.js?v=20261117-sectors" defer></script>
   <script src="./assets/js/rally-scene.js?v=20261119-lang" defer></script>
   <script src="./assets/js/rally.js?v=20261119-shortcuts" defer></script>
   <script src="./assets/js/periapsis-engine.js?v=20261117-sectors" defer></script>
   <script src="./assets/js/periapsis.js?v=20261119-shortcuts" defer></script>
-  <script src="./assets/js/portfolio.js?v=20261119-shortcuts" defer></script>
-  <script src="./assets/js/stockholm.js" defer></script>
-  <script src="./assets/js/extras.js?v=20261212" defer></script>
-  <script src="./assets/js/run.js" defer></script>
+  <script src="./assets/js/portfolio.js?v=20261212b" defer></script>
+  <script src="./assets/js/stockholm.js?v=20261212b" defer></script>
+  <script src="./assets/js/extras.js?v=20261212b" defer></script>
+  <script src="./assets/js/discoveries.js?v=20261212b" defer></script>
+  <script src="./assets/js/run.js?v=20261212b" defer></script>
 </body>
 </html>

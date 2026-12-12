@@ -7,7 +7,7 @@
   const themeToggle = document.getElementById('themeToggle');
   const programs = startPanel?.querySelector('.start-extras');
   const programsSummary = programs?.querySelector('summary');
-  let aboutTrigger;
+  let aboutTrigger = startButton;
 
   function closeStart(restoreFocus = false) {
     if (!startPanel || !startButton) return;
@@ -57,7 +57,7 @@
       window.DesktopWindows.opened(aboutDialog);
     };
     window.DesktopWindows.register(aboutDialog, {
-      title: 'Om den här datorn', englishTitle: 'About this computer', icon: './favicon.svg', restore: showAbout
+      title: 'Om den här datorn', englishTitle: 'About this computer', icon: './favicon.svg', remember: true, restore: showAbout
     });
     aboutDialog.addEventListener('keydown', event => {
       if (event.key === 'Escape') { event.preventDefault(); aboutDialog.close(); }
@@ -133,15 +133,103 @@
     try { localStorage.setItem('theme', theme); } catch (error) { /* The preference is optional. */ }
   });
 
+  function makeCalendar(tray) {
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'tray';
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-controls', 'desktop-calendar');
+    button.append(...tray.childNodes);
+    const panel = document.createElement('section');
+    panel.className = 'window calendar';
+    panel.id = 'desktop-calendar';
+    panel.hidden = true;
+    panel.setAttribute('aria-labelledby', 'calendar-month');
+    panel.innerHTML = `
+      <div class="titlebar">
+        <button type="button" class="title-button" aria-label="Föregående månad" data-en-aria-label="Previous month"></button>
+        <h2 id="calendar-month" aria-live="polite"></h2>
+        <button type="button" class="title-button" aria-label="Nästa månad" data-en-aria-label="Next month"></button>
+      </div>
+      <table><thead><tr></tr></thead><tbody></tbody></table>
+      <button class="system-button" type="button"></button>`;
+    tray.replaceWith(button, panel);
+    PortfolioLanguage.render(panel);
+    const [prev, next, today] = panel.querySelectorAll('button');
+    const month = panel.querySelector('h2');
+    const head = panel.querySelector('tr');
+    const days = panel.querySelector('tbody');
+    const stockholm = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm' });
+    let offset = 0;
+    function draw() {
+      const now = new Date();
+      const [year, index, day] = stockholm.format(now).split('-').map(Number);
+      const locale = PortfolioLanguage.choose('sv-SE', 'en-GB');
+      const date = now.toLocaleDateString(locale, { timeZone: 'Europe/Stockholm', dateStyle: 'full' });
+      button.title = 'Stockholm · ' + date;
+      button.setAttribute('aria-label', PortfolioLanguage.choose('Kalender', 'Calendar') + ' · Stockholm · ' + clock.textContent);
+      if (panel.hidden) return;
+      const first = new Date(year, index - 1 + offset, 1);
+      month.textContent = first.toLocaleDateString(locale, { month: 'long', year: 'numeric' });
+      today.textContent = PortfolioLanguage.choose('I dag', 'Today') + ' · ' + date;
+      head.replaceChildren();
+      for (const name of PortfolioLanguage.choose('Må Ti On To Fr Lö Sö', 'Mo Tu We Th Fr Sa Su').split(' ')) {
+        const th = document.createElement('th');
+        th.scope = 'col';
+        th.textContent = name;
+        head.append(th);
+      }
+      days.replaceChildren();
+      const start = (first.getDay() + 6) % 7;
+      const last = new Date(year, index + offset, 0).getDate();
+      for (let i = 1 - start; i <= last; i += 7) {
+        const row = days.insertRow();
+        for (let n = i; n < i + 7; n++) {
+          const cell = row.insertCell();
+          if (n >= 1 && n <= last) cell.textContent = n;
+          if (!offset && n === day) cell.setAttribute('aria-current', 'date');
+        }
+      }
+    }
+    function close() {
+      panel.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+    }
+    button.addEventListener('click', () => {
+      if (!panel.hidden) return close();
+      offset = 0;
+      panel.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      draw();
+    });
+    prev.addEventListener('click', () => { offset--; draw(); });
+    next.addEventListener('click', () => { offset++; draw(); });
+    today.addEventListener('click', () => { offset = 0; draw(); });
+    for (const name of ['click', 'focusin']) document.addEventListener(name, event => {
+      if (!panel.hidden && !panel.contains(event.target) && !button.contains(event.target)) close();
+    });
+    document.addEventListener('keydown', event => {
+      if (panel.hidden || event.key !== 'Escape') return;
+      event.preventDefault();
+      close();
+      button.focus();
+    });
+    window.addEventListener('portfolio-language', draw);
+    window.addEventListener('pagehide', close);
+    return draw;
+  }
   const clock = document.getElementById('clock');
   if (clock) {
     const formatter = new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit' });
+    const tray = document.querySelector('.tray');
+    const refreshCalendar = tray && makeCalendar(tray);
     let clockTimer;
     function updateClock() {
       clearTimeout(clockTimer);
       const now = new Date();
       clock.textContent = formatter.format(now);
       clock.dateTime = now.toISOString();
+      refreshCalendar?.();
       clockTimer = setTimeout(updateClock, 60000 - (Date.now() % 60000));
     }
     updateClock();

@@ -58,7 +58,7 @@
     }
     const first = items.querySelector('button:not([hidden])');
     for (const {button} of choices) button.classList.toggle('run-match', !!value && button === first);
-    empty.hidden = !!first || value === 'starfield.scr';
+    empty.hidden = !!first || ['starfield.scr','bsod','crash'].includes(value);
   }
   function show() {
     if (document.querySelector('dialog:modal')) return;
@@ -93,6 +93,10 @@
     if (query() === 'starfield.scr') {
       dialog.close();
       starfield();
+      window.dispatchEvent(new Event('portfolio-stars'));
+    } else if (['bsod','crash'].includes(query())) {
+      dialog.close();
+      window.dispatchEvent(new Event('portfolio-blue'));
     } else if (query()) items.querySelector('button:not([hidden])')?.click();
     else input.focus();
   });

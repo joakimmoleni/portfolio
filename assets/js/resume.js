@@ -359,6 +359,10 @@
     feedback.textContent = '';
     commandAwaitingData = false;
     if (!command) return;
+    if (command === 'mount' || command === 'mount a:') {
+      window.dispatchEvent(new Event('portfolio-mount'));
+      return;
+    }
     if (command === 'submit' || command === 'sub') {
       feedback.textContent = 'JM00007I  JOB00007  RC=0000  ·  ' +
         (resumeLang === 'sv' ? 'Start → Kör… → starfield.scr' : 'Start → Run… → starfield.scr');
@@ -472,7 +476,7 @@
   });
   document.addEventListener('keydown', event => {
     if (event.defaultPrevented || event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || document.querySelector('dialog:modal')) return;
-    if (event.target.closest('.extras-window')) return;
+    if (event.target.closest('.extras-window') || document.querySelector('.resume-window[hidden], #desktop-calendar:not([hidden])')) return;
     const field = event.target.closest('input, textarea, select, [contenteditable]:not([contenteditable="false"])');
     if (field && field !== document.getElementById('resumeCommand')) return;
     if (event.key === 'F1') { event.preventDefault(); showHelp(); }

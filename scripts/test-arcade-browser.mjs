@@ -100,6 +100,9 @@ async function check() {
       id('rally-go').click();
       for (let i=0;i<400 && id('rally-wallpaper').hidden;i++) advance();
       assert(!id('rally-wallpaper').hidden && id('rally-progress').textContent === '100 %', 'finish a complete lap');
+      doc.querySelector('.record-book').click();
+      assert(doc.querySelector('.personal-bests strong').textContent.includes(':'), 'best lap saved');
+      doc.querySelector('.discovery').close();
       const board=id('rally-scores'), initials=id('rally-initials');
       assert(board.open && fits(initials), 'initials fit after finishing');
       initials.value=width===320?'PIX':'ÅKE';
@@ -108,7 +111,16 @@ async function check() {
       for(let i=0;i<80 && !form.hidden;i++) await new Promise(resolve=>setTimeout(resolve,50));
       assert(form.hidden && board.querySelector('ol').textContent.includes(initials.value),'shared score accepted');
       if(width===1024) assert(board.querySelector('ol').textContent.includes('PIX'),'another player remains on the board');
+      if (width === 1024) {
+        for (const key of ['blue','stars','trace','flyby']) win.localStorage.setItem('moleni-found-' + key,'1');
+        doc.querySelector('.record-book').click();
+        doc.querySelector('.prize button').click();
+        assert(doc.documentElement.hasAttribute('data-midnight'), 'unlock desktop before choosing finish frame');
+        doc.querySelector('.discovery:modal').close();
+      }
       id('rally-wallpaper').click();
+      assert(!doc.documentElement.hasAttribute('data-midnight') && win.localStorage.getItem('moleni-midnight') !== '1', 'latest wallpaper wins');
+      for (const key of ['blue','stars','trace','flyby']) win.localStorage.removeItem('moleni-found-' + key);
       assert(doc.documentElement.hasAttribute('data-rally-wallpaper'), 'apply finish frame');
       const reset = id('themeToggle').nextElementSibling;
       reset.click();
@@ -132,7 +144,7 @@ async function check() {
       }
       function checkShortcuts(doc, lang) {
         const rail = doc.querySelector('.desktop-shortcuts');
-        if (rail.children.length !== 7) throw Error('Incomplete desktop on ' + doc.location.pathname);
+        if (rail.children.length !== 8 || !rail.querySelector('[data-discover=bin]')) throw Error('Incomplete desktop on ' + doc.location.pathname);
         const links = {};
         for (const game of ['space', 'rally']) {
           const icon = rail.querySelector('[data-shortcut="' + game + '"]');
@@ -251,7 +263,12 @@ async function check() {
       const desk = await open('/index.html?lang=en');
       const scene = desk.querySelector('.stockholm');
       const theme = desk.documentElement.dataset.theme;
+      const season = desk.querySelector('.stockholm-season');
+      const originalArt = scene.querySelector('canvas').toDataURL();
+      season.selectedIndex = (season.selectedIndex + 1) % 4;
+      season.dispatchEvent(new Event('change'));
       const previousArt = scene.querySelector('canvas').toDataURL();
+      if (originalArt === previousArt) throw Error('Season did not change');
       scene.click();
       await Promise.resolve();
       if (desk.documentElement.dataset.theme === theme || scene.querySelector('canvas').toDataURL() === previousArt) {
@@ -310,6 +327,72 @@ async function check() {
       if (!profile.getElementById('extras-mirc').open || !profile.querySelector('.extras-chat-log').textContent.includes('/join #exposure_')) {
         throw Error('Missing profile clue');
       }
+      // Follow a real cross-page route, carrying open programs and the floppy.
+      profile.querySelector('[data-wallpaper]').click();
+      if (profile.querySelector('.contact-stage').dataset.sky !== 'midnight') throw Error('Profile wallpaper');
+      profile.getElementById('extras-chat-input').value = '/np';
+      profile.querySelector('.amp-sticker').click();
+      profile.querySelector('[data-player-select="6"]').click();
+      const book = await open('/about.html?lang=sv');
+      if (!book.getElementById('extras-mirc').open || book.getElementById('extras-chat-input').value !== '/np' ||
+          book.getElementById('extras-player').hidden || !book.querySelector('#extras-player.is-playing') || book.querySelector('[data-player-select="6"]').getAttribute('aria-pressed') !== 'true') {
+        throw Error('Open tools lost state on navigation');
+      }
+      for (const app of ['winamp','mirc']) book.querySelector('[data-extra-close="' + app + '"]').click();
+      book.querySelector('.book-ribbon').click();
+      if (book.getElementById('mellan-bladen').hidden) throw Error('Ribbon did not open hidden page');
+      book.querySelector('[data-floppy]').click();
+      if (book.querySelector('[data-mount-hint]').hidden) throw Error('Floppy link missing');
+      const machine = await open(book.querySelector('[data-mount-hint] a').href);
+      if (machine.querySelector('[data-mount]').hidden) throw Error('Disk not carried to CV');
+      if (width === 390) machine.querySelector('[data-mount]').click();
+      else {
+        const input = machine.getElementById('resumeCommand');
+        input.value = 'MOUNT';
+        input.form.requestSubmit();
+      }
+      const exercise = machine.querySelector('.job-panel:modal');
+      if (!exercise || exercise.scrollWidth > exercise.clientWidth + 1) throw Error('Missing or oversized COBOL exercise');
+      const testJob = expected => {
+        exercise.querySelector('.system-button').click();
+        if (!exercise.querySelector('[role=status]').textContent.includes(expected)) throw Error('Unexpected return code');
+      };
+      testJob('RC=0008');
+      exercise.querySelector('select').value = '999';
+      testJob('RC=0000');
+      exercise.close();
+      const demo = await open('/projects.html?lang=en#flytten');
+      demo.querySelector('[name=format][value=text]').click();
+      demo.querySelector('[data-main-maximize]').click();
+      demo.querySelector('[data-main-minimize]').click();
+      if (!demo.querySelector('.desktop[data-minimized][data-maximized]')) throw Error('Window controls');
+      demo.querySelector('a.task-button').click();
+      if (demo.querySelector('.desktop[data-minimized]') || demo.getElementById('flytten').hidden ||
+          !demo.querySelector('[name=format][value=text]').checked) throw Error('Project state lost on restore');
+      demo.querySelector('.tray').click();
+      const calendar = demo.getElementById('desktop-calendar');
+      if (calendar.hidden || !calendar.querySelector('[aria-current=date]')) throw Error('Calendar today');
+      calendar.querySelector('.titlebar button:last-child').click();
+      if (calendar.querySelector('[aria-current=date]')) throw Error('Calendar month navigation');
+      demo.querySelector('.tray').click();
+      demo.querySelector('.source-link').click();
+      if (!demo.querySelector('.behind:modal a').href.endsWith('/arcade/leaderboard.mjs')) throw Error('Wrong source link');
+      demo.querySelector('.behind').close();
+      demo.getElementById('startButton').click();
+      demo.querySelector('.start-extras summary').click();
+      demo.querySelector('[data-extras-menu] [data-discover=bin]').click();
+      demo.querySelector('.idea-bin details:last-child summary').click();
+      demo.querySelector('.idea-bin .system-button').click();
+      demo.querySelector('.blue-screen:modal .system-button').click();
+      if (demo.querySelector('dialog:modal') || !demo.querySelector('[name=format][value=text]').checked) throw Error('Simulated crash lost work');
+      demo.querySelector('[data-discover=records]').click();
+      const prize = demo.querySelector('.prize button');
+      if (prize.hidden || demo.querySelectorAll('.finds .found').length < 7) throw Error('Discoveries lost');
+      prize.click();
+      if (!demo.documentElement.hasAttribute('data-midnight')) throw Error('Reward not applied');
+      prize.click();
+      if (demo.documentElement.hasAttribute('data-midnight')) throw Error('Reward not reversible');
+      prize.closest('dialog').close();
       const recovery = await open('/missing-page?lang=en');
       if (recovery.querySelector('h1').textContent !== 'Page not found') throw Error('Untranslated recovery page');
       checkLanguage(recovery, 'en');

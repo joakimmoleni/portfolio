@@ -189,3 +189,73 @@
   .contact-quick { margin-top: 12px; gap: 6px 12px; }
   .contact-quick :is(a,button) { font-size: 13px; }
 }
+
+/* A change of wallpaper swaps the skyline and the colours behind the profile. */
+@media screen {
+  .contact-stage {
+    --horizon: #ffd68d; --sky: #de5630; --near: #492d43; --distant: #b65146;
+    --tint: #e78337; --stripe: #8d330f;
+    background-image: repeating-linear-gradient(135deg, transparent 0 3px, #4974670a 3px 4px);
+  }
+  .contact-stage[data-sky=midnight] {
+    --horizon: #b68eef; --sky: #10254d; --near: #15193a; --distant: #534485;
+    --tint: #7e85df; --stripe: #1a2149;
+  }
+  .contact-stage[data-sky=daylight] {
+    --horizon: #c3efea; --sky: #168fc4; --near: #134a53; --distant: #479490;
+    --tint: #2397a3; --stripe: #06566f;
+  }
+  .contact-stage .contact-masthead {
+    overflow: hidden; min-height: 100px; isolation: isolate;
+    background: linear-gradient(90deg, var(--stripe), transparent 66%),linear-gradient(var(--sky),var(--horizon));
+    border-color: var(--near); box-shadow: inset 0 1px #fff5;
+  }
+  .profile-sky { position: absolute; z-index: -1; right: 0; bottom: 0; width: auto; height: 100%; }
+  .contact-flower { filter: drop-shadow(2px 2px var(--stripe)); }
+  .contact-masthead h1 { font-size: 32px; text-shadow: 2px 2px var(--stripe); color: #fff9d9; }
+  .contact-tabs a[aria-current] { box-shadow: inset 0 3px var(--tint); }
+  .contact-panel-title::before { color: var(--tint); }
+  .profile-header { display: flex; align-items: center; gap: 8px; }
+  .profile-header::before {
+    content: ''; width: 14px; height: 14px;
+    background: var(--tint); clip-path: polygon(35% 0,65% 0,65% 27%,87% 13%,100% 34%,78% 50%,100% 65%,87% 87%,65% 73%,65% 100%,35% 100%,35% 73%,13% 87%,0 65%,22% 50%,0 34%,13% 13%,35% 27%);
+  }
+  .contact-panel-body .contact-greeting { margin-bottom: 10px; }
+  .contact-quick { margin-top: 12px; }
+  .contact-grid { padding-bottom: 10px; }
+  .profile-stickers { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; padding: 0 24px 12px; }
+  .profile-stickers button { display: flex; align-items: center; gap: 7px; padding: 0; background: none; border: 0; min-height: 44px; }
+  .sky-switch { font: bold 13px Tahoma, sans-serif; }
+  .sky-switch:hover span:nth-child(2) { text-decoration: underline; }
+  .sky-switch [role=status] { font-size: 12px; font-weight: normal; color: var(--contact-muted); }
+  .sky-swatch { width: 26px; height: 20px; background: linear-gradient(var(--sky),var(--horizon) 70%,var(--near) 70%); border: 2px solid #fff; outline: 1px solid #748987; }
+  .amp-sticker { margin-left: auto; }
+  .amp-sticker span {
+    display: flex; gap: 4px; align-items: center; justify-content: center;
+    width: 88px; height: 31px; border: 2px outset #acaccf;
+    background: repeating-linear-gradient(#282839 0 2px,#37374d 2px 3px);
+    font: italic 900 11px Tahoma, sans-serif; color: #fff; text-shadow: 1px 1px #111;
+  }
+  .amp-sticker img { width: 20px; height: 20px; image-rendering: pixelated; }
+  .amp-sticker:hover span { color: #fbbc43; }
+  .amp-sticker:active span { border-style: inset; }
+  .profile-picture { background-image: repeating-linear-gradient(0deg,#fff1 0 2px,#0001 2px 3px), linear-gradient(var(--sky),var(--horizon) 65%); background-size: auto; }
+  .contact-quick button { color: var(--contact-ink); }
+}
+@media screen and (max-width: 720px) {
+  .profile-stickers { padding-inline: 12px; }
+  .contact-stage .contact-masthead { min-height: 76px; }
+  .contact-masthead h1 { font-size: 24px; }
+  .contact-flower { font-size: 30px; }
+  .profile-sky { height: 75%; }
+  .interests { grid-template-columns: minmax(0, 38%) minmax(0, 1fr); gap: 8px; }
+}
+@media screen and (max-width: 470px) {
+  .contact-stage .contact-masthead { min-height: 88px; align-items: flex-start; padding-top: 10px; }
+  .profile-sky { height: 68%; }
+  .sky-switch [role=status] { font-size: 11px; }
+  .sky-switch { font-size: 12px; }
+}
+@media print {
+  .profile-stickers, .contact-quick { display: none; }
+}
