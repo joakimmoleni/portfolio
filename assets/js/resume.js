@@ -354,11 +354,23 @@
     else document.getElementById('resumeCommand').focus();
   }
   async function runCommand(raw) {
-    const command = raw.trim().toLowerCase();
+    const command = raw.trim().toLowerCase().replace(/^=([1-5x])$/, '$1');
     const feedback = document.getElementById('commandFeedback');
     feedback.textContent = '';
     commandAwaitingData = false;
     if (!command) return;
+    if (command === 'submit' || command === 'sub') {
+      feedback.textContent = 'JM00007I  JOB00007  RC=0000  ·  ' +
+        (resumeLang === 'sv' ? 'Start → Kör… → starfield.scr' : 'Start → Run… → starfield.scr');
+      return;
+    }
+    if (command === 'time' || command === 'tso time') {
+      const now = new Intl.DateTimeFormat('sv-SE', {
+        timeZone: 'Europe/Stockholm', hour: '2-digit', minute: '2-digit', second: '2-digit'
+      });
+      feedback.textContent = 'TIME ' + now.format(new Date()) + '  STOCKHOLM';
+      return;
+    }
     if (command === 'help' || command === '?') { showHelp(); return; }
     if (command === 'options' || command === 'inriktning') { toggleOptions(); return; }
     if (command === 'print' || command === 'pdf') {
@@ -435,9 +447,26 @@
   langSvBtn.addEventListener('click', () => setResumeLang('sv'));
   document.getElementById('btnExportPdf').addEventListener('click', () => runCommand('print'));
   document.querySelectorAll('[data-resume-command]').forEach(button => button.addEventListener('click', () => runCommand(button.dataset.resumeCommand)));
+  // Like the chat, recall recent commands without saving a visitor's input to disk.
+  const commands = [];
+  let cursor = 0, draft = '';
+  document.getElementById('resumeCommand').addEventListener('keydown', event => {
+    if (event.isComposing || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !commands.length) return;
+    if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
+    event.preventDefault();
+    const input = event.target;
+    if (cursor === commands.length) draft = input.value;
+    cursor = Math.max(0, Math.min(commands.length, cursor + (event.key === 'ArrowUp' ? -1 : 1)));
+    input.value = commands[cursor] ?? draft;
+    input.setSelectionRange(input.value.length, input.value.length);
+  });
   document.getElementById('resumeCommandForm').addEventListener('submit', event => {
     event.preventDefault();
     const input = document.getElementById('resumeCommand');
+    const command = input.value.trim();
+    if (command && command !== commands.at(-1)) commands.push(command);
+    if (commands.length > 20) commands.shift();
+    cursor = commands.length;
     runCommand(input.value);
     input.value = '';
   });

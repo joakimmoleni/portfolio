@@ -154,3 +154,38 @@
   .contact-panel-body { padding: 10px 0; }
   .profile-name, .profile-facts { margin-inline: 0; }
 }
+
+@media screen {
+  .contact-masthead { background: #d76722; }
+  .contact-masthead h1 { letter-spacing: -.05em; text-shadow: 1px 1px #963804; }
+  .contact-masthead small { color: #381b10; font-size: 12px; }
+  .contact-flower { width: .95em; height: .95em; color: #fff3be; }
+  .contact-tabs a, .mirc-launch, .contact-panel-title { font-size: 13px; color: #355952; }
+  .profile-name, .profile-facts, .profile-email { font-size: 13px; }
+  .contact-panel-body p { font-size: 16px; }
+  .profile-picture .crt { position: absolute; inset: 0; z-index: 2; border: 0; background: transparent; padding: 0; width: 100%; }
+  .profile-picture .crt:focus-visible { outline: 2px solid #154b4d; outline-offset: -4px; }
+  .crt:is(:hover,:focus-visible) + svg path:nth-child(4) { fill: #102737; }
+  .crt:is(:hover,:focus-visible) + svg path:nth-child(6) { stroke: #8dff8d; }
+  .contact-quick { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin-top: 20px; }
+  .contact-quick :is(button,a) { display: inline-flex; align-items: center; min-height: 44px; font-size: 14px; }
+  .contact-quick a { background: #236559; border-bottom: 3px solid #133a31; color: #fff; padding: 6px 17px; font-weight: bold; text-decoration: none; border-radius: 3px; }
+  .contact-quick a:hover { background: #134d42; }
+  .contact-quick button { border: 0; padding: 0; background: none; text-decoration: underline; text-underline-offset: 3px; }
+  .contact-panel-body .copy-feedback { font-size: 13px; margin: 8px 0 0; overflow-wrap: anywhere; }
+  .copy-feedback:empty { display: none; }
+  .interests dt { color: var(--contact-muted); }
+  .interests { font-size: 14px; grid-template-columns: minmax(70px,auto) 1fr; }
+}
+@media screen and (max-width: 620px) {
+  .contact-topbar { padding-inline: 5px; gap: 5px; }
+  .contact-tabs a, .mirc-launch { font-size: clamp(10px,3vw,13px); padding-inline: 3px; }
+  .contact-masthead { padding-inline: 12px; gap: 6px; }
+  .contact-masthead small { font-size: 10px; }
+  .profile-facts, .profile-email { font-size: 12px; }
+  .contact-panel-body { padding: 16px; }
+  .contact-panel-body p { font-size: 15px; }
+  .interests { font-size: 13px; margin-top: 16px; padding-top: 12px; }
+  .contact-quick { margin-top: 12px; gap: 6px 12px; }
+  .contact-quick :is(a,button) { font-size: 13px; }
+}

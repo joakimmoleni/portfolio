@@ -11,7 +11,7 @@ A personal Windows 2000 desktop, with a few places to explore. Plain HTML, CSS a
 - `contact.html`: a Lunarstorm-inspired profile, using the personal nickname `exposure_`.
 - Start → Program: a completely silent Winamp toy, a local mIRC bot and a temporary editable Notepad. They do not connect to chat servers or load music.
 
-Winamp has a scrollable 16-track nostalgia playlist spanning dance, nu metal and classic rock, starting with Freestyler, Wait and Bleed, Detroit Rock City, 9 PM and Black Dog. Titles and a visual playback clock are the whole demo; there are no audio files. Selecting a playlist track starts its clock; Play/Pause, Stop, seeking and compact mode share the same playback state. Try `/whois exposure_` for the local nickname entry. There are also three small Easter eggs: `/join #exposure_` opens a hidden local channel (return with `/join #lobby`); slapping the bot three times costs you the trout for the current page session; and `how much is the fish?` selects Scooter in Winamp. `/np` reports that selection, and `/winamp` opens the player. The hidden channel's delayed greeting is cancelled when leaving, minimizing or closing it. Track 7 appears as `Track07.mp3`; selecting it reveals a Spårinformation disclosure with Unknown artist/album, Other genre and a comment pointing to the hidden channel.
+Winamp has a scrollable 16-track nostalgia playlist spanning dance, nu metal and classic rock, starting with Freestyler, Wait and Bleed, Detroit Rock City, 9 PM and Black Dog. Titles and a visual playback clock are the whole demo; there are no audio files. Selecting a playlist track starts its clock; Play/Pause, Stop, seeking and compact mode share the same playback state. Try `/whois exposure_` for the local nickname entry. There are also a few Easter eggs: `/join #exposure_` opens a hidden local channel (return with `/join #lobby`); slapping the bot three times costs you the trout for the current page session; and `how much is the fish?` selects Scooter in Winamp. `/np` reports that selection, and `/winamp` opens the player. The hidden channel's delayed greeting is cancelled when leaving, minimizing or closing it. Track 7 appears as `Track07.mp3`; selecting it reveals a Spårinformation disclosure with Unknown artist/album, Other genre and a comment pointing to the hidden channel.
 
 All five main programs share the same desktop shortcuts, Start menu, taskbar, theme control, language switch and system dialog. Theme and extras live in Start. The CV toolbar has the print control. Each main program has its own URL. Ordinary links and browser history keep navigation predictable; closing a program returns to the desktop. The original homepage anchor IDs and resume variant URLs remain valid. The home overview and personal pages remain readable without JavaScript.
 
@@ -29,6 +29,14 @@ Spökvarvet opens from its illustrated sleeve on the desktop. Steering works wit
 
 Periapsis is a horizontal pixel shooter. Fly through three sectors of eight formations and intercept the flagship. Cells unlock twin lasers, prism fire, guided missiles and a paired salvo at 3, 6, 10 and 15 pickups. Early interceptions, unbroken kill chains and a fast, clean boss fight reward repeat runs. It supports arrow keys, WASD and relative dragging. Both games and the desktop programs have taskbar buttons and are listed in Start under Öppna fönster while open or minimized. Closing a game ends that run.
 
+
+## Shortcuts and secrets
+
+- Click Stockholm to switch the whole desktop between day and night. Three switches summon a visitor from Periapsis. Try its hint in Winamp.
+- Start → Run (Alt+K) filters the existing pages and programs. Arrow keys move through the results. Enter opens the first match or the focused button. Run only invokes local controls, never arbitrary URLs, files or shell commands.
+- On a desktop, drag auxiliary windows by their title bars. Double-click the title bar to reset the position. The journal and project browser also have next and previous links below the text.
+- The computer in the contact profile and Winamp's seventh track both point to the same mIRC channel. Follow its clue to the CV and try `SUBMIT`, then use `starfield.scr` in Run. Click or press Escape to return. Reduced motion keeps the star field stationary.
+- The CV accepts `=1` through `=5`, `=X`, and `TSO TIME`. Up and down in the command field recall the last 20 commands for that page only.
 
 ## Arcade scores
 

@@ -20,3 +20,9 @@
   .world-document [data-world-nav], .world-document [data-open-extra] { display: none !important; }
   .world-document * { animation: none !important; filter: none !important; text-shadow: none; color: black !important; }
 }
+
+.page-turn { display: flex; justify-content: space-between; gap: 16px; border-top: 1px solid #89989f70; padding-top: 9px; margin-top: 20px; }
+.page-turn a { font-size: .875rem; display: inline-flex; align-items: center; min-height: 44px; color: inherit; text-decoration: none; overflow-wrap: anywhere; }
+.page-turn a:hover { text-decoration: underline; }
+.page-turn a[rel="next"] { text-align: right; margin-left: auto; }
+@media print { .page-turn { display: none; } }

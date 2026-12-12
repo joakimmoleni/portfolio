@@ -248,6 +248,68 @@ async function check() {
       id('langSvBtn').click();
       id('langEnBtn').click();
       if (note.value !== 'Svenska and English' || !id('extras-notepad-title').textContent.includes('Notepad')) throw Error('Notepad lost its text or label');
+      const desk = await open('/index.html?lang=en');
+      const scene = desk.querySelector('.stockholm');
+      const theme = desk.documentElement.dataset.theme;
+      const previousArt = scene.querySelector('canvas').toDataURL();
+      scene.click();
+      await Promise.resolve();
+      if (desk.documentElement.dataset.theme === theme || scene.querySelector('canvas').toDataURL() === previousArt) {
+        throw Error('Postcard did not change with the theme');
+      }
+      scene.click();
+      if (desk.querySelector('.flyby')) throw Error('Early arcade clue');
+      scene.click();
+      if (!desk.querySelector('.flyby')) throw Error('Missing arcade clue');
+      scene.click();
+      desk.getElementById('startButton').click();
+      desk.querySelector('.run-launcher').click();
+      const run = desk.querySelector('.run-box');
+      const field = run.querySelector('input');
+      if (!run.open || desk.activeElement !== field || run.scrollWidth > run.clientWidth + 1) throw Error('Run layout or focus');
+      const submit = value => {
+        field.value = value;
+        field.dispatchEvent(new Event('input'));
+        run.querySelector('form').requestSubmit();
+      };
+      submit('not-a-program');
+      if (!run.open || run.querySelector('[role=status]').hidden) throw Error('Unknown Run command');
+      submit('Winamp.exe');
+      if (run.open || desk.getElementById('extras-player').hidden) throw Error('Program not launched');
+      desk.querySelector('[data-extra-close="winamp"]').click();
+      desk.getElementById('startButton').click();
+      desk.querySelector('.run-launcher').click();
+      submit('starfield.scr');
+      if (!desk.querySelector('.starfield:modal')) throw Error('Missing screen saver');
+      desk.querySelector('.starfield button').click();
+      if (desk.querySelector('.starfield:modal')) throw Error('Screen saver stuck');
+
+      const terminal = await open('/resume.html?lang=sv');
+      const command = terminal.getElementById('resumeCommand');
+      command.value = 'SUBMIT';
+      command.form.requestSubmit();
+      if (!terminal.getElementById('commandFeedback').textContent.includes('starfield.scr')) throw Error('Missing job output');
+      command.value = 'draft';
+      command.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowUp'}));
+      if (command.value !== 'SUBMIT') throw Error('No command recall');
+      command.dispatchEvent(new KeyboardEvent('keydown', {key:'ArrowDown'}));
+      if (command.value !== 'draft') throw Error('Command draft lost');
+      for (const page of ['about', 'projects']) {
+        const world = await open('/' + page + '.html?lang=en');
+        const next = world.querySelector('[data-world-panel]:not([hidden]) a[rel=next]');
+        next.click();
+        const active = world.querySelector('[data-world-panel]:not([hidden])');
+        if (next.hash !== '#' + active.id || world.activeElement !== active.querySelector('h2')) throw Error('Page turn failed');
+        world.querySelector('[data-lang=sv]').click();
+        checkLanguage(world, 'sv');
+        active.querySelector('a[rel=prev]').click();
+        if (!active.hidden) throw Error('Previous page failed');
+      }
+      const profile = await open('/contact.html?lang=en');
+      profile.querySelector('.crt').click();
+      if (!profile.getElementById('extras-mirc').open || !profile.querySelector('.extras-chat-log').textContent.includes('/join #exposure_')) {
+        throw Error('Missing profile clue');
+      }
       const recovery = await open('/missing-page?lang=en');
       if (recovery.querySelector('h1').textContent !== 'Page not found') throw Error('Untranslated recovery page');
       checkLanguage(recovery, 'en');

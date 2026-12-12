@@ -197,6 +197,9 @@
     if (opener && panels[opener.dataset.openExtra]) {
       event.preventDefault();
       openExtra(opener.dataset.openExtra, opener);
+      if (opener.classList.contains('crt') && channel !== '#exposure_') {
+        addLine('*** På skärmen står det /join #exposure_', 'system', '*** On the screen you spot /join #exposure_');
+      }
       return;
     }
     const closer = event.target.closest('[data-extra-close]');
@@ -382,6 +385,7 @@
     addLine(`*** Du har anslutit till ${channel}.`, 'system', `*** You’ve joined ${channel}.`);
     if (channel === '#exposure_') {
       addLine('*** Topic: afk, strax tillbaka', 'system', '*** Topic: afk, back in a bit');
+      addLine('<exposure_> Hittade en gammal diskett. Skriv SUBMIT i CV:t.', 'bot', '<exposure_> Found an old floppy. Type SUBMIT in the CV.');
       addLine('*** /join #lobby tar dig tillbaka.', 'system', '*** /join #lobby takes you back.');
       channelGreeting = setTimeout(() => {
         if (mirc.open && !mirc.hidden && channel === '#exposure_') addLine('<exposure_> fortfarande här?', 'bot', '<exposure_> still here?');
