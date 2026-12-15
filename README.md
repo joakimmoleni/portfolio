@@ -1,6 +1,26 @@
 # Joakim Moléni — Portfolio
 
-A personal Windows 2000 desktop, with a few places to explore. Plain HTML, CSS and JavaScript; no runtime dependencies, install or build step.
+[Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · [CV](https://portfolio.moleni.se/resume.html?lang=en)
+
+I built a Windows 2000-style desktop in plain HTML, CSS and JavaScript. You can explore the site without installing anything. Here are two decisions behind it.
+
+## How do I know a lap time is possible?
+
+The browser sends the steering inputs and the time. The server picks the rules for that season, replays the lap and checks the finish time before saving it. That tells me the run is possible. It can't tell me who was driving.
+
+[How verification works](https://portfolio.moleni.se/projects.html?lang=en#portfolio) · [Read the server code](arcade/leaderboard.mjs) · [Check retries and invalid results](scripts/test-arcade-scores.mjs)
+
+## What if an earlier request finishes last?
+
+Open a CV view and switch to another while the file is still loading. The last choice should win, even if the earlier request fails. The test holds the first response back until the second view is ready, then tries both outcomes.
+
+[Try the CV](https://portfolio.moleni.se/resume.html?lang=en) · [Read the implementation](assets/js/resume.js) · [Read the regression tests](scripts/test-resume.mjs)
+
+## A mainframe example you can run
+
+[Where did 0042 go?](https://portfolio.moleni.se/projects.html?lang=en#flytten) is a fictional export problem. The [companion test](scripts/test-export.mjs) adds a second valid item, `42`. Both files contain two rows and seven units. Only one gives the warehouse the right quantities per item.
+
+Run `node scripts/test-export.mjs` with Node.js 24 to compare the two exports. No mainframe access or external data is needed.
 
 ## Programs
 

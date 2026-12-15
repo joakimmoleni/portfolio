@@ -4,24 +4,23 @@ Approved English profile wording for the professional profile, independent of an
 
 ## Headline
 
-Software Engineer | Systems & Platform Engineering | Developer Experience | Architecture & Product Development
+Software Engineer | Developer Platforms & Mainframe Systems
 
 ## About
 
-I'm an engineer at heart. I like understanding how things work, how they fit together and what we could do better.
+“Can we change this field?”
 
-I build software, but my work rarely starts or ends with the code. I enjoy taking an idea all the way through technical decisions, architecture, implementation, security, delivery and adoption.
+I want to know where it goes. Who reads it? What runs overnight? What happens to the data we already have?
 
-I approach architecture as a series of practical decisions: what to build, what to reuse, what to leave out, and how to keep systems adaptable as requirements and technologies change.
+I write COBOL and HLASM on IBM z/OS. Alongside that work, I designed and built a developer platform that connects system knowledge, developer tools and AI agents. I also teach colleagues how to use it. Their questions shape what I build next.
 
-My background spans software engineering, business development, technical operations and building businesses. That combination shapes how I approach problems and what I choose to build.
+I’ve sold and built websites, trained colleagues and helped build businesses. That still shapes what I choose to build and leave out.
 
-What excites me most about the future of technology is not necessarily what technology itself will become, but what people will become capable of because of it.
-
-That's what I want to contribute to.
+I like tracing a problem through a system. I like it even more when the next person can do it on their own with a tool I built.
 
 ## Featured
 
-- [Portfolio](https://portfolio.moleni.se/)
-- [Portfolio source code](https://github.com/joakimmoleni/portfolio): a public example of the implementation, architectural decisions, testing and attention to usability behind the site.
-- Future article: making complex technology accessible to more people, without describing internal employer projects. Add only once an actual public article exists.
+- [Joakim Moléni | Software Engineer](https://portfolio.moleni.se/?lang=en)
+  Try a mainframe export and see why 0042 disappears from a pick list.
+- [How I verify a lap time](https://github.com/joakimmoleni/portfolio/blob/main/arcade/leaderboard.mjs#L64-L70)
+  Read the server code behind the arcade leaderboard and what it checks.
