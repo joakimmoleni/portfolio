@@ -58,13 +58,13 @@
   "experience": [
     {
       "company": "SEB",
-      "role": "Software Developer",
+      "role": "Software Engineer",
       "role_sv": "Systemutvecklare",
       "years": "Aug 2024 – Present",
       "years_sv": "Aug 2024 – nu",
       "highlights": [
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
-        "Initiated, designed and built a platform that connects system knowledge, developer tools and AI agents. I continue to develop it alongside my mainframe work.",
+        "Take the initiative to design and build developer tools that help colleagues understand complex systems and make changes with confidence.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
         "Start with the questions developers and their colleagues need answered. A design requirement is for documentation to keep pace with system changes.",
@@ -72,7 +72,7 @@
       ],
       "highlights_sv": [
         "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
-        "Har tagit initiativ till och själv utformat och byggt en plattform som kopplar ihop systemkunskap, utvecklarverktyg och AI-agenter. Jag vidareutvecklar den parallellt med arbetet på stordatorn.",
+        "Tar initiativ till och bygger verktyg som hjälper kollegor att förstå komplexa system och göra ändringar med bättre underlag.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
         "Utgår från frågor som både utvecklare och andra roller behöver svar på. Ett krav är att dokumentationen ska följa med när systemen ändras.",
@@ -82,8 +82,8 @@
     },
     {
       "company": "Handelsbanken",
-      "role": "Software Developer",
-      "role_sv": "Systemutvecklare",
+      "role": "COBOL Development Trainee",
+      "role_sv": "Trainee inom COBOL-utveckling",
       "years": "Aug 2023 – Aug 2024",
       "years_sv": "Aug 2023 – aug 2024",
       "highlights": [
@@ -101,14 +101,14 @@
       "years": "Jan 2023 – Jul 2023",
       "years_sv": "Jan 2023 – jul 2023",
       "highlights": [
-        "Coordinated the technology and data flows for personalised game coaching.",
-        "Built the web application in Python/Django and JavaScript and integrated models with the ML developer.",
-        "Designed the solution and carried out the migration to AWS."
+        "Built the player-facing web application for personalised game coaching in Python/Django and JavaScript.",
+        "Worked with the ML developer to integrate the models into the application.",
+        "Contributed to the migration to AWS."
       ],
       "highlights_sv": [
-        "Höll ihop tekniken och dataflödena för personlig spelcoaching.",
-        "Byggde webbapplikationen i Python/Django och JavaScript och integrerade modeller tillsammans med ML-utvecklaren.",
-        "Utformade lösningen vid plattformsbytet och genomförde flytten till AWS."
+        "Byggde webbapplikationen för personlig spelcoaching i Python/Django och JavaScript.",
+        "Kopplade ihop appen med modellerna tillsammans med ML-utvecklaren.",
+        "Bidrog till flytten till AWS."
       ],
       "id": "fragsheet"
     },
@@ -116,8 +116,8 @@
       "company": "PostNord TPL AB",
       "role": "Returns Manager",
       "role_sv": "Returansvarig",
-      "years": "Apr 2020 – Sep 2021",
-      "years_sv": "Apr 2020 – sep 2021",
+      "years": "2020–2021",
+      "years_sv": "2020–2021",
       "highlights": [
         "Managed returns and improved logistics workflows. This was my first experience of IBM mainframe systems at work."
       ],

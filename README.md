@@ -1,6 +1,6 @@
 # Joakim Moléni — Portfolio
 
-[Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · [CV](https://portfolio.moleni.se/resume.html?lang=en)
+[Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · [Plain English CV](https://portfolio.moleni.se/resume-en.html) · [Interactive CV](https://portfolio.moleni.se/resume.html?lang=en)
 
 I built a Windows 2000-style desktop in plain HTML, CSS and JavaScript. You can explore the site without installing anything. Here are two decisions behind it.
 
@@ -26,6 +26,7 @@ Run `node scripts/test-export.mjs` with Node.js 24 to compare the two exports. N
 
 - `index.html`: a compact Windows 2000 desktop with a short introduction and four clear routes into the portfolio.
 - `resume.html`: a mainframe-inspired CV with three perspectives on the same career, Swedish/English, clickable terminal panels and ordinary print/PDF output.
+- `resume-en.html`: a shareable, script-free, printable English CV generated from the same public JSON.
 - `about.html`: a reading journal with four illustrated chapters and a hidden loose page.
 - `projects.html`: five selected works in a game-inspired selector, plus two interactive, explicitly fictional debugging examples.
 - `contact.html`: a Lunarstorm-inspired profile, using the personal nickname `exposure_` and three pixel skies.

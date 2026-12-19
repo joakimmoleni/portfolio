@@ -1,6 +1,7 @@
 @media screen {
   .intro-more { display: inline-block; vertical-align: middle; margin-right: 14px; }
   .intro-more[open] { display: block; }
+  .intro-links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
   .try-case { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
   .home-opening:has(.stockholm-frame) { align-items: center; }
   .home-opening:has(.intro-more[open]) { align-items: start; }

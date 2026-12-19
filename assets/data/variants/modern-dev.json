@@ -24,18 +24,18 @@
   "experienceOverrides": {
     "seb": {
       "highlights": [
-        "Independently initiate and build developer tooling and platforms, from the first idea and code through technical decisions, delivery and continued development, alongside regular software development.",
+        "Take the initiative to design and build developer tools that make complex systems easier to understand and change.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
-        "Build for reusable, up-to-date system knowledge and make AI-assisted work accessible to people with different roles and experience.",
+        "Make system knowledge easier to find and maintain.",
         "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working.",
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team."
       ],
       "highlights_sv": [
-        "Tar självständigt initiativ till och bygger utvecklarverktyg och plattformar, från första idén och koden till teknikval, leverans och fortsatt utveckling, parallellt med ordinarie systemutveckling.",
+        "Tar initiativ till och bygger verktyg som gör komplexa system lättare att förstå och ändra.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
-        "Bygger för återanvändbar, aktuell systemkunskap och gör AI-stött arbete tillgängligt för människor med olika roller och erfarenheter.",
+        "Gör det lättare att hitta och underhålla systemkunskap.",
         "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt.",
         "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet."
       ]
@@ -45,8 +45,8 @@
     {
       "name": "Fragsheet",
       "name_sv": "Fragsheet",
-      "description": "Game coaching that got to know the player over time. I coordinated the technology, from data collection to the web application and ML integration.",
-      "description_sv": "Spelcoaching som lärde känna spelaren över tid. Jag höll ihop tekniken, från datainsamling till webbapplikation och ML-integration.",
+      "description": "Game coaching that got to know the player over time. I built the player-facing web app and worked with the ML developer to connect it to the models.",
+      "description_sv": "Spelcoaching som lärde känna spelaren över tid. Jag byggde webbappen och kopplade ihop den med modellerna tillsammans med ML-utvecklaren.",
       "tech": [
         "JavaScript",
         "Python",

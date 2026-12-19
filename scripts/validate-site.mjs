@@ -26,6 +26,8 @@ async function read(relativePath) {
 const requiredFiles = [
   'index.html',
   'resume.html',
+  'resume-en.html',
+  'assets/css/resume-plain.css',
   'about.html',
   'projects.html',
   'contact.html',
@@ -53,7 +55,7 @@ const requiredFiles = [
 
 await Promise.all(requiredFiles.map(file => exists(file, 'required files')));
 
-const htmlFiles = ['index.html', 'resume.html', 'about.html', 'projects.html', 'contact.html', '404.html'];
+const htmlFiles = ['index.html', 'resume.html', 'resume-en.html', 'about.html', 'projects.html', 'contact.html', '404.html'];
 const mainNavigation = ['/index.html', '/about.html', '/projects.html', '/resume.html', '/contact.html'];
 for (const htmlFile of htmlFiles) {
   const html = await read(htmlFile);
@@ -84,6 +86,8 @@ for (const htmlFile of htmlFiles) {
   if (htmlFile !== '404.html') {
     const canonical = htmlFile === 'index.html' ? 'https://portfolio.moleni.se/' : `https://portfolio.moleni.se/${htmlFile}`;
     if (!html.includes(`rel="canonical" href="${canonical}"`)) errors.push(`${htmlFile}: canonical URL missing`);
+  }
+  if (htmlFile !== '404.html' && htmlFile !== 'resume-en.html') {
     const classes = [...html.matchAll(/\sclass=["']([^"']+)["']/g)].flatMap(match => match[1].split(/\s+/));
     for (const className of ['desktop', 'desktop-shortcuts', 'taskbar', 'start-panel', 'about-dialog']) {
       if (!classes.includes(className)) errors.push(`${htmlFile}: missing shared shell .${className}`);
@@ -166,6 +170,14 @@ for (const file of publishableFiles) {
   for (const pattern of unsupportedClaims) {
     if (pattern.test(contents)) errors.push(`${file}: contains blocked unverified claim ${pattern}`);
   }
+}
+
+const plainCV = await read('resume-en.html');
+if (!plainCV.includes('<html lang="en">') || /<script\b/i.test(plainCV)) {
+  errors.push('resume-en.html: expected English markup without scripts');
+}
+if (!(await read('sitemap.xml')).includes('<loc>https://portfolio.moleni.se/resume-en.html</loc>')) {
+  errors.push('sitemap.xml: plain CV URL missing');
 }
 
 const indexHtml = await read('index.html');
