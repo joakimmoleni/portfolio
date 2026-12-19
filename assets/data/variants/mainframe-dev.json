@@ -27,16 +27,16 @@
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
-        "Independently initiate and build developer tooling and platforms, from the first idea and code through technical decisions, delivery and continued development, alongside regular software development.",
-        "Build for reusable, up-to-date system knowledge and make AI-assisted work accessible to people with different roles and experience.",
+        "Take the initiative to design and build developer tools that make complex systems easier to understand and change.",
+        "Make system knowledge easier to find and maintain.",
         "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working."
       ],
       "highlights_sv": [
         "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
-        "Tar självständigt initiativ till och bygger utvecklarverktyg och plattformar, från första idén och koden till teknikval, leverans och fortsatt utveckling, parallellt med ordinarie systemutveckling.",
-        "Bygger för återanvändbar, aktuell systemkunskap och gör AI-stött arbete tillgängligt för människor med olika roller och erfarenheter.",
+        "Tar initiativ till och bygger verktyg som gör komplexa system lättare att förstå och ändra.",
+        "Gör det lättare att hitta och underhålla systemkunskap.",
         "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt."
       ]
     }

@@ -404,6 +404,44 @@ async function check() {
       if (recovery.querySelector('h1').textContent !== 'Page not found') throw Error('Untranslated recovery page');
       checkLanguage(recovery, 'en');
     }
+    // A recruiter can follow a normal link and read the complete English CV
+    // even when scripts are forbidden. This also keeps local language state
+    // from overriding the language of the direct URL.
+    frame.setAttribute('sandbox', 'allow-same-origin');
+    const withoutScripts = async url => {
+      const loaded = new Promise(resolve => frame.onload = resolve);
+      frame.src = url;
+      await loaded;
+      return frame.contentDocument;
+    };
+    for (const width of [320, 1024]) {
+      frame.width = width;
+      const home = await withoutScripts('/index.html');
+      const plain = home.getElementById('plainResumeLink');
+      if (!plain || plain.getBoundingClientRect().width <= 0 ||
+          home.getElementById('panel-dual').getAttribute('href') !== './resume.html') {
+        throw Error(width + 'px: missing plain or legacy CV entry');
+      }
+      const entered = new Promise(resolve => frame.onload = resolve);
+      plain.click();
+      await entered;
+      const recipient = frame.contentDocument;
+      const name = recipient.querySelector('main h1')?.textContent;
+      const headings = [...recipient.querySelectorAll('main h2')].map(node => node.textContent);
+      if (recipient.documentElement.lang !== 'en' || name !== 'Joakim Moléni' ||
+          headings.join('|') !== 'Profile|Experience|Core skills|Education|Selected work' ||
+          !recipient.getElementById('job-seb') || recipient.querySelector('script') ||
+          recipient.documentElement.scrollWidth > width + 1 ||
+          !recipient.querySelector('nav a[href="./resume.html?lang=en"]')) {
+        throw Error(width + 'px: English CV without scripts');
+      }
+      const old = await withoutScripts('/resume.html?panel=work#job-seb');
+      if (!old.getElementById('job-seb') ||
+          !old.querySelector('a[href="./resume-en.html"]') ||
+          old.documentElement.scrollWidth > width + 1) {
+        throw Error(width + 'px: existing CV route or English link');
+      }
+    }
     report.textContent = 'BROWSER PASS';
   } catch (err) { report.textContent = 'BROWSER FAIL ' + err.message; }
   console.log('PORTFOLIO_TEST_RESULT ' + report.textContent);
@@ -433,7 +471,7 @@ try {
     new Promise((_, reject) => { timeout = setTimeout(() => reject(Error('Browser checks timed out')), 90000); })
   ]);
   if (result !== 'BROWSER PASS') throw Error(result);
-  console.log('Chrome passed desktop, arcade, keyboard and language checks at 320, 390 and 1024 px.');
+  console.log('Chrome passed desktop, arcade, keyboard, language and script-free CV checks at 320, 390 and 1024 px.');
 } finally {
   clearTimeout(timeout);
   if (browser?.pid && browser.exitCode === null && browser.signalCode === null) {

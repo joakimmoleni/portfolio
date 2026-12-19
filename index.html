@@ -74,7 +74,7 @@
   }
   </script>
   <link rel="stylesheet" href="./assets/css/shell.css?v=20261212b">
-  <link rel="stylesheet" href="./assets/css/discoveries.css?v=20261212b">
+  <link rel="stylesheet" href="./assets/css/discoveries.css?v=20261219">
   <link rel="stylesheet" href="./assets/css/stockholm.css?v=20261212b">
 </head>
 <body>
@@ -108,15 +108,17 @@
             <p class="eyebrow" data-en="Software engineer · Stockholm">Systemutvecklare · Stockholm</p>
             <h1 id="entryTitle">Joakim Moléni</h1>
             <p class="intro-lead" data-en="I want to understand the whole thing.">Jag vill förstå hela grejen.</p>
-            <p data-en="I write COBOL and assembler on the mainframe. I also build tools that help people find their way around systems that took decades to build.">Jag skriver COBOL och assembler på stordator. Jag bygger också verktyg som gör det lättare att hitta rätt i system som vuxit fram under flera decennier.</p>
+            <p data-en="I build tools that help developers understand and change complex systems, and I write COBOL and assembler on IBM Z. I’ve also helped build businesses and produced shows. In all three, I want to know what has to work, who depends on it and what happens if it doesn’t.">Jag bygger verktyg som hjälper utvecklare att förstå och ändra komplexa system, och skriver COBOL och assembler på IBM Z. Jag har också varit med och byggt upp företag och producerat shower. I alla tre fallen vill jag veta vad som måste fungera, vem som är beroende av det och vad som händer om det inte gör det.</p>
             <details class="intro-more">
               <summary data-en="How I work">Så jobbar jag</summary>
               <p data-en="When someone asks if we can change a field, I want to know where that value ends up. Who reads it? What runs overnight? What happens to the records we already have?">Om någon frågar om vi kan ändra ett fält vill jag gärna veta var värdet tar vägen. Vem läser det? Vad körs i natt? Vad händer med allt som redan finns sparat?</p>
               <p data-en="I like working that out. Even better when I can build something that lets the next person figure it out on their own.">Jag gillar att reda ut sånt. Ännu roligare är det när jag kan bygga något som gör att nästa person kan ta reda på det själv.</p>
-              <p data-en="I’ve sold and built websites, helped build businesses and produced shows. All of that comes in handy when I’m deciding what’s worth building and what we can leave out.">Jag har sålt och byggt hemsidor, varit med och byggt upp företag och producerat shower. Det har jag nytta av när jag ska avgöra vad som är värt att bygga och vad vi kan strunta i.</p>
               <a href="./resume.html?panel=work#job-seb" data-en="My work at SEB">Mitt arbete på SEB</a>
             </details>
-            <a class="try-case" href="./projects.html#flytten" data-en="Try it · What happens to 0042?">Prova själv · Vad händer med 0042?</a>
+            <div class="intro-links">
+              <a class="try-case" id="plainResumeLink" href="./resume-en.html" data-en="Read the plain English CV">Läs CV på engelska</a>
+              <a class="try-case" href="./projects.html#flytten" data-en="Try it · What happens to 0042?">Prova själv · Vad händer med 0042?</a>
+            </div>
           </section>
           <button type="button" class="stockholm" hidden aria-label="Stockholm. Växla mellan dag och natt" data-en-aria-label="Stockholm. Switch between day and night" title="Växla mellan dag och natt" data-en-title="Switch between day and night">
             <canvas width="240" height="140" aria-hidden="true"></canvas>
@@ -127,7 +129,7 @@
           <div id="panel-identity">
             <a class="program-link" id="panel-dual" href="./resume.html">
               <svg aria-hidden="true"><use href="#icon-document"/></svg>
-              <span class="program-copy"><strong>CV</strong><span data-en="Experience, skills and a printable CV.">Erfarenhet, kompetenser och PDF.</span></span>
+              <span class="program-copy"><strong>CV</strong><span data-en="Experience, skills and a printable CV.">Erfarenhet, kompetenser och utskriftsvänligt CV.</span></span>
               <span class="program-arrow" aria-hidden="true">&#8594;&#xFE0E;</span>
             </a>
           </div>
