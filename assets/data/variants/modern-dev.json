@@ -24,20 +24,18 @@
   "experienceOverrides": {
     "seb": {
       "highlights": [
-        "Built an internal developer platform from scratch and lead its design and development so colleagues can understand and change complex systems.",
-        "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
-        "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
-        "Make system knowledge easier to find and maintain.",
-        "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working.",
-        "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team."
+        "Started and built an internal developer platform from scratch. Lead its design and development and decide what to build, reuse or leave out.",
+        "Built support for AI agents into the platform, with shared knowledge, shared tools and access controls at several levels. Other teams build their own agents and tools on top of it.",
+        "Automated setup and updates after seeing where colleagues got stuck, and built automated tests that check the agents’ answers.",
+        "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems, including on call.",
+        "Mentor colleagues and give presentations and training. Work across disciplines to reconcile security, reliability and usability requirements."
       ],
       "highlights_sv": [
-        "Byggde en intern utvecklarplattform från grunden och leder arbetet med arkitektur och utveckling så att kollegor kan förstå och ändra komplexa system.",
-        "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
-        "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
-        "Gör det lättare att hitta och underhålla systemkunskap.",
-        "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt.",
-        "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet."
+        "Tog initiativ till och byggde en intern utvecklarplattform från grunden. Leder arkitekturen och utvecklingen och väljer vad som ska byggas, återanvändas eller väljas bort.",
+        "Byggde in stöd för AI-agenter i plattformen, med gemensam kunskap, gemensamma verktyg och åtkomstkontroller i flera led. Andra team bygger egna agenter och verktyg ovanpå den.",
+        "Automatiserade installation och uppdateringar efter att ha sett var kollegor fastnade, och byggde automatiska tester som kontrollerar agenternas svar.",
+        "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem, bland annat under jour.",
+        "Handleder kollegor och håller presentationer och utbildningar. Arbetar över yrkesgränser för att förena krav på säkerhet, tillförlitlighet och användbarhet."
       ]
     }
   },
@@ -45,8 +43,8 @@
     {
       "name": "Fragsheet",
       "name_sv": "Fragsheet",
-      "description": "Built player-facing coaching features during my internship. Worked with the ML developer on model integration and contributed to the AWS migration.",
-      "description_sv": "Byggde funktioner för spelarcoachning under praktiken. Kopplade dem till modellerna tillsammans med ML-utvecklaren och bidrog till flytten till AWS.",
+      "description": "Built player-facing coaching features during my internship. Prepared data, tuned parameters and evaluated the models with the ML developer, then integrated them. Planned and carried out the move to AWS.",
+      "description_sv": "Byggde funktioner för spelarcoachning under praktiken. Bearbetade data, justerade parametrar och utvärderade modellerna tillsammans med ML-utvecklaren och kopplade in dem. Planerade och genomförde flytten till AWS.",
       "tech": [
         "JavaScript",
         "Python",
@@ -76,6 +74,7 @@
     "platforms": [
       "Node.js",
       "Django",
+      "PostgreSQL",
       "OpenShift",
       "AWS",
       "Docker",

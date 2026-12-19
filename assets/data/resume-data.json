@@ -63,18 +63,18 @@
       "years": "Aug 2024 – Present",
       "years_sv": "Aug 2024 – nu",
       "highlights": [
-        "Built an internal developer platform from scratch and lead its design and development so colleagues can understand and change complex systems.",
-        "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
-        "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
-        "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
-        "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working."
+        "Started and built an internal developer platform from scratch. Lead its design and development and decide what to build, reuse or leave out.",
+        "Built support for AI agents into the platform, with shared knowledge, shared tools and access controls at several levels. Other teams build their own agents and tools on top of it.",
+        "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems, including on call.",
+        "Automated setup and updates after seeing where colleagues got stuck, and built automated tests that check the agents’ answers.",
+        "Mentor colleagues and give presentations and training. Work across disciplines to reconcile security, reliability and usability requirements."
       ],
       "highlights_sv": [
-        "Byggde en intern utvecklarplattform från grunden och leder arbetet med arkitektur och utveckling så att kollegor kan förstå och ändra komplexa system.",
-        "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
-        "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
-        "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
-        "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt."
+        "Tog initiativ till och byggde en intern utvecklarplattform från grunden. Leder arkitekturen och utvecklingen och väljer vad som ska byggas, återanvändas eller väljas bort.",
+        "Byggde in stöd för AI-agenter i plattformen, med gemensam kunskap, gemensamma verktyg och åtkomstkontroller i flera led. Andra team bygger egna agenter och verktyg ovanpå den.",
+        "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem, bland annat under jour.",
+        "Automatiserade installation och uppdateringar efter att ha sett var kollegor fastnade, och byggde automatiska tester som kontrollerar agenternas svar.",
+        "Handleder kollegor och håller presentationer och utbildningar. Arbetar över yrkesgränser för att förena krav på säkerhet, tillförlitlighet och användbarhet."
       ],
       "id": "seb"
     },
@@ -100,13 +100,13 @@
       "years_sv": "Jan 2023 – jul 2023",
       "highlights": [
         "Built the player-facing web application for personalised game coaching in Python/Django and JavaScript.",
-        "Worked with the ML developer to integrate the models into the application.",
-        "Contributed to the migration to AWS."
+        "Prepared data, tuned parameters and evaluated the models with the ML developer, then integrated them into the app.",
+        "Planned and carried out the move to AWS."
       ],
       "highlights_sv": [
         "Byggde webbapplikationen för personlig spelcoaching i Python/Django och JavaScript.",
-        "Kopplade ihop appen med modellerna tillsammans med ML-utvecklaren.",
-        "Bidrog till flytten till AWS."
+        "Bearbetade data, justerade parametrar och utvärderade modellerna tillsammans med ML-utvecklaren och kopplade sedan in dem i appen.",
+        "Planerade och genomförde flytten till AWS."
       ],
       "id": "fragsheet"
     },
@@ -126,15 +126,15 @@
     },
     {
       "company": "Svea Solar",
-      "role": "Sales and Business Development",
-      "role_sv": "Försäljning och affärsutveckling",
-      "years": "",
-      "years_sv": "",
+      "role": "Key Account Manager",
+      "role_sv": "Key Account Manager",
+      "years": "Sep 2019 – Oct 2019",
+      "years_sv": "Sep 2019 – okt 2019",
       "highlights": [
-        "I started working with Svea Solar while at Cell Solar and later joined the company."
+        "B2B sales and business development following an installation partnership that began while I was at Cell Solar. Trained salespeople and management."
       ],
       "highlights_sv": [
-        "Samarbetet började under min tid på Cell Solar och ledde senare till en anställning."
+        "B2B-försäljning och affärsutveckling efter ett installationssamarbete som började under min tid på Cell Solar. Utbildade säljare och ledning."
       ],
       "id": "svea-solar"
     },
@@ -146,29 +146,45 @@
       "years_sv": "Feb 2017 – mar 2019",
       "highlights": [
         "As the first employee, built up sales, delivery processes and the technology supporting the business.",
-        "Selected products and suppliers and organised international deliveries directly to installation sites.",
-        "Trained salespeople and coordinated subcontractors."
+        "Selected products, negotiated purchasing and delivery terms with suppliers in Asia and organised international deliveries directly to installation sites.",
+        "Hired and trained staff, including salespeople, and coordinated subcontractors."
       ],
       "highlights_sv": [
         "Byggde som första anställd upp försäljning, leveransflöden och teknikstöd.",
-        "Valde produkter och leverantörer och organiserade internationella leveranser direkt till installationsplatserna.",
-        "Utbildade säljare och samordnade underleverantörer."
+        "Valde produkter, förhandlade inköps- och leveransvillkor med leverantörer i Asien och organiserade internationella leveranser direkt till installationsplatserna.",
+        "Anställde och utbildade personal, bland annat säljare, och samordnade underleverantörer."
       ],
       "id": "cell-solar"
+    },
+    {
+      "company": "Lindenbaum Agenturer",
+      "role": "Project Manager",
+      "role_sv": "Projektchef",
+      "years": "2016",
+      "years_sv": "2016",
+      "highlights": [
+        "Responsible for chain customers in the Stockholm area. Ran demonstrations, equipment installations and training."
+      ],
+      "highlights_sv": [
+        "Kundansvar för kedjor i Stockholmsområdet. Höll i demonstrationer, installationer av utrustning och utbildningar."
+      ],
+      "id": "lindenbaum"
     },
     {
       "company": "Pinevision / ePage",
       "role": "Sales, Business Development and Web Design",
       "role_sv": "Försäljning, affärsutveckling och webb",
-      "years": "",
-      "years_sv": "",
+      "years": "2014 – 2015",
+      "years_sv": "2014 – 2015",
       "highlights": [
         "Built up sales and developed the business with the founders.",
-        "Designed and built customer websites and worked on hosting, storage and domains."
+        "Designed and built customer websites and worked on hosting, storage and domains.",
+        "Responsible for staff and training."
       ],
       "highlights_sv": [
         "Byggde upp försäljningen och utvecklade affären tillsammans med grundarna.",
-        "Formgav och byggde kundernas hemsidor och arbetade med drift, lagring och domäner."
+        "Formgav och byggde kundernas hemsidor och arbetade med drift, lagring och domäner.",
+        "Ansvarade för personal och utbildning."
       ],
       "id": "pinevision"
     },
@@ -179,10 +195,10 @@
       "years": "Apr 2011 – Apr 2014",
       "years_sv": "Apr 2011 – apr 2014",
       "highlights": [
-        "Worked with manufacturing equipment, technical operations and systematic troubleshooting."
+        "Operator and technician on a high-voltage cable production line. Troubleshot equipment and tested cables."
       ],
       "highlights_sv": [
-        "Arbetade med tillverkningsutrustning, teknisk drift och systematisk felsökning."
+        "Operatör och tekniker på en produktionslinje för högspänningskabel. Felsökte utrustning och testade kablar."
       ],
       "id": "ericsson"
     },
@@ -193,12 +209,14 @@
       "years": "2007 – 2011",
       "years_sv": "2007 – 2011",
       "highlights": [
-        "Produced shows and coordinated stage work, technical operations and transport on site.",
-        "Built stages and worked with sound and lighting. Also took part in performances and music recordings."
+        "Started out responsible for technical production and staging, and later ran day-to-day operations.",
+        "Negotiated venue hire and purchasing, booked equipment and crew, and ran productions on site.",
+        "Co-produced shows and albums. Built stages, rigged sound and lighting, and performed on stage and on recordings."
       ],
       "highlights_sv": [
-        "Producerade shower och samordnade scen, teknik och transporter på plats.",
-        "Byggde scen och arbetade med ljud och ljus. Medverkade också i föreställningar och musikinspelningar."
+        "Ansvarade först för teknik och scen och ledde senare den dagliga verksamheten.",
+        "Förhandlade lokalhyror och inköp, bokade teknik och personal och ledde produktionerna på plats.",
+        "Var med och producerade shower och skivor. Byggde scen, riggade ljud och ljus och medverkade själv på scen och i inspelningar."
       ],
       "id": "genom-historien"
     },
@@ -209,10 +227,10 @@
       "years": "2005 – 2006",
       "years_sv": "2005 – 2006",
       "highlights": [
-        "Worked remotely in administration and made the work more efficient by anticipating changes in user numbers."
+        "Worked remotely in administration."
       ],
       "highlights_sv": [
-        "Arbetade på distans med administration och effektiviserade arbetet genom att förutse variationer i användarantalet."
+        "Arbetade med administration på distans."
       ],
       "id": "paf"
     }
@@ -221,8 +239,8 @@
     {
       "name": "Fragsheet",
       "name_sv": "Fragsheet",
-      "description": "Built player-facing coaching features during my internship. Worked with the ML developer on model integration and contributed to the AWS migration.",
-      "description_sv": "Byggde funktioner för spelarcoachning under praktiken. Kopplade dem till modellerna tillsammans med ML-utvecklaren och bidrog till flytten till AWS.",
+      "description": "Built player-facing coaching features during my internship. Prepared data, tuned parameters and evaluated the models with the ML developer, then integrated them. Planned and carried out the move to AWS.",
+      "description_sv": "Byggde funktioner för spelarcoachning under praktiken. Bearbetade data, justerade parametrar och utvärderade modellerna tillsammans med ML-utvecklaren och kopplade in dem. Planerade och genomförde flytten till AWS.",
       "tech": [
         "JavaScript",
         "Python",
@@ -234,8 +252,8 @@
     {
       "name": "Cell Solar",
       "name_sv": "Cell Solar",
-      "description": "As the first employee, built up sales, supporting technology and delivery processes. Organised international deliveries directly to installation sites.",
-      "description_sv": "Byggde som första anställd upp försäljning, teknikstöd och leveransflöden. Organiserade internationella leveranser direkt till installationsplatserna.",
+      "description": "As the first employee, built up sales, supporting technology and delivery processes. Negotiated with suppliers in Asia and organised international deliveries directly to installation sites.",
+      "description_sv": "Byggde som första anställd upp försäljning, teknikstöd och leveransflöden. Förhandlade med leverantörer i Asien och organiserade internationella leveranser direkt till installationsplatserna.",
       "url": "./projects.html#cell-solar"
     }
   ],
@@ -254,15 +272,18 @@
       "JavaScript",
       "TypeScript",
       "Python",
+      "REXX",
       "SQL",
       "HTML/CSS"
     ],
     "platforms": [
       "IBM z/OS",
       "IMS",
+      "DB2",
       "OpenShift",
       "Node.js",
       "Django",
+      "PostgreSQL",
       "Linux",
       "AWS",
       "Docker",
@@ -270,14 +291,16 @@
     ],
     "concepts": [
       "Technology choices and system dependencies",
-      "Root-cause analysis and incident response",
+      "Root-cause analysis and on-call troubleshooting",
+      "AI evaluation and automated testing of agent answers",
       "Data flows and API integration",
       "Agent orchestration, indexing and memory management",
       "Business development and delivery processes"
     ],
     "concepts_sv": [
       "Teknikval och systemberoenden",
-      "Rotorsaksanalys och incidenthantering",
+      "Rotorsaksanalys och felsökning under jour",
+      "AI-utvärdering och automatiska tester av agentsvar",
       "Dataflöden och API-integration",
       "Agentstyrning, indexering och minneshantering",
       "Affärsutveckling och leveransflöden"
