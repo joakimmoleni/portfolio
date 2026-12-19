@@ -12,6 +12,8 @@ Let technical judgement show through the way Joakim considers dependencies and t
 
 Use the owner's explicit corrections over older copy. Existing CV dates, titles and achievements are starting points to check, not independently verified facts. Distinguish official titles from responsibilities, personal contributions from team or company results, and delivered work from plans. Do not invent metrics or attribute an entire company's growth to one person.
 
+Before release, show the featured case to a fresh reader in its intended audience. They should be able to name a decision Joakim owned, why it mattered compared with the alternative, and what the public evidence does and does not establish. If the real work cannot be grounded in publishable evidence, leave it out rather than leading with a fictional stand-in.
+
 Public, general descriptions of bank responsibilities and working practices are permitted. Do not publish internal assignments or project descriptions, test or deployment environments, LPAR details, adoption figures, privileged-access details or strategy plans. Do not include private family information or raw interview notes. Use public general language without inventing a sanitized project or result.
 
 Keep claims consistent across the page text, CV, metadata and sharing image. Contact destinations remain the established email, GitHub and LinkedIn links.

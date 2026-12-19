@@ -176,6 +176,7 @@ async function check() {
       }
       for (const [path, heading] of [
         ['about.html?lang=en#tekniken', 'How I think'],
+        ['projects.html?lang=en#seb', 'SEB · Developer platform'],
         ['projects.html?lang=en#fragsheet', 'Fragsheet'],
         ['contact.html?lang=en#kontakt', 'Contact']
       ]) {
@@ -192,7 +193,23 @@ async function check() {
       }
       const projectLink = frame.contentDocument.querySelector('a[href*="projects.html"]');
       if (!projectLink || new URL(projectLink.href).searchParams.get('lang') !== 'en') throw Error('Navigation lost English');
+      const projects = await open('/projects.html?lang=en');
+      const selector = [...projects.querySelectorAll('[data-world-nav] a')].map(link => link.hash);
+      if (selector.slice(0, 3).join(',') !== '#seb,#fragsheet,#cell-solar' ||
+          selector.some(hash => ['#flytten', '#kodsparet'].includes(hash)) ||
+          projects.querySelector('[data-world-panel]:not([hidden])').id !== 'seb' ||
+          projects.querySelector('.page-turn a[href="#flytten"], .page-turn a[href="#kodsparet"], .page-turn a[href="#portfolio"]')) {
+        throw Error('Project order, default or archive separation');
+      }
+      const codeNote = await open('/projects.html?lang=en#kodsparet');
+      const code = codeNote.getElementById('kodsparet');
+      if (code.hidden || code.querySelector('h2').textContent !== 'Which code is running?' ||
+          !code.querySelector('.project-category').textContent.includes('Fictional example')) throw Error('Code archive link');
+      code.querySelector('[name=version][value=running]').click();
+      if (!code.querySelector('.primary .changed').getClientRects().length) throw Error('Code archive interaction');
       const intro = await open('/index.html?lang=sv');
+      const frontLinks = [...intro.querySelectorAll('.home-work a')].map(link => link.hash);
+      if (frontLinks.join(',') !== '#seb,#fragsheet,#cell-solar') throw Error('Homepage project order');
       const workLink = intro.querySelector('.intro a[href*="#job-seb"]');
       for (const [lang, label] of [['sv', 'Mitt arbete på SEB'], ['en', 'My work at SEB']]) {
         intro.querySelector('[data-lang="' + lang + '"]').click();
@@ -423,14 +440,22 @@ async function check() {
       await loaded;
       return frame.contentDocument;
     };
-    for (const width of [320, 1024]) {
+    for (const width of [320, 390, 1024]) {
       frame.width = width;
       const home = await withoutScripts('/index.html');
-      const work = home.querySelector('.home-work a[href="./projects.html#flytten"]');
+      const work = home.querySelector('.home-work a[href="./projects.html#seb"]');
       if (!work || !work.getBoundingClientRect().width || home.documentElement.scrollWidth > width + 1) {
         throw Error(width + 'px: missing or oversized Selected Work');
       }
-      const migration = await withoutScripts(work.href);
+      const career = await withoutScripts(work.href);
+      if (!career.getElementById('seb').getClientRects().length ||
+          career.getElementById('flytten').getClientRects().length ||
+          career.getElementById('kodsparet').getClientRects().length ||
+          career.documentElement.scrollWidth > width + 1) throw Error(width + 'px: signed-off work or archive separation without scripts');
+      const code = await withoutScripts('/projects.html?lang=en#kodsparet');
+      if (!code.querySelector('#kodsparet .project-copy').getClientRects().length ||
+          code.getElementById('flytten').getClientRects().length) throw Error(width + 'px: direct code note without scripts');
+      const migration = await withoutScripts('/projects.html?lang=en#flytten');
       const proof = migration.querySelector('#flytten .project-copy');
       if (!proof || !proof.getBoundingClientRect().width ||
           ['42 × 7', '0042 × 2', '42 × 5'].some(value => !proof.textContent.includes(value)) ||

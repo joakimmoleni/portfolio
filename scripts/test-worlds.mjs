@@ -31,7 +31,7 @@ const links = panels.map(panel => ({
   removeAttribute(name) { delete this[name]; }
 }));
 const navigation = { querySelectorAll() { return links; }, addEventListener(name, callback) { this[name] = callback; } };
-const program = { querySelector() { return navigation; }, querySelectorAll() { return panels; } };
+const program = { setAttribute() {}, querySelector() { return navigation; }, querySelectorAll() { return panels; } };
 document.querySelectorAll = () => [program];
 const window = { addEventListener(name, callback) { (listeners[name] ||= []).push(callback); } };
 const fire = name => listeners[name]?.forEach(callback => callback());
