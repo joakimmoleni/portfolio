@@ -93,13 +93,14 @@
     // Provide the next chapter or case where reading ends, including on touch screens.
     if (program.matches?.('.book,.projects-grid')) {
       const book = program.matches('.book');
-      panels.forEach((panel, i) => {
+      const turnPanels = panels.filter(panel => !panel.hasAttribute('data-world-standalone'));
+      turnPanels.forEach((panel, i) => {
         const nav = document.createElement('nav');
         nav.className = 'page-turn';
         nav.setAttribute('aria-label', book ? 'Kapitel' : 'Projekt');
         nav.dataset.enAriaLabel = book ? 'Chapters' : 'Projects';
         for (const step of [-1, 1]) {
-          const destination = panels[i + step];
+          const destination = turnPanels[i + step];
           // The loose page has a way back but isn't in the table of contents.
           if (!destination || ribbon?.hash === '#' + destination.id) continue;
           const link = document.createElement('a');
@@ -119,6 +120,7 @@
     const initialPanel = panelForHash() || panelForHistory() || panels[0];
     showPanel(initialPanel);
     rememberPanel(initialPanel);
+    program.setAttribute('data-world-enhanced', '');
 
     navigation.addEventListener('keydown', event => {
       if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;

@@ -2,25 +2,9 @@
 
 [Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · [Plain English CV](https://portfolio.moleni.se/resume-en.html) · [Interactive CV](https://portfolio.moleni.se/resume.html?lang=en)
 
-I built a Windows 2000-style desktop in plain HTML, CSS and JavaScript. You can explore the site without installing anything. Here are two decisions behind it.
+Selected work: [SEB developer platform](https://portfolio.moleni.se/projects.html?lang=en#seb), [Fragsheet](https://portfolio.moleni.se/projects.html?lang=en#fragsheet) and [Cell Solar](https://portfolio.moleni.se/projects.html?lang=en#cell-solar).
 
-## How do I know a lap time is possible?
-
-The browser sends the steering inputs and the time. The server picks the rules for that season, replays the lap and checks the finish time before saving it. That tells me the run is possible. It can't tell me who was driving.
-
-[How verification works](https://portfolio.moleni.se/projects.html?lang=en#portfolio) · [Read the server code](arcade/leaderboard.mjs) · [Check retries and invalid results](scripts/test-arcade-scores.mjs)
-
-## What if an earlier request finishes last?
-
-Open a CV view and switch to another while the file is still loading. The last choice should win, even if the earlier request fails. The test holds the first response back until the second view is ready, then tries both outcomes.
-
-[Try the CV](https://portfolio.moleni.se/resume.html?lang=en) · [Read the implementation](assets/js/resume.js) · [Read the regression tests](scripts/test-resume.mjs)
-
-## A mainframe example you can run
-
-[Where did 0042 go?](https://portfolio.moleni.se/projects.html?lang=en#flytten) is a fictional export problem. The page and the [companion test](scripts/test-export.mjs) use the same two valid item IDs, `0042` and `42`. Both exports contain two rows and seven units. As numbers they collapse to seven units of `42`; as text they stay distinct.
-
-Run `node scripts/test-export.mjs` with Node.js 24 to compare the two exports. No mainframe access or external data is needed.
+The site is a personal Windows 2000-style desktop built in plain HTML, CSS and JavaScript. For an optional look at the code, see the [arcade replay](arcade/leaderboard.mjs) or the [CV request-order regression](scripts/test-resume.mjs).
 
 ## Programs
 
@@ -28,7 +12,7 @@ Run `node scripts/test-export.mjs` with Node.js 24 to compare the two exports. N
 - `resume.html`: a mainframe-inspired CV with three perspectives on the same career, Swedish/English, clickable terminal panels and ordinary print/PDF output.
 - `resume-en.html`: a shareable, script-free, printable English CV generated from the same public JSON.
 - `about.html`: a reading journal with four illustrated chapters and a hidden loose page.
-- `projects.html`: five selected works in a game-inspired selector, plus two interactive, explicitly fictional debugging examples.
+- `projects.html`: selected work and a separate personal arcade entry. The legacy fragments `#flytten` and `#kodsparet` link straight to fictional notes in the technical archive.
 - `contact.html`: a Lunarstorm-inspired profile, using the personal nickname `exposure_` and three pixel skies.
 - Start → Program: a completely silent Winamp toy, a local mIRC bot and a temporary editable Notepad. They do not connect to chat servers or load music.
 

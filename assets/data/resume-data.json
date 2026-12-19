@@ -221,8 +221,8 @@
     {
       "name": "Fragsheet",
       "name_sv": "Fragsheet",
-      "description": "Game coaching that got to know the player over time. I coordinated the technology, from data collection to the web application and ML integration.",
-      "description_sv": "Spelcoaching som lärde känna spelaren över tid. Jag höll ihop tekniken, från datainsamling till webbapplikation och ML-integration.",
+      "description": "Built player-facing coaching features during my internship. Worked with the ML developer on model integration and contributed to the AWS migration.",
+      "description_sv": "Byggde funktioner för spelarcoachning under praktiken. Kopplade dem till modellerna tillsammans med ML-utvecklaren och bidrog till flytten till AWS.",
       "tech": [
         "JavaScript",
         "Python",
@@ -237,18 +237,6 @@
       "description": "As the first employee, built up sales, supporting technology and delivery processes. Organised international deliveries directly to installation sites.",
       "description_sv": "Byggde som första anställd upp försäljning, teknikstöd och leveransflöden. Organiserade internationella leveranser direkt till installationsplatserna.",
       "url": "./projects.html#cell-solar"
-    },
-    {
-      "name": "This portfolio",
-      "name_sv": "Den här portfolion",
-      "description": "A personal desktop on the web, with a few things to discover. Built with HTML, CSS and JavaScript, with content that is readable without scripts.",
-      "description_sv": "Ett eget skrivbord på webben, med lite att upptäcka. Byggt i HTML, CSS och JavaScript, med innehåll som går att läsa även utan skript.",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "url": "./projects.html#portfolio"
     }
   ],
   "education": [

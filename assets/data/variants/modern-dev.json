@@ -45,8 +45,8 @@
     {
       "name": "Fragsheet",
       "name_sv": "Fragsheet",
-      "description": "Game coaching that got to know the player over time. I built the player-facing web app and worked with the ML developer to connect it to the models.",
-      "description_sv": "Spelcoaching som lärde känna spelaren över tid. Jag byggde webbappen och kopplade ihop den med modellerna tillsammans med ML-utvecklaren.",
+      "description": "Built player-facing coaching features during my internship. Worked with the ML developer on model integration and contributed to the AWS migration.",
+      "description_sv": "Byggde funktioner för spelarcoachning under praktiken. Kopplade dem till modellerna tillsammans med ML-utvecklaren och bidrog till flytten till AWS.",
       "tech": [
         "JavaScript",
         "Python",
@@ -61,18 +61,6 @@
       "description": "Built up sales and developed the business with the founders. Also designed and built customer websites.",
       "description_sv": "Byggde upp försäljningen och utvecklade affären tillsammans med grundarna. Formgav och byggde också kundernas hemsidor.",
       "url": "./projects.html#pinevision"
-    },
-    {
-      "name": "This portfolio",
-      "name_sv": "Den här portfolion",
-      "description": "A personal desktop on the web, with a few things to discover. Built with HTML, CSS and JavaScript, with content that is readable without scripts.",
-      "description_sv": "Ett eget skrivbord på webben, med lite att upptäcka. Byggt i HTML, CSS och JavaScript, med innehåll som går att läsa även utan skript.",
-      "tech": [
-        "HTML",
-        "CSS",
-        "JavaScript"
-      ],
-      "url": "./projects.html#portfolio"
     }
   ],
   "skills": {

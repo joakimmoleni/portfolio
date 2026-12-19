@@ -203,3 +203,6 @@
   .experiment .flow { display: none; }
   .experiment .experiment-result :is(.initial,.changed) { display: block !important; }
 }
+
+/* With scripting disabled, old fragments still open their notes without adding them to the work list. */
+.projects-grid:not([data-world-enhanced]) [data-world-archive]:not(:target) { display: none; }
