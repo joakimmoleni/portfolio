@@ -176,7 +176,7 @@ async function check() {
       }
       for (const [path, heading] of [
         ['about.html?lang=en#tekniken', 'How I think'],
-        ['projects.html?lang=en#seb', 'SEB · Developer platform'],
+        ['projects.html?lang=en&case=seb#seb', 'SEB · Developer platform'],
         ['projects.html?lang=en#fragsheet', 'Fragsheet'],
         ['contact.html?lang=en#kontakt', 'Contact']
       ]) {
@@ -201,7 +201,7 @@ async function check() {
           projects.querySelector('.page-turn a[href="#flytten"], .page-turn a[href="#kodsparet"], .page-turn a[href="#portfolio"]')) {
         throw Error('Project order, default or archive separation');
       }
-      const codeNote = await open('/projects.html?lang=en#kodsparet');
+      const codeNote = await open('/projects.html?lang=en&archive=code#kodsparet');
       const code = codeNote.getElementById('kodsparet');
       if (code.hidden || code.querySelector('h2').textContent !== 'Which code is running?' ||
           !code.querySelector('.project-category').textContent.includes('Fictional example')) throw Error('Code archive link');
@@ -452,7 +452,7 @@ async function check() {
           career.getElementById('flytten').getClientRects().length ||
           career.getElementById('kodsparet').getClientRects().length ||
           career.documentElement.scrollWidth > width + 1) throw Error(width + 'px: signed-off work or archive separation without scripts');
-      const code = await withoutScripts('/projects.html?lang=en#kodsparet');
+      const code = await withoutScripts('/projects.html?lang=en&archive=code#kodsparet');
       if (!code.querySelector('#kodsparet .project-copy').getClientRects().length ||
           code.getElementById('flytten').getClientRects().length) throw Error(width + 'px: direct code note without scripts');
       const migration = await withoutScripts('/projects.html?lang=en#flytten');
