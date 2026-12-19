@@ -37,12 +37,12 @@
       "description_sv": "Webbapplikationer från dataflöde och integration till gränssnitt och drift."
     }
   ],
-  "profile": "I write code and take responsibility for how systems fit together. I work on mainframes and build tools that help more people understand, change and troubleshoot those systems.\n\nI like to follow a question all the way through. What does the person doing the work need? Which other systems will it affect? What happens if something goes wrong in production? The answers shape what I build, reuse or leave out.\n\nI’ve also helped build businesses, trained colleagues and managed deliveries. That experience shapes the problems I take on and how I bring people along.",
-  "profile_sv": "Jag skriver kod och tar ansvar för hur systemen hänger ihop. Jag jobbar med stordatorer och bygger verktyg som hjälper fler att förstå, ändra och felsöka systemen.\n\nJag vill gärna följa en fråga hela vägen. Vad behöver den som ska göra jobbet? Vilka andra system påverkas? Vad händer när något går fel i drift? Svaren avgör vad jag bygger själv, vad jag återanvänder och vad jag väljer bort.\n\nJag har också byggt upp verksamheter, utbildat kollegor och ansvarat för leveranser. Den erfarenheten påverkar vilka problem jag tar mig an och hur jag får med mig andra.",
+  "profile": "I built an internal developer platform from scratch and lead its design and development. I also write COBOL and HLASM on IBM z/OS and investigate production problems.\n\nWhen something changes, I want to know who relies on it and what has to keep working. I’ve brought that approach to software, business operations and live production.",
+  "profile_sv": "Jag byggde en intern utvecklarplattform från grunden och leder arbetet med arkitektur och utveckling. Jag skriver också COBOL och HLASM på IBM z/OS och felsöker produktionsproblem.\n\nNär något ändras vill jag veta vem som är beroende av det och vad som måste fortsätta fungera. Så har jag jobbat med mjukvara, verksamhet och scenproduktion.",
   "coreStack": [
     "Software engineering and end-to-end product development",
     "Architecture, technology choices and system dependencies",
-    "Developer experience, knowledge platforms and AI agents",
+    "Developer platforms and developer experience",
     "Reliability, security and root-cause analysis",
     "COBOL, HLASM, JavaScript, Python and SQL",
     "Business development, delivery and training"
@@ -50,7 +50,7 @@
   "coreStack_sv": [
     "Systemutveckling och produktutveckling från idé till drift",
     "Arkitektur, teknikval och systemberoenden",
-    "Utvecklarupplevelse, informationsplattformar och AI-agenter",
+    "Utvecklarplattformar och utvecklarupplevelse",
     "Tillförlitlighet, säkerhet och rotorsaksanalys",
     "COBOL, HLASM, JavaScript, Python och SQL",
     "Affärsutveckling, leverans och utbildning"
@@ -63,19 +63,17 @@
       "years": "Aug 2024 – Present",
       "years_sv": "Aug 2024 – nu",
       "highlights": [
+        "Built an internal developer platform from scratch and lead its design and development so colleagues can understand and change complex systems.",
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
-        "Take the initiative to design and build developer tools that help colleagues understand complex systems and make changes with confidence.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
-        "Start with the questions developers and their colleagues need answered. A design requirement is for documentation to keep pace with system changes.",
         "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working."
       ],
       "highlights_sv": [
+        "Byggde en intern utvecklarplattform från grunden och leder arbetet med arkitektur och utveckling så att kollegor kan förstå och ändra komplexa system.",
         "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
-        "Tar initiativ till och bygger verktyg som hjälper kollegor att förstå komplexa system och göra ändringar med bättre underlag.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
-        "Utgår från frågor som både utvecklare och andra roller behöver svar på. Ett krav är att dokumentationen ska följa med när systemen ändras.",
         "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt."
       ],
       "id": "seb"

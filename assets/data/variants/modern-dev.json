@@ -1,16 +1,16 @@
 {
   "personal": {
-    "title": "Software Developer | Web & Backend",
+    "title": "Software Engineer | Web & Backend",
     "title_sv": "Systemutvecklare | Webb & backend"
   },
-  "profile": "I design and build applications and platforms, from data flows and integrations to the interface and what it takes to keep the software running. I enjoy owning the path from an idea to working software, not just an isolated part of the stack.\n\nI evaluate technologies in practice and design around clear boundaries, replaceable components and deliberate dependencies. I want systems to be easy to change without sacrificing reliability, security or the experience of the people using them.\n\nI work with JavaScript, TypeScript, Python and SQL. My experience spans developer tooling, AI agents, ML integration, web applications and mainframe development.",
-  "profile_sv": "Jag utformar och bygger applikationer och plattformar, från dataflöden och integrationer till gränssnitt och drift. Jag tar gärna ansvar för hela vägen från idé till fungerande programvara, inte bara en isolerad del.\n\nJag utvärderar tekniker i praktiken och bygger med tydliga gränser, utbytbara komponenter och medvetna beroenden. System ska vara enkla att förändra utan att ge avkall på tillförlitlighet, säkerhet eller användarupplevelse.\n\nJag arbetar med JavaScript, TypeScript, Python och SQL. Min erfarenhet spänner över utvecklarverktyg, AI-agenter, ML-integration, webbapplikationer och stordatorutveckling.",
+  "profile": "I design and build applications and platforms, from data flows and integrations to the interface and what it takes to keep the software running. I enjoy owning the path from an idea to working software, not just an isolated part of the stack.\n\nI evaluate technologies in practice and design around clear boundaries, replaceable components and deliberate dependencies. I want systems to be easy to change without sacrificing reliability, security or the experience of the people using them.\n\nI work with JavaScript, TypeScript, Python and SQL. My experience spans developer tooling, ML integration, web applications and mainframe development.",
+  "profile_sv": "Jag utformar och bygger applikationer och plattformar, från dataflöden och integrationer till gränssnitt och drift. Jag tar gärna ansvar för hela vägen från idé till fungerande programvara, inte bara en isolerad del.\n\nJag utvärderar tekniker i praktiken och bygger med tydliga gränser, utbytbara komponenter och medvetna beroenden. System ska vara enkla att förändra utan att ge avkall på tillförlitlighet, säkerhet eller användarupplevelse.\n\nJag arbetar med JavaScript, TypeScript, Python och SQL. Min erfarenhet spänner över utvecklarverktyg, ML-integration, webbapplikationer och stordatorutveckling.",
   "coreStack": [
     "JavaScript, TypeScript and Node.js",
     "Python and Django",
     "SQL and API integration",
     "OpenShift, AWS and Git",
-    "AI agents, system knowledge and automation",
+    "Developer tooling and automation",
     "COBOL, HLASM and IBM z/OS"
   ],
   "coreStack_sv": [
@@ -18,13 +18,13 @@
     "Python och Django",
     "SQL och API-integration",
     "OpenShift, AWS och Git",
-    "AI-agenter, systemkunskap och automation",
+    "Utvecklarverktyg och automation",
     "COBOL, HLASM och IBM z/OS"
   ],
   "experienceOverrides": {
     "seb": {
       "highlights": [
-        "Take the initiative to design and build developer tools that make complex systems easier to understand and change.",
+        "Built an internal developer platform from scratch and lead its design and development so colleagues can understand and change complex systems.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
         "Make system knowledge easier to find and maintain.",
@@ -32,7 +32,7 @@
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team."
       ],
       "highlights_sv": [
-        "Tar initiativ till och bygger verktyg som gör komplexa system lättare att förstå och ändra.",
+        "Byggde en intern utvecklarplattform från grunden och leder arbetet med arkitektur och utveckling så att kollegor kan förstå och ändra komplexa system.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
         "Gör det lättare att hitta och underhålla systemkunskap.",

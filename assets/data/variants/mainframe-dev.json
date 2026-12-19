@@ -1,6 +1,6 @@
 {
   "personal": {
-    "title": "Software Developer | COBOL, HLASM & IBM z/OS",
+    "title": "Software Engineer | COBOL, HLASM & IBM z/OS",
     "title_sv": "Systemutvecklare | COBOL, HLASM & IBM z/OS"
   },
   "profile": "I write COBOL and HLASM on IBM z/OS. I like understanding how systems fit together, which parts a change affects and what needs to keep working when it reaches production.\n\nI take responsibility for the whole change, from investigation and technical decisions to implementation, testing and troubleshooting. Reliability, security and keeping system knowledge useful for the next person matter to me.\n\nI also build developer tooling and platforms that make complex systems easier to understand and work with. My broader business and engineering experience helps me see beyond individual programs.",
@@ -11,7 +11,7 @@
     "TSO/ISPF and Endevor",
     "Troubleshooting and root-cause analysis",
     "Technology choices and system dependencies",
-    "Information platforms and AI agents"
+    "Developer platforms"
   ],
   "coreStack_sv": [
     "COBOL och IBM z/OS Assembler (HLASM)",
@@ -19,7 +19,7 @@
     "TSO/ISPF och Endevor",
     "Felsökning och rotorsaksanalys",
     "Teknikval och systemberoenden",
-    "Informationsplattformar och AI-agenter"
+    "Utvecklarplattformar"
   ],
   "experienceOverrides": {
     "seb": {
@@ -27,7 +27,7 @@
         "Develop in COBOL and HLASM on IBM z/OS, work through system dependencies and investigate production problems with the team.",
         "Work across technical and organisational boundaries to reconcile engineering, security, reliability and usability requirements.",
         "Evaluate alternatives in practice and choose deliberately what to build, reuse or leave out. Design for modularity, clear data flows and manageable dependencies.",
-        "Take the initiative to design and build developer tools that make complex systems easier to understand and change.",
+        "Built an internal developer platform from scratch and lead its design and development so colleagues can understand and change complex systems.",
         "Make system knowledge easier to find and maintain.",
         "Guide colleagues, share knowledge and give presentations and training; use feedback to improve tools and ways of working."
       ],
@@ -35,7 +35,7 @@
         "Utvecklar i COBOL och HLASM på IBM z/OS, reder ut systemberoenden och felsöker produktionsproblem tillsammans med teamet.",
         "Arbetar över tekniska och organisatoriska gränser för att förena krav på utveckling, säkerhet, tillförlitlighet och användbarhet.",
         "Utvärderar alternativ i praktiken och väljer medvetet vad som ska byggas, återanvändas eller väljas bort. Bygger modulärt med tydliga dataflöden och hanterbara beroenden.",
-        "Tar initiativ till och bygger verktyg som gör komplexa system lättare att förstå och ändra.",
+        "Byggde en intern utvecklarplattform från grunden och leder arbetet med arkitektur och utveckling så att kollegor kan förstå och ändra komplexa system.",
         "Gör det lättare att hitta och underhålla systemkunskap.",
         "Handleder kollegor, delar kunskap och håller presentationer och utbildningar. Använder återkoppling för att förbättra verktyg och arbetssätt."
       ]

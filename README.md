@@ -18,7 +18,7 @@ Open a CV view and switch to another while the file is still loading. The last c
 
 ## A mainframe example you can run
 
-[Where did 0042 go?](https://portfolio.moleni.se/projects.html?lang=en#flytten) is a fictional export problem. The [companion test](scripts/test-export.mjs) adds a second valid item, `42`. Both files contain two rows and seven units. Only one gives the warehouse the right quantities per item.
+[Where did 0042 go?](https://portfolio.moleni.se/projects.html?lang=en#flytten) is a fictional export problem. The page and the [companion test](scripts/test-export.mjs) use the same two valid item IDs, `0042` and `42`. Both exports contain two rows and seven units. As numbers they collapse to seven units of `42`; as text they stay distinct.
 
 Run `node scripts/test-export.mjs` with Node.js 24 to compare the two exports. No mainframe access or external data is needed.
 
