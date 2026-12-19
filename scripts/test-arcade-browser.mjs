@@ -369,7 +369,16 @@ async function check() {
       testJob('RC=0000');
       exercise.close();
       const demo = await open('/projects.html?lang=en#flytten');
+      const migration = demo.getElementById('flytten');
+      const shown = el => el.getBoundingClientRect().width > 0;
+      if (migration.hidden || migration.querySelector('h2').textContent !== 'Where did 0042 go?' ||
+          !shown(migration.querySelector('.primary .initial')) || shown(migration.querySelector('.primary .changed')) ||
+          migration.querySelector('.primary .initial').textContent !== '42 × 7') throw Error('Numeric export proof');
       demo.querySelector('[name=format][value=text]').click();
+      if (shown(migration.querySelector('.primary .initial')) || !shown(migration.querySelector('.primary .changed')) ||
+          !migration.querySelector('.primary .changed').textContent.includes('0042 × 2') ||
+          !migration.querySelector('.primary .changed').textContent.includes('42 × 5') ||
+          !migration.querySelector('a[href$="scripts/test-export.mjs"]')) throw Error('Text export proof or test link');
       demo.querySelector('[data-main-maximize]').click();
       demo.querySelector('[data-main-minimize]').click();
       if (!demo.querySelector('.desktop[data-minimized][data-maximized]')) throw Error('Window controls');
@@ -417,9 +426,19 @@ async function check() {
     for (const width of [320, 1024]) {
       frame.width = width;
       const home = await withoutScripts('/index.html');
-      const plain = home.getElementById('plainResumeLink');
+      const work = home.querySelector('.home-work a[href="./projects.html#flytten"]');
+      if (!work || !work.getBoundingClientRect().width || home.documentElement.scrollWidth > width + 1) {
+        throw Error(width + 'px: missing or oversized Selected Work');
+      }
+      const migration = await withoutScripts(work.href);
+      const proof = migration.querySelector('#flytten .project-copy');
+      if (!proof || !proof.getBoundingClientRect().width ||
+          ['42 × 7', '0042 × 2', '42 × 5'].some(value => !proof.textContent.includes(value)) ||
+          migration.documentElement.scrollWidth > width + 1) throw Error(width + 'px: export proof without scripts');
+      const back = await withoutScripts('/index.html');
+      const plain = back.getElementById('plainResumeLink');
       if (!plain || plain.getBoundingClientRect().width <= 0 ||
-          home.getElementById('panel-dual').getAttribute('href') !== './resume.html') {
+          back.getElementById('panel-dual').getAttribute('href') !== './resume.html') {
         throw Error(width + 'px: missing plain or legacy CV entry');
       }
       const entered = new Promise(resolve => frame.onload = resolve);

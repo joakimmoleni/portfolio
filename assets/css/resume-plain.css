@@ -35,5 +35,6 @@ footer { margin-block-start: .75rem; font-size: .9rem; }
   h3 { margin-block-start: .65rem; }
   a { color: inherit; }
   h2, h3 { break-after: avoid; }
+  article { break-inside: avoid; }
   p, li { orphans: 2; widows: 2; }
 }

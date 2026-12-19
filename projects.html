@@ -112,16 +112,38 @@
         <div class="projects-grid" data-world-switcher>
           <nav class="project-list" aria-label="Välj ett arbete" data-world-nav data-en-aria-label="Choose a project">
             <p class="project-list-label" data-en="Selected work">Utvalda arbeten</p>
-            <a href="#fragsheet"><span class="project-id" aria-hidden="true">01</span><span><strong class="project-name">Fragsheet</strong><small data-en="Coaching from match data.">Coaching utifrån speldata.</small></span></a>
-            <a href="#cell-solar"><span class="project-id" aria-hidden="true">02</span><span><strong class="project-name">Cell Solar</strong><small data-en="Building sales and delivery from the ground up.">Bygga upp försäljning och leverans.</small></span></a>
-            <a href="#pinevision"><span class="project-id" aria-hidden="true">03</span><span><strong class="project-name">Pinevision / ePage</strong><small data-en="Selling and building websites for clients.">Affären och kundernas hemsidor.</small></span></a>
-            <a href="#genom-historien"><span class="project-id" aria-hidden="true">04</span><span><strong class="project-name">Genom Historien</strong><small data-en="Live shows, stage and crew.">Shower, scen och teknik.</small></span></a>
-            <a href="#portfolio"><span class="project-id" aria-hidden="true">05</span><span><strong class="project-name" data-en="This portfolio">Den här portfolion</strong><small data-en="Checking arcade scores.">Kontroll av spelresultat.</small></span></a>
+            <a href="#portfolio"><span class="project-id" aria-hidden="true">01</span><span><strong class="project-name" data-en="This portfolio">Den här portfolion</strong><small data-en="Checking arcade scores.">Kontroll av spelresultat.</small></span></a>
+            <a href="#fragsheet"><span class="project-id" aria-hidden="true">02</span><span><strong class="project-name">Fragsheet</strong><small data-en="Coaching from match data.">Coaching utifrån speldata.</small></span></a>
+            <a href="#cell-solar"><span class="project-id" aria-hidden="true">03</span><span><strong class="project-name">Cell Solar</strong><small data-en="Building sales and delivery from the ground up.">Bygga upp försäljning och leverans.</small></span></a>
+            <a href="#pinevision"><span class="project-id" aria-hidden="true">04</span><span><strong class="project-name">Pinevision / ePage</strong><small data-en="Selling and building websites for clients.">Affären och kundernas hemsidor.</small></span></a>
+            <a href="#genom-historien"><span class="project-id" aria-hidden="true">05</span><span><strong class="project-name">Genom Historien</strong><small data-en="Live shows, stage and crew.">Shower, scen och teknik.</small></span></a>
             <p class="project-list-label" data-en="Try it · Fictional examples">Prova själv · Fiktiva exempel</p>
             <a href="#flytten"><span class="project-id" aria-hidden="true">A</span><span><strong class="project-name" data-en="Moving an export">Flytta en export</strong><small data-en="Mainframe and file formats">Stordator och filformat</small></span></a>
             <a href="#kodsparet"><span class="project-id" aria-hidden="true">B</span><span><strong class="project-name" data-en="Tracing the code">Spåra koden</strong><small data-en="Tools for developers">Verktyg för utvecklare</small></span></a>
           </nav>
           <div class="project-panels">
+            <article class="project-details" id="portfolio" data-world-panel aria-labelledby="portfolioTitle">
+              <header class="project-heading"><h2 id="portfolioTitle" data-en="This portfolio">Den här portfolion</h2><p class="project-category" data-en="Personal project · Arcade">Eget projekt · Arkad</p></header>
+              <p class="project-lead" data-en="The games on my desktop share a problem. The browser tells the server how well you did. How can the leaderboard check that?">Spelen på mitt skrivbord har ett gemensamt problem. Webbläsaren talar om hur bra det gick. Hur ska topplistan kunna kontrollera det?</p>
+              <div class="project-preview">
+                <div class="preview-caption"><span data-en="How a lap time is checked">Så kontrolleras varvtiden</span><span aria-hidden="true">05</span></div>
+                <ol class="flow" aria-label="Kontroll av ett varv" data-en-aria-label="Lap verification">
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-controls"/></svg><strong data-en="Browser">Webbläsare</strong><small data-en="Inputs and time">Styrning och tid</small></li>
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong>Server</strong><small data-en="Replay the lap">Kör om varvet</small></li>
+                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-ranking"/></svg><strong data-en="Leaderboard">Topplista</strong><small data-en="Compare times">Jämför tiderna</small></li>
+                </ol>
+              </div>
+              <div class="project-copy">
+                <section><h3 data-en="Drive the lap twice">Kör varvet två gånger</h3>
+                  <p data-en="In Spökvarvet I record how you steer and for how long. When you submit your time, the server runs the same game engine with those inputs. The server uses the rules for that season and rejects results that don’t match the replay.">I Spökvarvet sparar jag hur du styr och hur länge. När du skickar in din tid kör servern samma spelmotor med din styrning. Servern använder reglerna för den aktuella säsongen och underkänner resultat som inte stämmer med omkörningen.</p>
+                </section>
+              </div>
+              <div class="project-outcome"><h3 data-en="What does that prove?">Vad vet vi då?</h3>
+                <p data-en="The recorded inputs can produce that time. Who was at the wheel is another question. And when I change the physics, I have to update both ends or a valid lap could be rejected.">Att det går att köra på den tiden med den styrningen. Vem som satt bakom ratten är en annan fråga. Ändrar jag fysiken behöver jag uppdatera båda sidor, annars kan ett riktigt varv underkännas.</p>
+              </div>
+              <dl class="project-data"><dt data-en="Technology">Teknik</dt><dd>HTML · CSS · JavaScript · Node.js · SQLite</dd></dl>
+              <div class="project-actions"><a class="project-link" href="https://github.com/joakimmoleni/portfolio/blob/main/arcade/leaderboard.mjs" target="_blank" rel="noopener noreferrer"><span data-en="Read the verification code">Läs koden för kontrollen</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/joakimmoleni/portfolio/blob/main/scripts/test-arcade-scores.mjs" data-en="Read the regression tests">Läs regressionstesterna</a><a class="project-link" href="https://github.com/joakimmoleni/portfolio" target="_blank" rel="noopener noreferrer"><span data-en="Full project on GitHub">Hela projektet på GitHub</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="./resume.html" data-en="Open CV">Öppna CV</a></div>
+            </article>
             <article class="project-details" id="fragsheet" data-world-panel aria-labelledby="fragsheetTitle">
               <header class="project-heading"><h2 id="fragsheetTitle">Fragsheet</h2><p class="project-category" data-en="Web and ML · 2023">Webb och ML · 2023</p></header>
               <p class="project-lead" data-en="Fragsheet was a game coach that got to know the player over time. The matches gave us the data. The interesting part was turning that into advice a player could actually use.">Fragsheet var en spelcoach som lärde känna spelaren över tid. Vi hade data från matcherna. Men vad skulle spelaren ha nytta av att veta inför nästa match?</p>
@@ -162,34 +184,12 @@
               <div class="project-outcome"><h3 data-en="On stage, too">Även på scen</h3><p data-en="Sometimes I was on stage myself. Along the way there were live performances and music recordings.">Ibland stod jag också på scen. Det blev både föreställningar och musikinspelningar.</p></div>
               <div class="project-actions"><a class="project-link" href="./resume.html?focus=platform-dev&amp;panel=work#job-genom-historien"><span data-en="More in my CV">Mer i CV:t</span> <span aria-hidden="true">→</span></a></div>
             </article>
-            <article class="project-details" id="portfolio" data-world-panel aria-labelledby="portfolioTitle">
-              <header class="project-heading"><h2 id="portfolioTitle" data-en="This portfolio">Den här portfolion</h2><p class="project-category" data-en="Personal project · Arcade">Eget projekt · Arkad</p></header>
-              <p class="project-lead" data-en="The games on my desktop share a problem. The browser tells the server how well you did. How can the leaderboard check that?">Spelen på mitt skrivbord har ett gemensamt problem. Webbläsaren talar om hur bra det gick. Hur ska topplistan kunna kontrollera det?</p>
-              <div class="project-preview">
-                <div class="preview-caption"><span data-en="How a lap time is checked">Så kontrolleras varvtiden</span><span aria-hidden="true">05</span></div>
-                <ol class="flow" aria-label="Kontroll av ett varv" data-en-aria-label="Lap verification">
-                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-controls"/></svg><strong data-en="Browser">Webbläsare</strong><small data-en="Inputs and time">Styrning och tid</small></li>
-                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong>Server</strong><small data-en="Replay the lap">Kör om varvet</small></li>
-                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-ranking"/></svg><strong data-en="Leaderboard">Topplista</strong><small data-en="Compare times">Jämför tiderna</small></li>
-                </ol>
-              </div>
-              <div class="project-copy">
-                <section><h3 data-en="Drive the lap twice">Kör varvet två gånger</h3>
-                  <p data-en="In Spökvarvet I record how you steer and for how long. When you submit your time, the server runs the same game engine with those inputs. If the car never crosses the line or the time differs, the result is rejected.">I Spökvarvet sparar jag hur du styr och hur länge. När du skickar in din tid kör servern samma spelmotor med din styrning. Kommer bilen aldrig i mål eller blir tiden en annan, så går resultatet inte vidare till topplistan.</p>
-                </section>
-              </div>
-              <div class="project-outcome"><h3 data-en="What does that prove?">Vad vet vi då?</h3>
-                <p data-en="The recorded inputs can produce that time. Who was at the wheel is another question. And when I change the physics, I have to update both ends or a valid lap could be rejected.">Att det går att köra på den tiden med den styrningen. Vem som satt bakom ratten är en annan fråga. Ändrar jag fysiken behöver jag uppdatera båda sidor, annars kan ett riktigt varv underkännas.</p>
-              </div>
-              <dl class="project-data"><dt data-en="Technology">Teknik</dt><dd>HTML · CSS · JavaScript · Node.js · SQLite</dd></dl>
-              <div class="project-actions"><a class="project-link" href="https://github.com/joakimmoleni/portfolio/blob/main/arcade/leaderboard.mjs" target="_blank" rel="noopener noreferrer"><span data-en="Read the verification code">Läs koden för kontrollen</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="https://github.com/joakimmoleni/portfolio" target="_blank" rel="noopener noreferrer"><span data-en="Full project on GitHub">Hela projektet på GitHub</span> <span aria-hidden="true">↗</span></a><a class="project-link" href="./resume.html" data-en="Open CV">Öppna CV</a></div>
-            </article>
             <article id="flytten" class="project-details" data-world-panel aria-labelledby="migrationTitle">
               <header class="project-heading">
                 <h2 id="migrationTitle" data-en="Where did 0042 go?">Vart tog 0042 vägen?</h2>
                 <p class="project-category" data-en="Fictional example · Mainframe">Fiktivt exempel · Stordator</p>
               </header>
-              <p class="project-lead" data-en="We’re moving an export off a mainframe. The new file has the right number of rows. So why is one item missing from the warehouse pick list?">Vi ska flytta en export från stordatorn. Den nya filen har precis så många rader som den ska ha. Ändå saknas en vara på lagrets plocklista. Varför?</p>
+              <p class="project-lead" data-en="We’re moving an export off a mainframe. The new file has two rows and seven units, just like the original. So why is the pick list wrong?">Vi ska flytta en export från stordatorn. Den nya filen har två rader och sju enheter, precis som den gamla. Varför blir plocklistan ändå fel?</p>
               <div class="project-preview experiment">
                 <fieldset>
                   <legend data-en="Export the item number as">Exportera artikelnumret som</legend>
@@ -197,23 +197,31 @@
                   <label><input type="radio" name="format" value="text"><span data-en="Text">Text</span></label>
                 </fieldset>
                 <ol class="flow" aria-label="Artikelnumrets väg" data-en-aria-label="Item number through the system">
-                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong data-en="Mainframe">Stordator</strong><small>0042</small></li>
-                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-file"/></svg><strong data-en="New file">Ny fil</strong><small><span class="initial">42</span><span class="changed">0042</span></small></li>
-                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-box"/></svg><strong data-en="Pick list">Plocklista</strong><small><span class="initial" data-en="No match">Ingen träff</span><span class="changed" data-en="Item 0042">Artikel 0042</span></small></li>
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-server"/></svg><strong data-en="Mainframe">Stordator</strong><small>0042 × 2<br>42 × 5</small></li>
+                  <li class="flow-node"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-file"/></svg><strong data-en="New file">Ny fil</strong><small><span class="initial">42 × 2<br>42 × 5</span><span class="changed">0042 × 2<br>42 × 5</span></small></li>
+                  <li class="flow-node primary"><svg aria-hidden="true" focusable="false" viewBox="0 0 48 32"><use href="#diagram-box"/></svg><strong data-en="Pick list">Plocklista</strong><small><span class="initial">42 × 7</span><span class="changed">0042 × 2<br>42 × 5</span></small></li>
                 </ol>
                 <p class="experiment-result" role="status" aria-atomic="true">
-                  <span class="initial" data-en="Exporting a number drops the leading zeros. The warehouse looks for “42” but only knows “0042”.">Som tal tappar artikelnumret sina nollor i början. Lagret letar efter ”42” men har bara ”0042” i registret.</span>
-                  <span class="changed" data-en="Exporting as text keeps all four characters. The warehouse finds the item and adds it to the pick list.">Som text behåller artikelnumret alla fyra tecknen. Lagret hittar artikeln och tar med den på plocklistan.</span>
+                  <span class="initial" data-en="The warehouse stocks both item IDs. Exporting them as numbers drops the leading zeros, so both rows become item 42.">Lagret har båda artiklarna. Som tal tappar 0042 sina inledande nollor, så båda raderna blir artikel 42.</span>
+                  <span class="changed" data-en="Exporting them as text preserves the exact IDs, so the pick list has the right quantity for each item.">Som text behåller artikelnumren sin ursprungliga form, så varje artikel får rätt antal på plocklistan.</span>
                 </p>
               </div>
               <div class="project-copy">
+                <section>
+                  <h3 data-en="Same totals, different pick lists">Samma totalsumma, olika plocklistor</h3>
+                  <p><span data-en="Numeric IDs:">Som tal:</span> <code>42 × 7</code>. <span data-en="Text IDs:">Som text:</span> <code>0042 × 2</code> + <code>42 × 5</code>.</p>
+                </section>
                 <section><h3 data-en="What I’d check before switching over">Det jag skulle testa före bytet</h3>
-                  <p data-en="I’d treat the item number as text and run the same orders through both exports. Then I’d compare the pick lists, item by item, with someone who uses them. Counting rows alone would miss this.">Jag skulle behandla artikelnumret som text och köra samma beställningar genom båda exporterna. Sedan skulle jag jämföra plocklistorna, artikel för artikel, med någon som använder dem. Här hade det inte räckt att räkna rader.</p>
+                  <p data-en="I’d treat the item number as text and run the same orders through both exports. Then I’d compare the pick lists, item by item, with someone who uses them. Row and unit totals are useful checks, but they can’t tell you which item the warehouse will pick.">Jag skulle behandla artikelnumret som text och köra samma beställningar genom båda exporterna. Sedan skulle jag jämföra plocklistorna, artikel för artikel, med någon som använder dem. Antalet rader och enheter är bra kontroller, men visar inte vilken vara lagret kommer att plocka.</p>
                 </section>
               </div>
               <div class="project-outcome"><h3 data-en="Could we just put the zeros back?">Kan vi bara lägga tillbaka nollorna?</h3>
                 <p data-en="Only if we know every number has four characters. If 42 and 0042 are different items, converting them to numbers has already lost that distinction.">Bara om vi vet att numren alltid har fyra tecken. Om 42 och 0042 är olika artiklar har vi redan tappat skillnaden när vi gjort om dem till tal.</p>
               </div>
+              <div class="project-actions">
+                <a class="project-link" href="https://github.com/joakimmoleni/portfolio/blob/main/scripts/test-export.mjs" data-en="Read the regression test">Läs regressionstestet</a>
+              </div>
+              <p><code>node scripts/test-export.mjs</code> <span data-en="(Node.js 24; fictional data, no mainframe needed)">(Node.js 24; fiktiva data, ingen stordator behövs)</span></p>
             </article>
             <article id="kodsparet" class="project-details" data-world-panel aria-labelledby="codeTitle">
               <header class="project-heading">

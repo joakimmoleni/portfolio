@@ -81,6 +81,11 @@ dt { color: var(--muted); }
 .intro h1 { margin-bottom: 10px; }
 .intro-lead { font-size: 1.125rem; font-weight: 700; margin-bottom: 10px; line-height: 1.5; }
 .intro > p:last-child { max-width: 58ch; }
+.home-work { margin-block: 0 1.25rem; padding: .8rem 1rem; border-inline-start: 3px solid var(--link); }
+.home-work h2 { font-size: 1.04rem; margin: 0 0 .3em; }
+.home-work ul { margin: 0; padding-inline-start: 1.25em; }
+.home-work li + li { margin-block-start: .25em; }
+.home-work a { font-weight: 700; }
 .program-list { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
 .program-list > div { min-width: 0; }
 .program-link { display: flex; align-items: flex-start; gap: 15px; height: 100%; padding: 23px 20px; color: var(--text); text-decoration: none; }
