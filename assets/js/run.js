@@ -47,7 +47,8 @@
   }
   const pages = ['desktop skrivbord home', 'about om mig', 'projects projekt', 'cv resume ispf', 'kontakt contact'];
   start.querySelectorAll('.start-links > a').forEach((link,i) => add(link, pages[i]));
-  start.querySelectorAll('[data-extras-menu] :is(button,a)').forEach(item => add(item, item.dataset.openExtra || ''));
+  start.querySelectorAll('[data-extras-menu] :is(button,a)').forEach(item => add(item, item.dataset.runAliases || item.dataset.openExtra || ''));
+  add(start.querySelector('.start-web a'), 'web webb html');
   add(start.querySelector('[data-about]'), 'winver system');
   const query = () => input.value.toLowerCase().trim().replace(/\.exe$/, '');
   function filter() {
@@ -58,7 +59,7 @@
     }
     const first = items.querySelector('button:not([hidden])');
     for (const {button} of choices) button.classList.toggle('run-match', !!value && button === first);
-    empty.hidden = !!first || ['starfield.scr','bsod','crash'].includes(value);
+    empty.hidden = !!first || ['starfield.scr','bsod','crash'].includes(value) || !!window.PortfolioPrograms?.knows(value);
   }
   function show() {
     if (document.querySelector('dialog:modal')) return;
@@ -97,10 +98,15 @@
     } else if (['bsod','crash'].includes(query())) {
       dialog.close();
       window.dispatchEvent(new Event('portfolio-blue'));
+    } else if (window.PortfolioPrograms?.knows(query())) {
+      const command = query();
+      dialog.close();
+      PortfolioPrograms.run(command);
     } else if (query()) items.querySelector('button:not([hidden])')?.click();
     else input.focus();
   });
 
+  window.addEventListener('portfolio-starfield', starfield);
   // One deliberately unlisted screen saver. No timers or listeners survive closing it.
   function starfield() {
     const screen = document.createElement('dialog');

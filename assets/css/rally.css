@@ -1,6 +1,6 @@
 .rally-cover {
   background: #17262c; color: #fff2d9; border: 1px solid #26383b; padding: 0;
-  display: block; width: 100%; min-width: 0; text-align: left;
+  display: flex; flex-direction: column; width: 100%; min-width: 0; text-align: left;
 }
 .rally-sleeve { position: relative; display: block; overflow: hidden; container-type: inline-size; }
 .rally-sleeve canvas, .rally-track canvas { width: 100%; height: auto; display: block; image-rendering: pixelated; }
@@ -10,12 +10,9 @@
 }
 .rally-cover-foot { display: flex; justify-content: space-between; gap: 8px; align-items: center; padding: 9px 12px; font: .75rem/1.4 Tahoma, sans-serif; }
 .rally-cover-foot strong { color: #fff; }
-.rally-cover:hover .rally-cover-foot strong { text-decoration: underline; text-underline-offset: 3px; }
-.rally-cover:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 .rally-window { width: min(640px, calc(100% - 16px)); max-height: calc(100dvh - 16px); overflow: auto; margin: auto; color: var(--text); }
 .rally-window::backdrop { background: #0a1626aa; }
 .rally-window .titlebar h2 { font-size: .875rem; }
-.rally-window .title-button { font: bold 20px/1 Arial, sans-serif; }
 .rally-hud, .rally-controls { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 6px 9px; }
 .rally-hud { font: .82rem/1.35 Tahoma, sans-serif; color: #e6e9da; background: #202e33; min-height: 32px; font-variant-numeric: tabular-nums; }
 .rally-hud { flex-wrap: wrap; row-gap: 2px; }
@@ -50,17 +47,26 @@
 
 .rally-wallpaper { margin: 6px 9px 0; max-width: calc(100% - 18px); }
 
-.arcade-shelf { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: clamp(8px, 2vw, 20px); }
-.arcade-shelf:not(:has(button:not([hidden]))) { display: none; }
+/* Two games on wide sleeves, two smaller programs beside them at the same height. */
+.arcade-shelf { display: grid; grid-template-columns: repeat(2, minmax(0,2fr)) repeat(2, minmax(0,1.15fr)); gap: clamp(8px, 1.2vw, 14px); }
+@media (scripting: none) { .arcade-shelf { display: none; } }
 .arcade-shelf .rally-sleeve { aspect-ratio: 384/132; }
+.arcade-shelf :is(.mines-cover, .cmd-cover) .rally-sleeve { flex: 1; aspect-ratio: auto; min-height: 80px; }
+.mines-art { position: absolute; width: 100%; height: 100%; }
+.mines-cover { background: #143a50; border-color: #0c2838; }
+.cmd-cover { background: #26282b; border-color: #000; }
+.cmd-cover .rally-sleeve { padding: 9px 10px; background: #000; color: #c0c0c0; font: 12px/1.35 'Lucida Console', 'Liberation Mono', Menlo, Consolas, monospace; white-space: pre-wrap; }
+.cmd-cover i { display: inline-block; width: 7px; height: 2px; margin-left: 1px; background: #c0c0c0; }
 .arcade-shelf canvas { height: 100%; object-fit: cover; object-position: center 76%; }
-.rally-cover-foot { padding: 4px 9px; gap: 7px; min-height: 31px; }
-.rally-cover-foot strong { margin-left: auto; }
+.rally-cover-foot { padding: 4px 9px 5px; gap: 7px; min-height: 34px; }
+.rally-cover-foot > :nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rally-cover-foot b { margin-right: auto; }
+.rally-cover-foot strong { flex: none; margin-left: auto; }
 .rally-cover-foot img, .rally-window .titlebar img { object-fit: contain; image-rendering: pixelated; }
 .space-cover { background: #171a25; color: #e5e6ed; border-color: #303440; }
 .space-logotype { position: absolute; top: 12%; left: 5%; color: #ebeee0; text-transform: uppercase; letter-spacing: .055em; font: italic 900 clamp(1.3rem, 9.8cqw, 3rem)/1 Arial, sans-serif; }
 .rally-window { position: fixed; z-index: 12; inset: 0 0 48px; height: fit-content; max-height: calc(100dvh - 68px); }
-.rally-window .titlebar { gap: 4px; }
+.rally-window .titlebar { gap: 2px; }
 .rally-window .titlebar h2 { display: flex; align-items: center; gap: 6px; margin-right: auto; }
 #space-screen { touch-action: none; }
 #space-screen:focus { outline: 0; }
@@ -71,10 +77,14 @@
 .space-briefing p { margin: 2px 0 0; font: .8125rem/1.4 Tahoma, sans-serif; }
 .space-controls p { flex: 1; font: .8125rem/1.4 Tahoma,sans-serif; }
 .space-controls button, #space-go { min-width: 66px; }
+@media (max-width: 1100px) {
+  .arcade-shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .arcade-shelf :is(.mines-cover, .cmd-cover) .rally-sleeve { flex: none; aspect-ratio: 384/132; }
+}
 @media (max-width: 509px) {
-  .arcade-shelf .rally-sleeve { aspect-ratio: 1.85; }
+  .arcade-shelf .rally-sleeve, .arcade-shelf :is(.mines-cover, .cmd-cover) .rally-sleeve { aspect-ratio: 1.85; }
   .arcade-shelf .rally-cover-foot { padding: 3px 6px; }
-  .arcade-shelf .rally-cover-foot > span { display: none; }
+  .arcade-shelf .rally-cover-foot > span, .arcade-shelf b + strong { display: none; }
   .rally-logotype { font-size: 13cqw; }
   .space-logotype { font-size: 13cqw; text-transform: none; }
 }

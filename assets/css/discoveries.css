@@ -1,28 +1,17 @@
 @media screen {
-  .intro-more { display: inline-block; vertical-align: middle; margin-right: 14px; }
-  .intro-more[open] { display: block; }
-  .intro-links { display: flex; flex-wrap: wrap; column-gap: 1rem; }
-  .try-case { display: inline-flex; align-items: center; min-height: 44px; font-size: .9rem; }
-  .home-opening:has(.stockholm-frame) { align-items: center; }
-  .home-opening:has(.intro-more[open]) { align-items: start; }
-  .arcade-title h2 { font-size: inherit; }
-  .record-book, .source-link { border: 0; background: transparent; padding: 3px 8px; color: var(--link); }
-  .record-book { order: 2; font-size: .85rem; padding: 0; }
-  .record-book b { margin-left: .35rem; font-variant-numeric: tabular-nums; }
-  .source-link { box-shadow: var(--inset); min-height: 26px; }
+  .record-book, .source-link { border: 0; background: none; color: var(--link); }
+  .source-link { justify-content: center; }
   .record-book:hover, .source-link:hover { text-decoration: underline; }
-  .desktop-shortcuts { gap: clamp(8px, calc(12vh - 78px), 25px); }
   .desktop-shortcuts [data-discover] img { width: 32px; height: 32px; }
-  .desktop-shortcuts [data-discover] span { font-size: .75rem; padding-inline: 0; }
-  .desktop-shortcuts [data-discover] { padding-inline: 0; }
   :root[data-midnight] body { background: #101933 url('../images/midnight.svg') bottom center / cover fixed; }
   :root[data-midnight] body::before { display: none; }
+  :root[data-midnight] .desktop-shortcuts :is(a, button):not(:hover, :focus-visible, [aria-current]) span { background: none; }
   :root[data-midnight] .desktop-shortcuts span, :root[data-midnight] .desktop-caption { text-shadow: 1px 1px 2px #000; }
 }
-.discovery { width: min(490px, 96vw); max-width: 96vw; max-height: 91dvh; padding: 3px; color: var(--text); font-size: .925rem; }
+.discovery { width: min(490px, 96vw); max-width: 96vw; max-height: 91dvh; color: var(--text); font-size: .925rem; }
 .discovery::backdrop { background: #08142b70; }
-.discovery .titlebar { position: sticky; top: 0; z-index: 1; }
-.discovery h2 { font-size: .9rem; }
+.discovery .titlebar { position: sticky; top: -4px; z-index: 1; }
+.discovery h2 { font-size: .8125rem; }
 .discovery-body { padding: clamp(12px,4vw,20px); }
 .discovery-body p { margin: 0 0 12px; }
 .discovery-body h3 { margin-bottom: 12px; }
@@ -31,12 +20,17 @@
 .personal-bests img { width: 29px; height: 24px; object-fit: contain; float: right; }
 .personal-bests strong { display: block; color: #ffdf83; font: bold 1.28rem/1.5 monospace; }
 .record-summary b { margin-right: .4em; }
-.finds { background: var(--paper); box-shadow: var(--inset); margin: 0; padding: 5px 12px; list-style: none; }
+.finds { background: var(--paper); box-shadow: var(--well); margin: 0; padding: 5px 12px; list-style: none; }
 .finds li { display: flex; padding: 7px 0; gap: .75em; font-size: .85rem; line-height: 1.4; color: var(--muted); }
 .finds li + li { border-top: 1px dotted var(--line); }
 .finds li::before { content: '?'; flex: 0 0 20px; text-align: center; height: 20px; background: var(--surface); box-shadow: var(--inset); }
 .finds .found { font-weight: bold; color: var(--text); }
 .finds .found::before { content: '★'; background: #ffda7c; color: #57380f; }
+@media (min-width: 720px) {
+  .record-panel { width: 760px; }
+  .record-panel .finds { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .record-panel .finds li:nth-child(2) { border-top: 0; }
+}
 .prize { margin-top: 14px; }
 .prize p { font-size: .85rem; margin: 0; }
 .idea-bin details { background: var(--paper); padding: 0 12px; border-bottom: 1px solid var(--line); }
@@ -54,16 +48,10 @@
 .terminal-actionbar:has([data-mount]:not([hidden])) { gap: 1.4ch; }
 .terminal-actionbar [data-mount] { color: #fff195; }
 .job-panel [role=status] { color: #fff195; margin: 10px 0 0; }
-@media screen and (max-width: 650px) {
-  .arcade-title { flex-wrap: wrap; gap: 4px 10px; margin: 10px 0; }
-  .record-book, .source-link { min-height: 44px; font-size: .78rem; }
-  .intro-more { font-size: .94rem; }
-  .try-case { font-size: .86rem; }
-}
+@media screen and (max-width: 650px) { .statusbar > .source-link { min-height: 44px; } }
 @media (max-width: 395px) {
   .personal-bests img { float: none; display: block; }
 }
 @media print {
-  .source-link, .discovery, .try-case, .record-book { display: none; }
+  .source-link, .discovery, .record-book { display: none; }
 }
-.statusbar > span { display: grid; align-items: center; }

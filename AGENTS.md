@@ -5,6 +5,8 @@ Start with [the site guide](README.md), [content sources](content/README.md) and
 ## Choose the source
 
 - For the CV, edit `assets/data/resume-data.json` or the appropriate override in `assets/data/variants/`. Run `npm run cv:sync` after base changes. Compare the overview, affected profile and printable fallback. Keep public claims supported.
+- `clean.html` repeats text from the CV data, `projects.html` and `index.html` in generated regions. Edit the source and run `npm run cv:sync`.
+- For a program in `assets/js/programs/`, start with its section in [the site guide](README.md#programs-fetched-on-demand) and raise `version` in `assets/js/programs.js`.
 - For games, check the client and the separate [score service](README.md#arcade-scores) together. Changing scoring can affect validation and older seasons. A Pages release cannot update the Worker.
 - A visual preview is a reference. This repository owns the Pages version. Keep experimental work separate until accepted.
 

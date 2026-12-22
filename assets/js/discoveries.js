@@ -17,7 +17,15 @@
     ['stars', 'Ljushastighet', 'Light speed', 'Sätt på spår 7 i Winamp och läs kommentaren.', 'Play track 7 in Winamp and read the comment.'],
     ['trace', 'På spåret', 'On the trail', 'Prova ett annat val i ett av projektexemplen.', 'Change a setting in a project example.'],
     ['rally', 'I mål', 'Across the line', 'Kör ett helt varv.', 'Complete a lap.'],
-    ['space', 'Hem från rymden', 'Space traveller', 'Spela en omgång Periapsis.', 'Finish a round of Periapsis.']
+    ['space', 'Hem från rymden', 'Space traveller', 'Spela en omgång Periapsis.', 'Finish a round of Periapsis.'],
+    ['abend', 'Inte så packat', 'Not quite packed', 'Något dumpar i Assemblerbänken. Få det att gå i mål.', 'Something is dumping on the Assembler Bench. See it through.'],
+    ['mines', 'Fri farled', 'Clear channel', 'Svep en hel farled.', 'Sweep an entire channel.'],
+    ['julia', 'Fyra i taget', 'Four at a time', 'En fransk matematiker fick en skärmsläckare. Låt den tävla.', 'A French mathematician got a screen saver. Make it race.'],
+    ['vim', 'Utan att spara', 'Without saving', 'Öppna vim i Kommandotolken. Ta dig ut.', 'Open vim in the Command Prompt. Get out.'],
+    ['ebcdic', 'Läskunnig', 'Literate', 'Det står något i sidans källkod. Det är inte ASCII.', 'There’s something in the page source. It isn’t ASCII.'],
+    ['konami', 'Svarar inte', 'Not responding', 'Upp, upp, ner, ner. Resten kan du.', 'Up, up, down, down. You know the rest.'],
+    ['shutdown', 'Klart för i dag', 'Done for the day', 'Stäng av datorn.', 'Shut down the computer.'],
+    ['web', 'Andra sidan', 'The other side', 'Visa skrivbordet som webbsida och hitta tillbaka.', 'View the desktop as a web page and find your way back.']
   ];
   const memory = new Map();
   function read(key) {
@@ -47,14 +55,23 @@
     document.documentElement.toggleAttribute('data-midnight', n >= 5 && read('moleni-midnight') === '1');
   }
   function award(key) {
+    const before = count();
     const saved = save('moleni-found-' + key, '1');
     refresh();
+    if (before < secrets.length && count() === secrets.length) window.dispatchEvent(new Event('portfolio-complete'));
     return saved;
   }
+  window.PortfolioDiscoveries = {
+    progress: () => [count(), secrets.length],
+    midnight(on) { save('moleni-midnight', on ? '1' : '0'); refresh(); }
+  };
   window.addEventListener('pageshow', refresh);
   window.addEventListener('storage', refresh);
   window.addEventListener('portfolio-flyby', () => award('flyby'));
   window.addEventListener('portfolio-stars', () => award('stars'));
+  window.addEventListener('portfolio-found', ({detail}) => {
+    if (secrets.some(([key]) => key === detail)) award(detail);
+  });
   window.addEventListener('portfolio-floppy', () => {
     if (!award('floppy')) {
       const link = document.querySelector('[data-mount-hint] a');
@@ -108,7 +125,11 @@
       <p class="record-summary"><b data-progress></b> <span data-en="found on this device">hittade på den här enheten</span></p>
       <ul class="finds"></ul>
       <div class="prize"><p data-en="Find five to unlock the Midnight desktop.">Hitta fem för att låsa upp skrivbordet Midnatt.</p>
-        <button class="system-button" hidden></button></div>`);
+        <button class="system-button" hidden></button>
+        <button class="system-button" data-replay hidden data-en="See the ending again">Se slutet igen</button></div>`, 'record-panel');
+    const replay = panel.querySelector('[data-replay]');
+    replay.hidden = count() < secrets.length;
+    replay.onclick = () => { panel.close(); PortfolioPrograms.run('finale'); };
     const [lap, score] = panel.querySelectorAll('.personal-bests strong');
     lap.textContent = (read('moleni-best-lap-label-v2') || '—').replace(/[.,]/,choose(',','.'));
     score.textContent = read('moleni-periapsis-best-v2') || '—';
@@ -251,4 +272,12 @@
       }
     };
   });
+
+  // clean.html links back with ?from=web. Reading it once keeps shared links tidy.
+  const arrival = new URL(location.href);
+  if (arrival.searchParams.get('from') === 'web') {
+    arrival.searchParams.delete('from');
+    history.replaceState(history.state, '', arrival);
+    window.dispatchEvent(new CustomEvent('portfolio-found', {detail: 'web'}));
+  }
 })();

@@ -1,5 +1,6 @@
 // The published fallback is ordinary HTML, including when the JSON request fails.
 import { readFile, writeFile } from 'node:fs/promises';
+import { cleanRegions, currentMonth, fillRegions } from './clean-regions.mjs';
 
 const page = new URL('../resume.html', import.meta.url);
 const html = await readFile(page, 'utf8');
@@ -51,12 +52,12 @@ const plain = {
   en: { file: 'resume-en.html', profile: enProfile, title: 'English CV', other: ['resume-sv.html', 'sv', 'På svenska'],
     description: 'Read Joakim Moléni’s English CV: software engineering, mainframe and developer experience.',
     labels: ['Profile', 'Experience', 'Core skills', 'Education', 'Selected work'],
-    interactive: 'Interactive CV', platform: 'Selected work: SEB developer platform', archive: 'Explore the project archive',
+    interactive: 'The CV in a terminal', platform: 'Selected work: SEB developer platform', archive: 'More work',
     print: 'Print or save as PDF from your browser’s print menu.' },
   sv: { file: 'resume-sv.html', profile: svProfile, title: 'CV på svenska', other: ['resume-en.html', 'en', 'In English'],
     description: 'Joakim Molénis CV på svenska: mjukvaruutveckling, stordator och utvecklarverktyg.',
     labels: ['Profil', 'Erfarenhet', 'Kärnkompetens', 'Utbildning', 'Utvalda arbeten'],
-    interactive: 'Interaktivt CV', platform: 'Utvalt arbete: utvecklarplattformen på SEB', archive: 'Fler arbeten',
+    interactive: 'CV:t i en terminal', platform: 'Utvalt arbete: utvecklarplattformen på SEB', archive: 'Fler arbeten',
     print: 'Skriv ut eller spara som PDF från webbläsarens utskriftsmeny.' }
 };
 function plainPage(lang) {
@@ -86,9 +87,9 @@ function plainPage(lang) {
 </head>
 <body>
   <nav aria-label="Portfolio">
-    <a href="./index.html?lang=${lang}">Portfolio</a>
-    <a href="./resume.html?lang=${lang}">${page.interactive}</a>
+    <a href="./clean.html?lang=${lang}">Portfolio</a>
     <a href="./${page.other[0]}" lang="${page.other[1]}" hreflang="${page.other[1]}">${page.other[2]}</a>
+    <a href="./resume.html?lang=${lang}">${page.interactive}</a>
   </nav>
   <main>
     <header>
@@ -114,8 +115,8 @@ ${jobs}
     </section>
     <section class="selected">
       <h2>${selected}</h2>
-      <p><a href="./projects.html?lang=${lang}#seb">${page.platform}</a></p>
-      <p><a href="./projects.html?lang=${lang}">${page.archive}</a></p>
+      <p><a href="./clean.html?lang=${lang}#seb">${page.platform}</a></p>
+      <p><a href="./clean.html?lang=${lang}#own">${page.archive}</a></p>
     </section>
   </main>
   <footer>${page.print}</footer>
@@ -133,4 +134,19 @@ for (const lang of Object.keys(plain)) {
   if (current === wanted) continue;
   if (process.argv.includes('--check')) throw new Error(plain[lang].file + ' is outdated. Run npm run cv:sync.');
   await writeFile(target, wanted);
+}
+
+// The web page version borrows from the CV, the project page and the desktop.
+const clean = new URL('../clean.html', import.meta.url);
+const [cleanHtml, projects, index] = await Promise.all(
+  [clean, new URL('../projects.html', import.meta.url), new URL('../index.html', import.meta.url)].map(file => readFile(file, 'utf8')));
+const checking = process.argv.includes('--check');
+// "Now" moves by itself. A check compares with the month the page was written, so
+// a new month alone never fails it. clean.js brings the axis up to date for visitors.
+const axis = cleanHtml.match(/--now:(\d+)" data-first="(\d+)"/);
+const now = checking && axis ? Number(axis[1]) + Number(axis[2]) : currentMonth();
+const cleanNext = fillRegions(cleanHtml, cleanRegions({ cv, projects, index, now }));
+if (cleanNext !== cleanHtml) {
+  if (checking) throw new Error('clean.html is outdated. Run npm run cv:sync.');
+  await writeFile(clean, cleanNext);
 }

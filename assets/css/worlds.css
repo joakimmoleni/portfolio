@@ -1,6 +1,12 @@
 /* Each program keeps the shared Windows shell and owns only its inner surface. */
-.world-document { border: 1px solid; border-color: var(--shadow) var(--highlight) var(--highlight) var(--shadow); min-width: 0; }
+/* One pane from the first paint. The address still picks it if the script never arrives. */
+@media (scripting: enabled) {
+  [data-world-switcher]:not([data-world-enhanced]) [data-world-panel]:not(:first-of-type, :target),
+  [data-world-switcher]:not([data-world-enhanced]):has([data-world-panel]:target) [data-world-panel]:not(:target) { display: none; }
+}
 .world-document:focus { outline: none; }
+/* A direct link to a chapter or case still shows the window it opened in. */
+@media (min-width: 721px) { [data-world-panel] { scroll-margin-top: 140px; } }
 .world-document a, .world-document button { touch-action: manipulation; }
 .world-document :focus-visible { outline: 2px solid var(--world-focus); outline-offset: 3px; }
 .world-document button:focus-visible { outline-offset: 3px; outline-style: solid; }

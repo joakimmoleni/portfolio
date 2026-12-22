@@ -1,6 +1,9 @@
-// A pocket-sized Stockholm. Draw at native pixel resolution, with no animation loop.
+// A pocket-sized Stockholm, from City Hall to the Katarina lift. A wider window shows
+// more of the city, always at whole device pixels, with no animation loop.
 (() => {
+  'use strict';
   const view = document.querySelector('.stockholm');
+  const frame = view.parentElement;
   const theme = document.getElementById('themeToggle');
   const canvas = view.querySelector('canvas');
   const ctx = canvas.getContext('2d');
@@ -38,8 +41,6 @@
   }).formatToParts(new Date());
   const part = name => Number(date.find(item => item.type === name).value);
   const day = part('day');
-  const frame = document.createElement('div');
-  frame.className = 'stockholm-frame';
   const season = document.createElement('select');
   season.className = 'stockholm-season';
   season.setAttribute('aria-label', 'Årstid i Stockholm');
@@ -50,12 +51,32 @@
     season.append(option);
   }
   season.selectedIndex = Math.floor(part('month') % 12 / 3);
-  view.before(frame);
-  frame.append(view, season);
+  frame.append(season);
   PortfolioLanguage.render(frame);
   season.addEventListener('change', draw);
 
+  let width = 0, height = 0;
+  function fit() {
+    const box = frame.getBoundingClientRect();
+    const ratio = window.devicePixelRatio || 1;
+    const size = Math.max(1, Math.round(box.height * ratio / 125));
+    const w = Math.max(160, Math.ceil(box.width * ratio / size));
+    const h = Math.max(118, Math.ceil(box.height * ratio / size));
+    if (!box.width || (w === width && h === height)) return;
+    canvas.width = width = w;
+    canvas.height = height = h;
+    canvas.style.width = w * size / ratio + 'px';
+    draw();
+  }
+
   function draw() {
+    const wide = width > 300;
+    const lift = Math.max(0, height - 140); // A taller frame gets more sky.
+    const bottom = height - lift;
+    const quay = bottom - (bottom < 132 ? 8 : 12);
+    const glow = wide ? 226 : Math.min(149, width - 70);
+    const spread = n => Math.round(n * width / 240);
+    ctx.setTransform(1, 0, 0, 1, 0, lift);
     const night = document.documentElement.dataset.theme === 'dark';
     const palette = seasons[season.selectedIndex];
     const { sun, leaves } = palette;
@@ -84,13 +105,13 @@
         box(x-half, y+dy, half*2+1, 1, color);
       }
     }
-    const sky = ctx.createLinearGradient(0, 0, 0, 93);
+    const sky = ctx.createLinearGradient(0, -lift, 0, 93);
     const colors = night ? palette.night : palette.day;
     colors.forEach((c,i) => sky.addColorStop(i / 3, c));
-    box(0,0,240,94,sky);
+    box(0,-lift,width,94+lift,sky);
     if (night) {
-      for (let i=0; i<(winter || showers ? 27 : 96); i++) {
-        const x=random(240), y=random(63);
+      for (let i=0; i<spread(winter || showers ? 27 : 96); i++) {
+        const x=random(width), y=random(63+lift)-lift;
         box(x,y,1,1,i%3 ? '#afbcff' : '#fffade');
         if (i%17 === 0) {
           box(x-1,y,3,1,'#fffae7');
@@ -99,11 +120,11 @@
       }
     }
     seed = 3270 + day;
-    disc(149,sun,23,'#ffd9a32b');
-    disc(149,sun,18,'#ffe9b541');
-    disc(149,sun,14,pick('#fff7bd','#fff6da'));
-    if (night) disc(143,sun-5,13,sky);
-    for (const [x,y,w] of [[-5,20,75],[46,38,53],[97,56,48],[169,24,80],[184,52,48],[-4,62,69]]) {
+    disc(glow,sun,23,'#ffd9a32b');
+    disc(glow,sun,18,'#ffe9b541');
+    disc(glow,sun,14,pick('#fff7bd','#fff6da'));
+    if (night) disc(glow-6,sun-5,13,sky);
+    for (const [x,y,w] of [[-5,20,75],[46,38,53],[97,56,48],[169,24,80],[184,52,48],[-4,62,69],[258,34,64],[322,17,84],[430,28,76],[540,22,80]]) {
       const drift = random(17)-8;
       for (let i=0;i<(summer && !showers ? 7 : 15);i++) {
         const dx=random(w-15), dy=random(6);
@@ -112,7 +133,7 @@
       box(x+drift,y+7,w,1,pick('#ffe8cc','#a18bc077'));
       box(x+drift+8,y+10,w-22,1,pick('#ffebca98','#bb89bb55'));
     }
-    if (showers) box(0,0,240,94,'#50558044');
+    if (showers) box(0,-lift,width,94+lift,'#50558044');
     for (const [x,y] of [[93,29],[102,32],[114,24],[119,34]]) {
       const bird = pick(roof,'#d7dcff');
       box(x,y,2,1,bird); box(x+2,y+1,1,1,bird); box(x+3,y,2,1,bird);
@@ -120,7 +141,7 @@
 
     // Distant ridges, then the steeples and the old town waterfront.
     seed = 3270; // Keep the architecture and window positions fixed in every scene.
-    for (let x=0; x<240; x++) {
+    for (let x=0; x<width; x++) {
       const h=Math.round(14+5*Math.sin(x/26)+3*Math.cos(x/15))+random(3);
       box(x,94-h,1,h,winter ? pick('#8793bd','#494579') : pick('#af7888','#674375'));
     }
@@ -138,7 +159,8 @@
     spire(102,45,5);
     spire(190,28,5);
     spire(210,43,4);
-    for (let x=0; x<240;) {
+    const shore = wide ? 268 : width; // Slussen, where the old town ends.
+    for (let x=0; x<shore;) {
       const w=7+random(9), y=68+random(14);
       const wall=(night ? ['#393257','#2b2949','#322c50'] : ['#dc7964','#eaaa71','#bc6060'])[random(3)];
       box(x,y,w,94-y,wall);
@@ -159,6 +181,42 @@
         }
       }
       x+=w;
+    }
+    if (wide) {
+      // Söder: the rock, the houses on it and Katarina church.
+      const rock = pick('#725a66','#2b2546'), face = pick('#8d6d70','#393058');
+      const ridge = x => Math.round(83 - 17*Math.min(1, Math.max(0,(x-292)/26)) + Math.sin(x/7));
+      for (let x=286;x<width;x++) {
+        const y=ridge(x);
+        box(x,y,1,94-y,rock);
+        box(x,y+3+random(5),1,2+random(9),face);
+        if (winter) box(x,y-1,1,1+random(2),snow);
+      }
+      for (let x=314;x<width;) {
+        const w=8+random(8), y=ridge(x)-9-random(10);
+        const wall=(night ? ['#393257','#2b2949','#322c50'] : ['#e39a6c','#c9675d','#edbb7c'])[random(3)];
+        box(x,y,w,ridge(x)-y+3,wall); box(x,y,2,ridge(x)-y+3,stone);
+        box(x-1,y-2,w+1,2,roof); box(x+3,y-5,2,3,roof);
+        if (winter) box(x-1,y-3,w+1,1,snow);
+        for (let j=x+3;j<x+w-1;j+=3) for (let k=y+2;k<ridge(x)-1;k+=5) box(j,k,1,3,random(10)<(night ? 5 : 1) ? light : roof);
+        x+=w+random(3);
+      }
+      const nave = pick('#e8b566','#44375e'), copper = pick('#3f5561','#1c2745');
+      box(344,49,31,18,nave); box(344,49,3,18,stone); box(342,46,35,3,copper);
+      for (let x=349;x<374;x+=6) box(x,54,2,7,night ? light : roof);
+      box(351,36,17,11,nave); box(351,36,3,11,stone);
+      for (let x=354;x<367;x+=4) box(x,39,2,5,night ? light : roof);
+      for (let i=0;i<8;i++) { const w=Math.round(Math.sqrt(64-(7-i)**2)*1.15); box(359-w,28+i,w*2+1,1,copper); }
+      box(357,22,5,6,nave); box(356,21,7,1,copper); box(358,18,3,3,copper); box(359,12,1,6,copper); box(358,13,3,1,'#f9b43a');
+      if (winter) { box(342,45,35,1,snow); box(354,28,11,1,snow); }
+      // The lift: a lattice tower, with a footbridge over to the rock.
+      box(277,44,1,50,ink); box(284,44,1,50,ink);
+      for (let y=52;y<92;y+=7) for (let i=0;i<7;i++) { box(277+i,y+i,1,1,ink); box(284-i,y+i,1,1,ink); }
+      box(275,38,12,7,ink); box(277,40,8,3,light); box(280,31,1,7,ink);
+      box(275,50,46,2,ink); box(284,46,37,1,ink); box(287,52,28,4,roof);
+      for (let x=286;x<321;x+=5) box(x,47,1,3,ink);
+      for (let x=289;x<314;x+=3) box(x,53,2,2,night || winter ? light : '#b9c6d8');
+      if (winter) { box(275,37,12,1,snow); box(285,45,36,1,snow); }
     }
     // City Hall, copper lantern, three gold crowns and a row of arches.
     box(0,61,73,32,stone);
@@ -199,35 +257,36 @@
       for (let i=0;i<r;i++) box(x+random(r)-Math.floor(r/2),y-r+random(r),1,1,leaves[1]);
       if (night) disc(x,y,r, winter ? '#141d523d' : '#141d5288');
     }
-    for(let x=0;x<240;x+=5) {
-      if(x<40 || (x>65 && x<91) || x>215) foliage(x,89,4+random(6));
+    for(let x=0;x<width;x+=5) {
+      if(x<40 || (x>65 && x<91) || x>shore-25) foliage(x,89,4+random(6));
     }
-    box(0,92,240,3,ink);
-    if (winter) box(0,92,240,1,snow);
-    for(let x=5;x<240;x+=11) {
+    box(0,92,width,3,ink);
+    if (winter) box(0,92,width,1,snow);
+    for(let x=5;x<width;x+=11) {
       box(x,89,1,4,ink);
       box(x,88,1,2,light);
       if (night) disc(x,89,2,'#ffa54e47');
     }
     // Reflect the actual skyline in broken bands.
     ctx.imageSmoothingEnabled=false;
-    for(let y=95;y<140;y++) {
-      box(0,y,240,1,summer ? pick('#228cac','#18436a') : pick('#677ba9','#162145'));
+    for(let y=95;y<bottom;y++) {
+      box(0,y,width,1,summer ? pick('#228cac','#18436a') : pick('#677ba9','#162145'));
       ctx.globalAlpha=.52;
-      ctx.drawImage(canvas,0,186-y-random(4),240,1,random(7)-3,y,240,1);
+      ctx.drawImage(canvas,0,186+lift-y-random(4),width,1,random(7)-3,y,width,1);
       ctx.globalAlpha=1;
-      box(0,y,240,1,pick('#3764a34a','#12225185'));
-      for(let i=0;i<14;i++) box(random(240),y,random(10),1,i%2 ? '#f0d7fa40' : '#131b4133');
-      box(141+random(19),y,2+random(12),1,pick('#ffbb7a','#aa85d6'));
-      if(y%3) box(140+random(17),y,1+random(8),1,light);
+      box(0,y,width,1,pick('#3764a34a','#12225185'));
+      for(let i=0;i<spread(14);i++) box(random(width),y,random(10),1,i%2 ? '#f0d7fa40' : '#131b4133');
+      box(glow-8+random(19),y,2+random(12),1,pick('#ffbb7a','#aa85d6'));
+      if(y%3) box(glow-9+random(17),y,1+random(8),1,light);
     }
     if (night) {
-      for(let x=5;x<240;x+=11) {
+      for(let x=5;x<width;x+=11) {
         for(let j=0;j<7;j++) box(x-2+random(4),95+random(9),1+random(3),1,'#ffbf6a99');
       }
     }
     if (summer) {
       // A small sailboat just beyond the ferry.
+      ctx.translate(wide ? 118 : 0, Math.min(0, quay-119));
       box(174,109,19,1,ink); box(176,110,15,2,ink);
       box(183,94,1,15,ink);
       for(let i=0;i<13;i++) {
@@ -235,8 +294,10 @@
         box(183-w,95+i,w,1,pick('#fff7dc','#d5d7f3'));
         box(184,95+i,w,1,'#e56b4f');
       }
+      ctx.setTransform(1, 0, 0, 1, 0, lift);
     }
-    // A small passenger ferry and its wake.
+    // A small passenger ferry and its wake, clear of the quay.
+    ctx.translate(wide ? 42 : 0, Math.min(0, quay-123));
     box(61,117,64,1,'#ffd6a990'); box(78,119,38,1,'#ffefcb');
     box(90,115,31,2,ink); box(88,112,35,3,ink); box(86,111,39,1,'#d65447');
     box(90,106,30,5,'#fff0cf'); box(95,102,20,4,'#ffedd2');
@@ -247,33 +308,43 @@
       for(let i=92;i<118;i+=8) box(i,107,3,2,light);
       box(96,103,4,2,light);
     }
+    ctx.setTransform(1, 0, 0, 1, 0, lift);
     // Foreground branches and quayside.
     seed = 2948;
-    for(const side of [0,239]) {
+    for(const side of [0,width-1]) {
       for(let i=0;i<19;i++) {
         const offset=random(30);
-        foliage(Math.abs(side-offset),118+Math.floor(offset/2)+random(6),5+random(5));
+        foliage(Math.abs(side-offset),quay-10+Math.floor(offset/2)+random(6),5+random(5));
       }
       for(let i=0;i<95;i++) {
-        const x=Math.abs(side-random(32)), y=122+random(25)+Math.abs(side-x)/3;
+        const x=Math.abs(side-random(32)), y=quay-6+random(25)+Math.abs(side-x)/3;
         disc(x,Math.floor(y),random(8)+1,ink);
       }
     }
-    for(let x=0;x<240;x+=34) box(x,128,3,12,ink);
-    box(0,128,240,2,ink); box(0,136,240,4,ink);
+    for(let x=0;x<width;x+=34) box(x,quay,3,12,ink);
+    box(0,quay,width,2,ink); box(0,quay+8,width,4,ink);
+    ctx.translate(width-240, quay-128);
     box(213,82,3,55,ink); box(209,80,11,4,ink);
     box(208,68,13,13,ink); box(210,70,9,10,light);
     box(214,70,1,10,'#b67b50'); box(206,66,17,2,ink);
     box(209,64,11,2,ink); box(212,62,5,2,ink); box(214,59,1,3,ink);
     if (winter) {
-      box(0,126,240,2,snow);
       box(206,65,17,2,snow);
       box(209,63,11,2,snow);
       box(212,61,5,2,snow);
+    }
+    if (night || winter) {
+      disc(214,75,17,'#ffad4012');
+      disc(214,75,11,'#ffad4024');
+      disc(214,75,8,'#ffcf6938');
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, lift);
+    if (winter) {
+      box(0,quay-2,width,2,snow);
       // Festoon lights hung between railing posts.
-      for(let x=1;x<240;x++) {
+      for(let x=1;x<width;x++) {
         const offset=(x-1)%34;
-        const y=129+Math.round(4*Math.sin(Math.PI*offset/34));
+        const y=quay+1+Math.round(4*Math.sin(Math.PI*offset/34));
         box(x,y,1,1,ink);
         if (offset%6===5) {
           disc(x,y+2,2,'#ff942c57');
@@ -281,15 +352,10 @@
         }
       }
     }
-    if (night || winter) {
-      disc(214,75,17,'#ffad4012');
-      disc(214,75,11,'#ffad4024');
-      disc(214,75,8,'#ffcf6938');
-    }
     seed = (day+1)*1433;
     if (winter || showers) {
-      for (let i=0;i<85+day%4*20;i++) {
-        const x=random(240), y=random(140);
+      for (let i=0;i<spread(85+day%4*20);i++) {
+        const x=random(width), y=random(height)-lift;
         if (winter) {
           const size=i%12 ? 1 : 2;
           box(x,y,size,size,i%3 ? '#ffffffac' : '#fff');
@@ -300,8 +366,9 @@
       }
     }
   }
-  draw();
   view.hidden = false;
+  fit();
+  new ResizeObserver(fit).observe(frame);
   let switches = 0;
   view.addEventListener('click', () => {
     theme.click();

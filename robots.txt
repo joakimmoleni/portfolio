@@ -1,3 +1,10 @@
+# Robotar är välkomna. Det finns inget dolt i den här filen.
+# Robots are welcome. Nothing is hidden in this file.
+#
+# En välskött robot, i sin helhet. / A well-behaved robot, in full.
+#   SR 15,15
+#   BR 14
+
 User-agent: *
 Allow: /
 

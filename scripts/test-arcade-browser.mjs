@@ -15,6 +15,8 @@ async function check() {
       const loaded = new Promise(resolve => frame.onload = resolve);
       frame.src = '/index.html?lang=sv&size=' + width;
       await loaded;
+      // The second pass arrives by a view transition, and nothing can be hit until it has ended.
+      await new Promise(resolve => setTimeout(resolve, 300));
       const doc = frame.contentDocument;
       const id = name => doc.getElementById(name);
       const assert = (value, label) => { if (!value) throw Error(width + 'px: ' + label); };
@@ -151,7 +153,7 @@ async function check() {
       }
       function checkShortcuts(doc, lang) {
         const rail = doc.querySelector('.desktop-shortcuts');
-        if (rail.children.length !== 8 || !rail.querySelector('[data-discover=bin]')) throw Error('Incomplete desktop on ' + doc.location.pathname);
+        if (rail.children.length !== 11 || !rail.querySelector('[data-discover=bin]')) throw Error('Incomplete desktop on ' + doc.location.pathname);
         const links = {};
         for (const game of ['space', 'rally']) {
           const icon = rail.querySelector('[data-shortcut="' + game + '"]');
@@ -495,9 +497,10 @@ async function check() {
   console.log('PORTFOLIO_TEST_RESULT ' + report.textContent);
 }
 const root = new URL('../', import.meta.url);
+const port = process.env.PORTFOLIO_TEST_PORT || '4179';
 const dir = await mkdtemp(join(root.pathname, 'arcade-check-'));
 const profile = await mkdtemp(join(tmpdir(),'portfolio-browser-'));
-const server = spawn(process.execPath, ['scripts/serve.mjs','--port','4179'], {cwd:root,env:{...process.env,ARCADE_SCORE_DB:':memory:'}});
+const server = spawn(process.execPath, ['scripts/serve.mjs','--port',port], {cwd:root,env:{...process.env,ARCADE_SCORE_DB:':memory:'}});
 let browser, timeout;
 try {
   await Promise.race([once(server.stdout,'data'), once(server,'exit').then(()=>{throw Error('Preview server stopped');})]);
@@ -505,7 +508,7 @@ try {
   await writeFile(join(dir,'index.html'),html);
   browser = spawn(process.env.CHROME_BIN || 'google-chrome', [
     '--headless','--disable-dev-shm-usage','--disable-gpu','--no-first-run','--disable-extensions',
-    '--enable-logging=stderr','--user-data-dir='+profile,'http://127.0.0.1:4179/'+basename(dir)+'/'
+    '--enable-logging=stderr','--user-data-dir='+profile,'http://127.0.0.1:'+port+'/'+basename(dir)+'/'
   ], {stdio:['ignore','ignore','pipe']});
   // Native dialog events and cross-document navigation need actual frames.
   // Wait for the page to finish, independently of Chrome's virtual clock.

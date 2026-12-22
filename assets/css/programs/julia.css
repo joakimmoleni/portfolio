@@ -1,0 +1,33 @@
+.julia { width: 100%; max-width: none; height: 100%; max-height: none; padding: 0; border: 0; overflow: hidden; background: #091334; color: #fff; }
+.julia::backdrop { background: #091334; }
+.julia canvas { display: block; width: 100%; height: 100%; }
+@media (orientation: portrait) {
+  .julia canvas { position: absolute; top: 50%; left: 50%; width: 100vh; height: 100vw; width: 100dvh; height: 100dvw; transform: translate(-50%, -50%) rotate(90deg); }
+}
+.julia-readout { position: absolute; left: max(16px, env(safe-area-inset-left)); top: max(14px, env(safe-area-inset-top)); margin: 0; padding: 3px 7px; background: #0913348c; color: #fff1ab; font: .75rem/1.5 Consolas, 'Courier New', monospace; font-variant-numeric: tabular-nums; white-space: pre; pointer-events: none; }
+.julia-readout:empty { display: none; }
+.julia-bar { position: absolute; inset: auto 8px max(24px, env(safe-area-inset-bottom)); display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; pointer-events: none; }
+.julia-bar button { pointer-events: auto; }
+.julia-readout, .julia-bar { transition: opacity .4s; }
+/* Touch has no pointer to wake the buttons with, so there they stay. */
+@media (hover: hover) and (pointer: fine) {
+  .julia[data-idle] { cursor: none; }
+  .julia[data-idle] :is(.julia-readout, .julia-bar) { opacity: 0; }
+}
+.julia-race { position: absolute; inset: 12px 8px max(80px, calc(env(safe-area-inset-bottom) + 70px)); margin: auto; width: min(500px, calc(100% - 16px)); height: fit-content; max-height: calc(100% - 96px); overflow: auto; overscroll-behavior: contain; color: var(--text); font-size: .875rem; }
+.julia-race:focus { outline: 0; }
+.julia-race .titlebar h2 { font-size: .875rem; }
+.julia-race-body { padding: 16px clamp(12px, 4vw, 20px) 12px; }
+.julia-race p { margin: 0 0 12px; }
+.julia-race dl { margin: 0 0 16px; padding: 12px 14px; display: grid; gap: 10px; background: var(--paper); box-shadow: var(--inset); }
+.julia-race dt { color: var(--text); font-size: .8125rem; line-height: 1.5; }
+.julia-race dd { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr) 5.5em; align-items: center; gap: 10px; font-variant-numeric: tabular-nums; }
+.julia-race dd i { display: block; height: 14px; width: 0; background: #6767aa; transition: width .25s ease-out; }
+.julia-race dd span { text-align: right; }
+.julia-race [data-entry=simd] i { background: #ed735a; }
+.julia-race [data-entry=simd] span { font-weight: 700; }
+.julia-race [role=status] { font-weight: 700; min-height: 3.2em; }
+.julia-race-end { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+.julia-race-end a { padding: 10px 0; }
+.julia-race .system-button:disabled { color: var(--muted); cursor: default; }
+@media (forced-colors: active) { .julia-race dd i { background: CanvasText; forced-color-adjust: none; } }
