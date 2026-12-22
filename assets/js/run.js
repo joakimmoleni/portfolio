@@ -105,6 +105,7 @@
     else input.focus();
   });
 
+  window.addEventListener('portfolio-starfield', starfield);
   // One deliberately unlisted screen saver. No timers or listeners survive closing it.
   function starfield() {
     const screen = document.createElement('dialog');

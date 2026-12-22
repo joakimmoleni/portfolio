@@ -35,7 +35,7 @@ const PortfolioLanguage = (() => {
     for (const link of root.querySelectorAll('a[href]')) {
       const raw = link.getAttribute('href');
       if (raw.startsWith('#') || link.hasAttribute('hreflang')) continue;
-      if (!/^(?:\.\/)?(?:index|about|projects|contact|resume)\.html(?:[?#]|$)|^\/$/.test(raw) && !link.dataset.languageLink) continue;
+      if (!/^(?:\.?\/)?(?:index|about|projects|contact|resume|clean)\.html(?:[?#]|$)|^\/$/.test(raw) && !link.dataset.languageLink) continue;
       const url = new URL(link.href);
       if (url.origin !== location.origin) continue;
       link.dataset.languageLink = 'true';

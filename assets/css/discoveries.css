@@ -26,6 +26,11 @@
 .finds li::before { content: '?'; flex: 0 0 20px; text-align: center; height: 20px; background: var(--surface); box-shadow: var(--inset); }
 .finds .found { font-weight: bold; color: var(--text); }
 .finds .found::before { content: '★'; background: #ffda7c; color: #57380f; }
+@media (min-width: 720px) {
+  .record-panel { width: 760px; }
+  .record-panel .finds { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24px; }
+  .record-panel .finds li:nth-child(2) { border-top: 0; }
+}
 .prize { margin-top: 14px; }
 .prize p { font-size: .85rem; margin: 0; }
 .idea-bin details { background: var(--paper); padding: 0 12px; border-bottom: 1px solid var(--line); }

@@ -1,12 +1,38 @@
 <!DOCTYPE html>
 <html lang="sv">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#3a6ea5"><title data-en="Page not found — Joakim Moléni">Sidan hittades inte — Joakim Moléni</title>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta name="theme-color" content="#04090a"><title data-en="Page not found — Joakim Moléni">Sidan hittades inte — Joakim Moléni</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <style>
-*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;background:#3a6ea5;color:#202020;font:16px/1.6 Tahoma,Verdana,Arial,sans-serif}main{width:min(460px,100%);background:#d4d0c8;padding:3px;border:2px solid;border-color:#fff #404040 #404040 #fff}header{background:linear-gradient(90deg,#0a246a,#a6caf0);color:#fff;padding:4px 8px;font-size:14px;font-weight:bold}.content{padding:25px}h1{font-size:24px;line-height:1.3;margin:0 0 16px}p{margin:0 0 24px}a{display:inline-block;color:#202020;background:#d4d0c8;padding:8px 14px;min-height:44px;text-decoration:none;border:2px solid;border-color:#fff #404040 #404040 #fff}a:focus-visible{outline:2px solid #0a246a;outline-offset:3px}
-
-.taskbar-language{padding:0 25px 20px}.taskbar-language button{min-width:42px;min-height:42px;background:#d4d0c8;color:#202020;font:inherit;border:2px outset #eee}.taskbar-language button[aria-pressed="true"]{border-style:inset;font-weight:bold}.taskbar-language button:focus-visible{outline:2px solid #0a246a;outline-offset:-4px}
-</style><script src="/assets/js/language.js" defer></script></head><body><main><header>Joakim Moléni — Portfolio</header><div class="content"><h1 data-en="Page not found">Sidan hittades inte</h1><p data-en="The address may have changed. Head back to the desktop and open the program from there.">Adressen kan ha ändrats. Gå tillbaka till skrivbordet och öppna programmet där.</p><a href="/" id="recoveryLink" data-en="Back to the desktop">Till skrivbordet</a></div><div class="taskbar-language" hidden role="group" aria-label="Språk" data-en-aria-label="Language">
+*{box-sizing:border-box}
+body{margin:0;min-height:100dvh;display:grid;align-content:center;justify-content:center;padding:24px 18px;background:#04090a;color:#8fe388;font:1rem/1.6 "IBM Plex Mono",Consolas,Menlo,"DejaVu Sans Mono",monospace}
+main{width:min(74ch,calc(100vw - 36px))}
+h1{font:inherit;font-size:1.375rem;font-weight:700;line-height:1.3;color:#fff;margin:0 0 .5rem}
+p{margin:0 0 1.5rem;max-width:60ch}
+pre{margin:0 0 1.75rem;padding:.9rem 0;border-block:1px solid #7d86e8;font:inherit;font-size:.875rem;color:#6fdbe6;white-space:pre-wrap;overflow-wrap:anywhere}
+pre b{color:#fff27a;font-weight:400}
+.links{display:flex;flex-wrap:wrap;gap:.75rem}
+a,button{color:#fff;background:#0c2a30;border:1px solid #6fdbe6;font:inherit;padding:.55rem 1rem;min-height:44px;text-decoration:none;cursor:pointer}
+a:hover,button:hover,button[aria-pressed="true"]{background:#6fdbe6;color:#04090a}
+:focus-visible{outline:2px solid #fff27a;outline-offset:3px}
+.taskbar-language{margin-top:2rem;display:flex;gap:.5rem}
+.taskbar-language button{min-width:44px;padding:.4rem .6rem;border-color:#35585e;font-size:.875rem}
+@media print{body{background:#fff;color:#000}h1,pre,pre b,a{color:#000}}
+</style><script src="/assets/js/language.js" defer></script></head><body><main>
+<h1 data-en="Page not found">Sidan hittades inte</h1>
+<p data-en="The address may have changed. The load module isn’t in any of the libraries, at least.">Adressen kan ha ändrats. Laddmodulen ligger i alla fall inte i något av biblioteken.</p>
+<pre aria-hidden="true">CSV003I REQUESTED MODULE <b id="module">SIDAN   </b> NOT FOUND
+CSV028I ABEND806-04  JOBNAME=MOLENI    STEPNAME=WEBB
+IEF450I MOLENI WEBB - ABEND=<b>S806</b> U0000 REASON=00000004</pre>
+<div class="links"><a href="/" id="recoveryLink" data-en="Back to the desktop">Till skrivbordet</a><a href="/clean.html" data-en="View as web page">Visa som webbsida</a></div>
+<div class="taskbar-language" hidden role="group" aria-label="Språk" data-en-aria-label="Language">
       <button id="langSvBtn" type="button" data-lang="sv" lang="sv" aria-label="Svenska" aria-pressed="true">SV</button>
       <button id="langEnBtn" type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
-    </div></main></body></html>
+    </div></main>
+<script>
+// A member name is at most eight characters: A–Z, 0–9, @, # and $, and never starts with a digit.
+(function () {
+  var name = location.pathname.split('/').pop().replace(/\.[^.]*$/, '').toUpperCase().replace(/[^A-Z0-9@#$]/g, '').replace(/^[0-9]+/, '').slice(0, 8);
+  if (name) document.getElementById('module').textContent = name.padEnd(8);
+})();
+</script></body></html>

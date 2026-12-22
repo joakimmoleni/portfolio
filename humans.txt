@@ -1,0 +1,15 @@
+/* HUMAN */
+  Joakim Moléni
+  Stockholm
+  https://portfolio.moleni.se/contact.html
+
+/* SITE */
+  Best viewed at 800x600. The other sizes work too.
+  Standards:  HTML, CSS, JavaScript
+  Build step: none
+  Guest book: closed
+  Counter:    removed, it only ever counted me
+
+/* THANKS */
+  To everyone who still reads the source.
+  It starts on line 2.
