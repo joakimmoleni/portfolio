@@ -111,7 +111,7 @@
       const reset = find('[data-do=reset]');
       reset.hidden = !changed && !back;
       text(find('[data-do=edit]'), 'Ändra källan', 'Edit the source');
-      text(reset, back ? 'Hämta tillbaka din version' : 'Återställ exemplet', back ? 'Bring back your version' : 'Restore the sample');
+      text(reset, back ? 'Din version' : 'Återställ', back ? 'Your version' : 'Restore');
     }
     function write(source) {
       editor.value = source;
@@ -251,7 +251,7 @@
       const view = row?.kind === 'code' ? Asm370.describe(row.object) : null;
       format.replaceChildren();
       if (!view) return;
-      format.append(make('b', '', view.name), ` ${names[view.name] ?? ''} `, make('i', '', view.format));
+      format.append(make('b', '', view.name), names[view.name] === view.name ? '' : ` ${names[view.name] ?? ''} `, make('i', '', view.format));
       for (const {label, digits} of view.parts) if (label !== '-') {
         const part = make('span', '', label + ' ');
         part.append(make('b', '', digits));
@@ -346,7 +346,6 @@
         else node.removeAttribute('aria-current');
       });
       if (current >= 0) pick(current);
-      find('[data-do=restart]').disabled = !machine || machine.state === 'ready' && !machine.count;
     }
     // Restart the flash when the same cell changes twice in a row.
     function flash(node, on) {
@@ -449,8 +448,10 @@
       breakpoints = new Set();
       selected = -1;
       list();
+      const typing = document.activeElement === editor;
       listing.hidden = false;
       find('.asm-editor').hidden = true;
+      if (typing) rows.focus({preventScroll: true});
       rows.scrollTop = rows.scrollLeft = 0;
       if (program.severity >= 8) {
         layOut();
@@ -477,7 +478,8 @@
       else say(() => {
         const bytes = Asm370.bytesAt(machine, machine.pc, 6);
         const name = bytes && Asm370.describe(bytes.slice(0, [2, 4, 4, 6][bytes[0] >> 6]))?.name;
-        return name ? choose(`Härnäst: ${name}, ${names[name]}.`, `Next: ${name}, ${names[name]}.`) : choose('Härnäst: något som inte är en instruktion.', 'Next: something that is not an instruction.');
+        const words = names[name] === name ? name : `${name}, ${names[name]}`;
+        return name ? choose(`Härnäst: ${words}.`, `Next: ${words}.`) : choose('Härnäst: något som inte är en instruktion.', 'Next: something that is not an instruction.');
       });
     }
     function finished() {
@@ -491,9 +493,14 @@
         say(() => choose(`RC=0000, men ${total === null ? 'TOTAL går inte att läsa' : `TOTAL blev ${total}`}. Plåtarna rymmer ${sample.total}.`, `RC=0000, but ${total === null ? 'TOTAL cannot be read' : `TOTAL came to ${total}`}. The trays hold ${sample.total}.`), 'bad');
       } else say(() => choose(`Klart efter ${machine.count} instruktioner. Returkod ${code}.`, `Done after ${machine.count} instructions. Return code ${code}.`), code ? 'bad' : 'good');
     }
+    function rewind() {
+      load();
+      paint();
+      say(() => choose('Från början igen.', 'From the top again.'));
+    }
     function advance(action) {
       if (!listing.hidden && machine) {
-        if (machine.state !== 'ready') { load(); if (action === 'step') { paint(); say(() => choose('Från början igen.', 'From the top again.')); return; } }
+        if (machine.state !== 'ready') { rewind(); if (action === 'step') return; }
       } else if (!assemble() || action === 'step') return;
       before = {regs: machine.regs.slice(), memory: machine.memory.slice()};
       if (action === 'step') Asm370.step(machine);
@@ -504,7 +511,10 @@
       assemble,
       step: () => advance('step'),
       run: () => advance('run'),
-      restart() { if (program && machine) { if (listing.hidden) assemble(); else { load(); paint(); say(() => choose('Från början igen.', 'From the top again.')); } } },
+      restart() {
+        if (listing.hidden || !machine) assemble();
+        else rewind();
+      },
       edit: () => edit(),
       reset() {
         const mine = editor.value === sample.source ? replaced : sample.source;
@@ -538,6 +548,7 @@
       const node = event.target.closest('.asm-rows > *');
       if (node && event.pointerType === 'mouse') explain(listed.findIndex(item => item.node === node));
     });
+    rows.addEventListener('scroll', () => { find('.asm-columns').style.marginLeft = `${-rows.scrollLeft}px`; });
     rows.addEventListener('pointerleave', () => { if (selected >= 0) explain(selected); });
     rows.addEventListener('keydown', event => {
       const page = Math.max(1, Math.floor(rows.clientHeight / (listed[0]?.node.offsetHeight || 20)) - 2);

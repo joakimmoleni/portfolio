@@ -507,21 +507,21 @@ const Asm370 = (() => {
           const register = /^\((.+)\)$/.exec(execute[1]);
           const set = !register ? `LA    1,${execute[1]}` : /^R?1$/i.test(register[1]) ? null : `LR    1,${register[1]}`;
           const label = name.padEnd(8) + ' ';
-          expand(row, set ? [`${label}${set}`, '         SVC   35                      ISSUE SVC 35'] : [`${label}SVC   35                      ISSUE SVC 35`]);
+          expand(row, set ? [`${label}${set}`, '         SVC   35                  ISSUE SVC 35'] : [`${label}SVC   35                  ISSUE SVC 35`]);
           return;
         }
         if (!list) fail('254E', "WTO on this bench takes 'text', 'text',MF=L or MF=(E,address)");
         const length = nominalBytes('C', list[1].slice(1, -1)).length;
         if (!length || length > 126) fail('254E', 'WTO message text must be 1 to 126 characters');
         const parts = [
-          `         DC    AL2(${length + 4})`.padEnd(40) + 'TEXT LENGTH',
-          "         DC    B'0000000000000000'      MCSFLAGS",
+          `         DC    AL2(${length + 4})`.padEnd(35) + 'TEXT LENGTH',
+          "         DC    B'0000000000000000'  MCSFLAGS",
           `         DC    C${list[1]}`
         ];
         if (list[2]) { expand(row, [`${name.padEnd(8) + ' '}DS    0F`, ...parts]); return; }
         const after = `IHB${String(++messages).padStart(4, '0')}A`;
-        expand(row, [...name ? [`${name.padEnd(8) + ' '}DS    0H`] : [], '         CNOP  0,4', `         BAL   1,${after}`.padEnd(40) + 'BRANCH AROUND MESSAGE',
-          ...parts, `${after} DS    0H`, '         SVC   35                      ISSUE SVC 35']);
+        expand(row, [...name ? [`${name.padEnd(8) + ' '}DS    0H`] : [], '         CNOP  0,4', `         BAL   1,${after}`.padEnd(35) + 'BRANCH AROUND MESSAGE',
+          ...parts, `${after} DS    0H`, '         SVC   35                  ISSUE SVC 35']);
       }
 
       function run(row, text) {
@@ -607,9 +607,11 @@ const Asm370 = (() => {
             here();
             const target = operands() ? scopeFor(row, 1, operands()).expressions()[0] : null;
             if (target && (Object.keys(target.parts).length !== 1 || target.parts[section.name] !== 1 || target.value < 0) && final) fail('038S', 'Operand value falls outside of current section/LOCTR');
+            // The listing shows where the location counter was, and in ADDR2 where it went.
+            row.loc = row.addr1 = place(here());
             section.loc = target ? target.value : section.max;
             section.max = Math.max(section.max, section.loc);
-            row.loc = place(here());
+            row.addr2 = place(here());
             return;
           }
           case 'CNOP': {

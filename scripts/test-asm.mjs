@@ -85,6 +85,8 @@ test('sections, USING, DSECT, ORG, relocation and continued lines', () => {
   assert.equal(hexOf(program.rows[3].object), '58103008');
   assert.equal(hexOf(program.rows[4].object).slice(0, 5), '4120B');
   assert.equal(program.symbols.get('AFTER').value, 0x110);
+  const org = program.rows[8];
+  assert.deepEqual([org.loc, org.addr1, org.addr2], [0x10e, 0x10e, 0x0e + 0xc1]);
   assert.equal(program.text[14 + 0xc1], 0xf1);
   const m = asm.load(program);
   assert.equal(hexOf(asm.bytesAt(m, LOAD + 0x110, 4)), '0000800C');
