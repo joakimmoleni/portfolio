@@ -2,6 +2,8 @@
 
 [Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · Plain CV [in English](https://portfolio.moleni.se/resume-en.html) and [Swedish](https://portfolio.moleni.se/resume-sv.html) · [Interactive CV](https://portfolio.moleni.se/resume.html?lang=en)
 
+Prefer an ordinary page? [View as web page](https://portfolio.moleni.se/clean.html?lang=en) · [Visa som webbsida](https://portfolio.moleni.se/clean.html)
+
 Selected work: [SEB developer platform](https://portfolio.moleni.se/projects.html?lang=en#seb), [Fragsheet](https://portfolio.moleni.se/projects.html?lang=en#fragsheet) and [Cell Solar](https://portfolio.moleni.se/projects.html?lang=en#cell-solar).
 
 The site is a personal Windows 2000-style desktop built in plain HTML, CSS and JavaScript. For an optional look at the code, see the [arcade replay](arcade/leaderboard.mjs) or the [CV request-order regression](scripts/test-resume.mjs).
@@ -9,6 +11,7 @@ The site is a personal Windows 2000-style desktop built in plain HTML, CSS and J
 ## Programs
 
 - `index.html`: a compact Windows 2000 desktop with a short introduction and four clear routes into the portfolio.
+- `clean.html`: the same content as one ordinary page, for anyone who would rather skip the desktop. Send this link to a recruiter. It is generated in part, so run `npm run cv:sync` after editing the CV data, `projects.html` or the introduction in `index.html`.
 - `resume.html`: a mainframe-inspired CV with three perspectives on the same career, Swedish/English, clickable terminal panels and ordinary print/PDF output.
 - `resume-en.html` and `resume-sv.html`: shareable, script-free, printable CVs generated from the same public JSON.
 - `about.html`: a reading journal with four illustrated chapters and a hidden loose page.
@@ -40,13 +43,26 @@ Periapsis is a horizontal pixel shooter. Fly through four sectors of eight forma
 - Minimise or maximise the main window from the title bar. Restore it from the taskbar. Click the Stockholm clock to browse the calendar. The city follows the local season in Stockholm, with an optional season picker and illustrated weather. No weather service or visitor location is used.
 - Open tools follow you between the five pages in the same tab. Session storage carries window positions, Winamp playback, an open mIRC conversation and draft, and the Notepad text. Games stay on their own page.
 - Try the red bookmark in the journal. Pick up the disk and type or tap `MOUNT` in the CV to debug a fictional COBOL counter. Try the Recycle Bin for a simulated crash. The status bar on each page links to an implementation note and source.
-- Personal bests and eight discoveries are local to the browser. Five discoveries unlock a reversible Midnight wallpaper. With storage blocked, progress may reset on navigation. The journal link can still carry the disk to the CV.
+- Personal bests and discoveries are local to the browser. Five discoveries unlock a reversible Midnight wallpaper. With storage blocked, progress may reset on navigation. The journal link can still carry the disk to the CV.
 
 - Click Stockholm to switch the whole desktop between day and night. Three switches summon a visitor from Periapsis. Try its hint in Winamp.
 - Start → Run (Alt+K) filters the existing pages and programs. Arrow keys move through the results. Enter opens the first match or the focused button. Run only invokes local controls, never arbitrary URLs, files or shell commands.
 - On a desktop, drag auxiliary windows by their title bars. Double-click the title bar to reset the position. The journal and project browser also have next and previous links below the text.
 - The computer in the contact profile and Winamp's seventh track both point to the same mIRC channel. Follow its clue to the CV and try `SUBMIT`, then use `starfield.scr` in Run. Click or press Escape to return. Reduced motion keeps the star field stationary.
 - The CV accepts `=1` through `=5`, `=X`, and `TSO TIME`. Up and down in the command field recall the last 20 commands for that page only.
+
+## Programs fetched on demand
+
+`assets/js/programs.js` lists the newer programs and fetches each one the first time it is opened. `assets/js/programs/<id>.js` calls `PortfolioPrograms.define('<id>', setup)`, and its style sheet is `assets/css/programs/<id>.css`. Raise `version` in `programs.js` when a program changes, or returning visitors keep the old file. Any `<button data-program="<id>" hidden>` in a page opens the program.
+
+- **Assemblerbänken** assembles a subset of System/390 assembler to real object code and executes the bytes one instruction at a time. The first program ends in S0C7. [How it works and how to add an instruction](content/assembler-bench.md).
+- **Kommandotolken** is a command prompt with a small file system in memory, `vim`, EBCDIC in code pages 1143 and 037, and a trail that begins in the page source.
+- **Minsvep** is mine clearing in the archipelago. A solver has checked every chart, so none needs a guess.
+- **Julia** is a screen saver in hand-written WebAssembly with SIMD. It can race the same picture in JavaScript. [How to change and rebuild it](content/julia-wasm.md).
+
+`assets/js/desktop-play.js` holds the behaviour of the desktop itself: selection, the right-click menu (long press on touch), display properties and Shut down. The parts that are rarely used are fetched when needed. `assets/js/console.js` greets whoever opens the developer tools.
+
+The record book has sixteen discoveries, defined with their hints in `assets/js/discoveries.js`. A program reports one with `PortfolioPrograms.found(key)`. All can be reached by touch. Five unlock Midnight, and the last one starts an ending.
 
 ## Arcade scores
 
