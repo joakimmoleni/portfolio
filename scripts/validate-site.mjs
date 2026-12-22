@@ -29,6 +29,11 @@ const requiredFiles = [
   'resume-en.html',
   'resume-sv.html',
   'assets/css/resume-plain.css',
+  'clean.html',
+  'assets/css/clean.css',
+  'assets/js/clean.js',
+  'assets/fonts/schibsted-grotesk.woff2',
+  'assets/fonts/schibsted-grotesk-OFL.txt',
   'about.html',
   'projects.html',
   'contact.html',
@@ -56,7 +61,7 @@ const requiredFiles = [
 
 await Promise.all(requiredFiles.map(file => exists(file, 'required files')));
 
-const htmlFiles = ['index.html', 'resume.html', 'resume-en.html', 'resume-sv.html', 'about.html', 'projects.html', 'contact.html', '404.html'];
+const htmlFiles = ['index.html', 'resume.html', 'resume-en.html', 'resume-sv.html', 'clean.html', 'about.html', 'projects.html', 'contact.html', '404.html'];
 const mainNavigation = ['/index.html', '/about.html', '/projects.html', '/resume.html', '/contact.html'];
 for (const htmlFile of htmlFiles) {
   const html = await read(htmlFile);
@@ -88,7 +93,8 @@ for (const htmlFile of htmlFiles) {
     const canonical = htmlFile === 'index.html' ? 'https://portfolio.moleni.se/' : `https://portfolio.moleni.se/${htmlFile}`;
     if (!html.includes(`rel="canonical" href="${canonical}"`)) errors.push(`${htmlFile}: canonical URL missing`);
   }
-  if (htmlFile !== '404.html' && !/^resume-(?:en|sv)\.html$/.test(htmlFile)) {
+  // The plain CVs and the web page version have no desktop around them.
+  if (htmlFile !== '404.html' && !/^(?:resume-(?:en|sv)|clean)\.html$/.test(htmlFile)) {
     const classes = [...html.matchAll(/\sclass=["']([^"']+)["']/g)].flatMap(match => match[1].split(/\s+/));
     for (const className of ['desktop', 'desktop-shortcuts', 'taskbar', 'start-panel', 'about-dialog']) {
       if (!classes.includes(className)) errors.push(`${htmlFile}: missing shared shell .${className}`);
@@ -116,7 +122,7 @@ for (const file of await readdir(path.join(root, 'assets/css'))) {
     await exists(path.relative(root, path.resolve(root, 'assets/css', match[1].split(/[?#]/)[0])), file);
   }
 }
-for (const file of ['language.js', 'discoveries.js', 'run.js', 'programs.js', 'stockholm.js', 'portfolio.js', 'resume.js', 'resume-shell.js', 'worlds.js', 'extras.js', 'arcade-scores.js', 'rally-engine.js', 'rally-scene.js', 'rally.js', 'desktop-windows.js', 'periapsis-engine.js', 'periapsis.js']) {
+for (const file of ['language.js', 'clean.js', 'discoveries.js', 'run.js', 'programs.js', 'stockholm.js', 'portfolio.js', 'resume.js', 'resume-shell.js', 'worlds.js', 'extras.js', 'arcade-scores.js', 'rally-engine.js', 'rally-scene.js', 'rally.js', 'desktop-windows.js', 'periapsis-engine.js', 'periapsis.js']) {
   const result = spawnSync(process.execPath, ['--check', path.join(root, 'assets/js', file)], { encoding: 'utf8' });
   if (result.status !== 0) errors.push(`${file}: JavaScript syntax check failed: ${result.stderr.trim()}`);
 }
@@ -182,6 +188,8 @@ for (const lang of ['en', 'sv']) {
     errors.push(`sitemap.xml: resume-${lang}.html missing`);
   }
 }
+
+if (!(await read('sitemap.xml')).includes('<loc>https://portfolio.moleni.se/clean.html</loc>')) errors.push('sitemap.xml: clean.html missing');
 
 const indexHtml = await read('index.html');
 if (!indexHtml.includes('https://portfolio.moleni.se/')) errors.push('index.html: production canonical URL missing');
