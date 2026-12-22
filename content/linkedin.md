@@ -4,7 +4,7 @@ English wording for the LinkedIn profile, independent of any particular applicat
 
 ## Headline
 
-Software Engineer at SEB | COBOL and HLASM on IBM z/OS | Developer platforms and AI agents
+Senior Software Engineer at SEB | COBOL and HLASM on IBM z/OS | Developer platforms and AI agents
 
 ## About
 
@@ -24,7 +24,7 @@ My CV runs in a mainframe terminal: portfolio.moleni.se
 
 ## Experience
 
-### SEB · Software Engineer
+### SEB · Senior Software Engineer
 
 I write COBOL and HLASM on IBM z/OS, work out what a change will touch, and track down production problems. Some of that happens on call.
 
@@ -90,7 +90,7 @@ Administrative work, done remotely. In 2005.
 
 ## Featured
 
-- [Joakim Moléni | Software Engineer](https://portfolio.moleni.se/?lang=en)
+- [Joakim Moléni | Senior Software Engineer](https://portfolio.moleni.se/?lang=en)
   A Windows 2000 desktop with my work, a plain CV and a couple of games.
 - [How I verify a lap time](https://portfolio.moleni.se/projects.html?lang=en#portfolio)
   The server drives your lap again before it believes you.

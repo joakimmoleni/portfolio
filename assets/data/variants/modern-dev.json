@@ -1,7 +1,7 @@
 {
   "personal": {
-    "title": "Software Engineer | Web & Backend",
-    "title_sv": "Mjukvaruingenjör | Webb & backend"
+    "title": "Senior Software Engineer | Web & Backend",
+    "title_sv": "Senior mjukvaruingenjör | Webb & backend"
   },
   "profile": "I design and build applications and platforms, from data flows and integrations to the interface and what it takes to keep the software running. I enjoy owning the path from an idea to working software, not just an isolated part of the stack.\n\nI evaluate technologies in practice and design around clear boundaries, replaceable components and deliberate dependencies. I want systems to be easy to change without sacrificing reliability, security or the experience of the people using them.\n\nI work with JavaScript, TypeScript, Python and SQL. My experience spans developer tooling, ML integration, web applications and mainframe development.",
   "profile_sv": "Jag utformar och bygger applikationer och plattformar, från dataflöden och integrationer till gränssnitt och drift. Jag tar gärna ansvar för hela vägen från idé till fungerande programvara, inte bara en isolerad del.\n\nJag utvärderar tekniker i praktiken och bygger med tydliga gränser, utbytbara komponenter och medvetna beroenden. System ska vara enkla att förändra utan att ge avkall på tillförlitlighet, säkerhet eller användarupplevelse.\n\nJag arbetar med JavaScript, TypeScript, Python och SQL. Min erfarenhet spänner över utvecklarverktyg, ML-integration, webbapplikationer och stordatorutveckling.",
