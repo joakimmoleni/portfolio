@@ -138,9 +138,20 @@
     button.dataset.runAliases = aliases;
     button.innerHTML = `<img src="./assets/images/${id}-icon.svg" width="24" height="24" alt=""><span></span>`;
     text(button.lastChild, sv, en);
-    button.addEventListener('click', () => open(id, button));
     menu.append(button);
+    // Phones have no icon column, so the home page also carries its own openers.
+    const shortcut = button.cloneNode(true);
+    shortcut.dataset.shortcut = id;
+    delete shortcut.dataset.runAliases;
+    Object.assign(shortcut.firstChild, {width: 32, height: 32});
+    document.querySelector('.desktop-shortcuts')?.append(shortcut);
   }
+  // Any authored <button data-program="asm" hidden> becomes a working opener.
+  for (const button of document.querySelectorAll('[data-program]')) button.hidden = false;
+  document.addEventListener('click', event => {
+    const button = event.target.closest('[data-program]');
+    if (button) open(button.dataset.program, button);
+  });
 
   // Unlisted commands for Run and the command prompt.
   const commands = new Map();
