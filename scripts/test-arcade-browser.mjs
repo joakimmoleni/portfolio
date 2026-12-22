@@ -15,6 +15,8 @@ async function check() {
       const loaded = new Promise(resolve => frame.onload = resolve);
       frame.src = '/index.html?lang=sv&size=' + width;
       await loaded;
+      // The second pass arrives by a view transition, and nothing can be hit until it has ended.
+      await new Promise(resolve => setTimeout(resolve, 300));
       const doc = frame.contentDocument;
       const id = name => doc.getElementById(name);
       const assert = (value, label) => { if (!value) throw Error(width + 'px: ' + label); };

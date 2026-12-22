@@ -34,9 +34,6 @@
 .chapter { animation:world-pane-in .2s ease-out }
 [data-theme=dark] .journal-stage { background-color:#45473e;background-image:radial-gradient(ellipse at 50% 0,#75706055,transparent 70%) }
 [data-theme=dark] .book { filter:brightness(.86) }
-@media(min-width:1350px) {
-.journal-stage { padding-top:43px;padding-bottom:47px }
-}
 @media(max-width:860px) {
 .journal-stage { padding:25px 20px }
 .book-left { padding:31px 20px 22px }

@@ -6,16 +6,8 @@
   --terminal-font: 'Lucida Console', 'Cascadia Mono', Consolas, 'Liberation Mono', Menlo, monospace;
 }
 .resume-window { min-width: 0; }
-.resume-menubar { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 12px; }
-.resume-menu { flex-wrap: wrap; }
-.resume-toolbar { display: flex; align-items: center; gap: 12px; padding: 3px 7px 3px 0; font-size: .75rem; }
-.resume-tools { display: flex; align-items: center; gap: 3px; }
-.resume-tools { gap: 8px; }
-.action-btn { font: inherit; font-size: .8125rem; padding: 5px 10px; background: var(--surface); color: var(--text); min-height: 36px; border: 1px solid; border-color: var(--highlight) var(--edge) var(--edge) var(--highlight); box-shadow: var(--raised); }
-.plain-resume-link { display: inline-flex; align-items: center; margin-inline: 5px; }
-.action-btn:not(:disabled):hover:not(:focus-visible) { outline: 1px solid var(--shadow); outline-offset: -3px; }
-.action-btn:disabled { color: var(--muted); box-shadow: none; cursor: wait; }
-.terminal-screen { background: var(--terminal-bg); color: var(--terminal-text); color-scheme: dark; font: 14px/1.32 var(--terminal-font); padding: 10px 20px 0; border: 2px solid; border-color: var(--shadow) var(--highlight) var(--highlight) var(--shadow); overflow-wrap: anywhere; }
+.tool-button:disabled { color: var(--shadow); cursor: wait; }
+.terminal-screen { background: var(--terminal-bg); color: var(--terminal-text); color-scheme: dark; font: 14px/1.32 var(--terminal-font); display: flex; flex-direction: column; margin: 1px; padding: 10px 20px 0; border: 1px solid; border-color: var(--edge) var(--surface) var(--surface) var(--edge); box-shadow: -1px -1px var(--shadow), 1px 1px var(--highlight); overflow-wrap: anywhere; }
 .terminal-screen a { color: var(--terminal-cyan); text-decoration: none; }
 .terminal-screen a:hover { text-decoration: underline; }
 .terminal-screen :focus-visible { outline: 2px solid var(--terminal-feedback); outline-offset: 3px; }
@@ -47,7 +39,7 @@
 .command-feedback:not(:empty) { margin-top: 8px; }
 .terminal-help { padding: 10px 1ch; margin: 10px 0; border: 1px solid var(--terminal-line); color: var(--terminal-bright); }
 .terminal-help p + p { margin-top: 8px; color: var(--terminal-text); }
-.resume-inner { padding: 0; min-width: 0; }
+.resume-inner { flex: 1; padding: 0; min-width: 0; }
 .resume-inner:focus, .resume-primary-menu:focus, .resume-panel:focus { outline: none; }
 .resume-inner:focus-visible, .resume-primary-menu:focus-visible, .resume-panel:focus-visible { outline: 2px solid var(--terminal-feedback); outline-offset: -2px; }
 .resume-primary-menu { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 5ch; padding: 26px 0 46px; min-height: 310px; }
@@ -56,13 +48,13 @@
 .menu-number { color: var(--terminal-bright); }
 .menu-option-description { color: var(--terminal-text); }
 .resume-menu-option:hover .menu-option-label { color: var(--terminal-bright); text-decoration: underline; text-underline-offset: 3px; }
-.resume-menu-info dl { display: grid; grid-template-columns: 15ch minmax(0, 1fr); column-gap: 1ch; row-gap: 3px; }
+.resume-menu-info dl { display: grid; grid-template-columns: 16ch minmax(0, 1fr); column-gap: 1ch; row-gap: 3px; }
 .resume-menu-info dt { display: flex; justify-content: space-between; color: var(--terminal-text); white-space: nowrap; }
 .resume-menu-info dt::after { content: '. . :'; margin-left: 1ch; }
 .resume-menu-info dd { color: var(--terminal-cyan); }
 .resume-menu-intro { margin-top: 24px; }
 .resume-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 8px 4ch; padding: 15px 0 12px; align-items: start; }
-.resume-identity, .resume-head__contact { display: grid; grid-template-columns: 15ch minmax(0, 1fr); gap: 3px 1ch; align-items: baseline; }
+.resume-identity, .resume-head__contact { display: grid; grid-template-columns: 16ch minmax(0, 1fr); gap: 3px 1ch; align-items: baseline; }
 .resume-name { font: inherit; color: var(--terminal-cyan); letter-spacing: 0; margin: 0; }
 .resume-title { color: var(--terminal-cyan); }
 .resume-field-label, .resume-head__contact dt { color: var(--terminal-text); display: flex; justify-content: space-between; white-space: nowrap; }
@@ -133,8 +125,6 @@
   .terminal-screen { padding: 10px 14px 0; }
   .terminal-command input { font-size: 16px; }
   .terminal-command input, .terminal-command button, .terminal-actionbar button, .section-tab, .terminal-footer button, .resume-menu-option, .tab-btn { min-height: 44px; }
-  .resume-menubar { display: block; }
-  .resume-toolbar { padding: 0 7px 4px; border-top: 1px solid var(--highlight); }
   .resume-head { grid-template-columns: 1fr; gap: 12px; }
   .resume-skills-grid { grid-template-columns: 1fr 1fr; }
   .resume-skills-grid section:last-child { grid-column: 1 / -1; }
@@ -143,10 +133,6 @@
   .resume-menu-option { grid-template-columns: 2ch 13ch minmax(0, 1fr); }
 }
 @media (max-width: 450px) {
-  .resume-toolbar { padding: 0 5px 4px; gap: 6px; flex-wrap: wrap; }
-  .resume-tools { gap: 5px; }
-  .action-btn { min-height: 44px; padding: 5px 8px; }
-  .resume-menu a { font-size: .8125rem; padding: 7px; }
   .terminal-screen { padding: 8px 10px 0; }
   .terminal-heading { grid-template-columns: auto minmax(0, 1fr); }
   .terminal-heading p { text-align: right; }
@@ -171,13 +157,20 @@
   .job-highlights li + li { margin-top: 8px; }
   .job-years, .terminal-session { font-variant-numeric: tabular-nums; }
   .resume-menu-info dl { row-gap: 5px; }
-  .action-btn:not(:disabled):active { box-shadow: var(--inset); }
 }
 @media screen and (max-width: 450px) {
   .resume-menu-info dl { grid-template-columns: 11ch minmax(0, 1fr); }
   .resume-menu-info dt::after { content: ':'; margin-left: 0; }
   .resume-menu-option { row-gap: 3px; }
 }
+/* The terminal keeps its shape while the CV loads. If it takes too long, or fails, the plain text steps in. */
+@media screen and (scripting: enabled) {
+  .page-resume [data-requires-js][hidden] { display: flex !important; visibility: hidden; }
+  .page-resume .terminal-command-area[hidden] { display: block !important; }
+  .resume-fallback { height: 0; padding: 0; overflow: hidden; animation: fallback 0s 3s forwards !important; }
+  .page-resume:has(.resume-status[data-state='error']) .resume-fallback { height: auto; }
+}
+@keyframes fallback { to { height: auto; padding: 20px 0 25px; } }
 @media print {
   @page { size: A4; margin: 14mm; }
   html, body { background: #fff !important; color: #000 !important; font: 10pt/1.4 Arial, sans-serif !important; }
@@ -239,23 +232,16 @@
   .terminal-footer { padding-block: 6px; }
 }
 @media screen and (min-width: 1024px) {
-  .terminal-screen { font-size: 15px; padding: 14px 26px 0; }
+  .terminal-screen { font-size: 16px; padding: 14px 28px 0; }
 }
 @media screen and (max-width: 650px) {
-  .resume-toolbar { justify-content: flex-end; padding: 3px; }
   .resume-menu-option { min-height: 46px; }
   .resume-primary-menu { padding-block: 14px; gap: 14px; }
   .terminal-command { gap: .75ch; }
   .terminal-actionbar { gap: 2ch; }
   .terminal-screen .terminal-command input { min-height: 40px; }
 }
-.plain-resume-link { margin-left: auto; }
 .section-tab::before { text-align: left; }
-@media screen and (max-width: 760px) {
-  .resume-menubar { display: flex; }
-  .resume-menubar > .resume-menu { flex: 1 0 100%; }
-  .resume-toolbar { border-top: 0; padding: 2px 3px; }
-}
 @media print {
   .resume-name, .resume-section-title, .job-company, .education-school, .resume-project-name { font-weight: 700; }
   .skill-list { padding-left: 4.5mm; }
