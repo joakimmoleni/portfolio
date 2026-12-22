@@ -60,6 +60,7 @@
 .arcade-shelf canvas { height: 100%; object-fit: cover; object-position: center 76%; }
 .rally-cover-foot { padding: 4px 9px 5px; gap: 7px; min-height: 34px; }
 .rally-cover-foot > :nth-child(2) { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.rally-cover-foot b { margin-right: auto; }
 .rally-cover-foot strong { flex: none; margin-left: auto; }
 .rally-cover-foot img, .rally-window .titlebar img { object-fit: contain; image-rendering: pixelated; }
 .space-cover { background: #171a25; color: #e5e6ed; border-color: #303440; }

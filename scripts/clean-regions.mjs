@@ -129,10 +129,12 @@ function readIntro(html) {
   const all = texts(section, 'index.html');
   const fold = all.findIndex(text => text.tag === 'summary');
   const [position, lead, ...body] = all.slice(0, fold);
-  if (fold < 3 || !position.attributes.includes('eyebrow') || !lead.attributes.includes('intro-lead')) {
+  if (fold < 3 || !position.attributes.includes('role') || !lead.attributes.includes('intro-lead')) {
     throw new Error('index.html: the introduction has a new shape; update scripts/clean-regions.mjs');
   }
-  return { position, lead, body, how: all[fold], thoughts: all.slice(fold + 1) };
+  // The desktop folds the background away to make room for the city. The page has room for it.
+  const [background, ...thoughts] = all.slice(fold + 1);
+  return { position, lead, body: [...body, background], how: all[fold], thoughts };
 }
 
 function experience(cv) {

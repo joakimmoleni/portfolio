@@ -167,8 +167,10 @@
 @media screen and (scripting: enabled) {
   .page-resume [data-requires-js][hidden] { display: flex !important; visibility: hidden; }
   .page-resume .terminal-command-area[hidden] { display: block !important; }
+  .resume-status:not([data-state='error']) { position: absolute; }
   .resume-fallback { height: 0; padding: 0; overflow: hidden; animation: fallback 0s 3s forwards !important; }
   .page-resume:has(.resume-status[data-state='error']) .resume-fallback { height: auto; }
+  .page-resume:has(.resume-fallback):not(:has([data-state='error'])) :is(.terminal-footer, .terminal-session, .statusbar) { visibility: hidden; }
 }
 @keyframes fallback { to { height: auto; padding: 20px 0 25px; } }
 @media print {

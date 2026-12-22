@@ -246,6 +246,10 @@
   .profile-picture { background-image: repeating-linear-gradient(0deg,#fff1 0 2px,#0001 2px 3px), linear-gradient(var(--sky),var(--horizon) 65%); background-size: auto; }
   .contact-quick button { color: var(--contact-ink); }
 }
+/* Room for the controls the scripts reveal. */
+@media (scripting: enabled) {
+  .contact-stage :is(.mirc-launch, .sky-switch, .amp-sticker, [data-copy-email])[hidden] { display: flex !important; visibility: hidden; }
+}
 @media screen and (max-width: 720px) {
   .profile-stickers { padding-inline: 12px; }
   .web-buttons { flex-basis: 100%; }
