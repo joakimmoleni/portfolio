@@ -66,3 +66,4 @@
 @media print {
   .source-link, .discovery, .try-case, .record-book { display: none; }
 }
+.statusbar > span { display: grid; align-items: center; }

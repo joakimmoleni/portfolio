@@ -151,3 +151,7 @@
 @media print {
   .book #mellan-bladen[data-world-panel] { display: none !important; }
 }
+@media screen and (max-width: 390px) {
+  .book-tabs { grid-template-columns: minmax(0,1.15fr) minmax(0,1.2fr); }
+  .book-tabs a { padding-left: 6px; }
+}

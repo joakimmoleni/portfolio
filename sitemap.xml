@@ -14,6 +14,9 @@
     <loc>https://portfolio.moleni.se/resume-en.html</loc>
   </url>
   <url>
+    <loc>https://portfolio.moleni.se/resume-sv.html</loc>
+  </url>
+  <url>
     <loc>https://portfolio.moleni.se/about.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>

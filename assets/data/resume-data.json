@@ -2,7 +2,7 @@
   "personal": {
     "name": "Joakim Moléni",
     "title": "Software Engineer",
-    "title_sv": "Systemutvecklare",
+    "title_sv": "Mjukvaruingenjör",
     "location": "Stockholm, Sweden",
     "location_sv": "Stockholm, Sverige",
     "email": "jcrooge@gmail.com",
@@ -59,7 +59,7 @@
     {
       "company": "SEB",
       "role": "Software Engineer",
-      "role_sv": "Systemutvecklare",
+      "role_sv": "Mjukvaruingenjör",
       "years": "Aug 2024 – Present",
       "years_sv": "Aug 2024 – nu",
       "highlights": [
