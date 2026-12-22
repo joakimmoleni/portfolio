@@ -3,7 +3,7 @@
 // The authored Swedish HTML is also the no-script version. Only labelled
 // interface text is translated. Notes, chat input and initials belong to visitors.
 const PortfolioLanguage = (() => {
-  const attributes = ['aria-label', 'aria-valuetext', 'title', 'alt', 'placeholder', 'content'];
+  const attributes = ['aria-label', 'aria-valuetext', 'title', 'alt', 'placeholder', 'content', 'href'];
   const storageKey = 'resumeLang'; // Keep the preference set by earlier CV versions.
   const valid = value => value === 'en' || value === 'sv';
   function initialLanguage() {

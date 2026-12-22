@@ -1,6 +1,6 @@
 # Joakim Moléni — Portfolio
 
-[Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · [Plain English CV](https://portfolio.moleni.se/resume-en.html) · [Interactive CV](https://portfolio.moleni.se/resume.html?lang=en)
+[Open the portfolio](https://portfolio.moleni.se/?lang=en) · [På svenska](https://portfolio.moleni.se/) · Plain CV [in English](https://portfolio.moleni.se/resume-en.html) and [Swedish](https://portfolio.moleni.se/resume-sv.html) · [Interactive CV](https://portfolio.moleni.se/resume.html?lang=en)
 
 Selected work: [SEB developer platform](https://portfolio.moleni.se/projects.html?lang=en#seb), [Fragsheet](https://portfolio.moleni.se/projects.html?lang=en#fragsheet) and [Cell Solar](https://portfolio.moleni.se/projects.html?lang=en#cell-solar).
 
@@ -10,7 +10,7 @@ The site is a personal Windows 2000-style desktop built in plain HTML, CSS and J
 
 - `index.html`: a compact Windows 2000 desktop with a short introduction and four clear routes into the portfolio.
 - `resume.html`: a mainframe-inspired CV with three perspectives on the same career, Swedish/English, clickable terminal panels and ordinary print/PDF output.
-- `resume-en.html`: a shareable, script-free, printable English CV generated from the same public JSON.
+- `resume-en.html` and `resume-sv.html`: shareable, script-free, printable CVs generated from the same public JSON.
 - `about.html`: a reading journal with four illustrated chapters and a hidden loose page.
 - `projects.html`: selected work and a separate personal arcade entry. The legacy fragments `#flytten` and `#kodsparet` link straight to fictional notes in the technical archive.
 - `contact.html`: a Lunarstorm-inspired profile, using the personal nickname `exposure_` and three pixel skies.

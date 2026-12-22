@@ -206,3 +206,6 @@
 
 /* With scripting disabled, old fragments still open their notes without adding them to the work list. */
 .projects-grid:not([data-world-enhanced]) [data-world-archive]:not(:target) { display: none; }
+.project-copy, .project-copy > section + section { margin-top: 20px; }
+/* The personal project has no number, so its name takes the text column. */
+.project-list a > span:only-child { grid-column: 2; }

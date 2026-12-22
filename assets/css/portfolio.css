@@ -399,3 +399,5 @@ html:lang(en) .home-contact [hreflang="en"] { display: none; }
   from { left: -150px; }
   to { left: 100%; }
 }
+.program-link { align-content: start; }
+.titlebar .title-button:focus-visible { outline: 2px dotted var(--text); outline-offset: -5px; }

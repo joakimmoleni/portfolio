@@ -54,13 +54,13 @@
 [data-theme=dark] .contact-masthead { background:#a46136;border-bottom-color:#794426 }
 [data-theme=dark] .contact-masthead small { color:#f4d7b5 }
 [data-theme=dark] .contact-topbar { background:#304b48 }
-[data-theme=dark] .contact-tabs a { background:#3e5d55;color:#b2cabc }
+[data-theme=dark] .contact-tabs a { background:#3e5d55;color:#c5dacd }
 [data-theme=dark] .contact-tabs a[aria-current="true"] { background:var(--contact-paper);color:#e4ebd6 }
 [data-theme=dark] .mirc-launch { color:#d1dfd0;border-color:#718d7f }
 [data-theme=dark] .mirc-launch:hover { background:#426257 }
 [data-theme=dark] .profile { background:#3c584e }
 [data-theme=dark] .profile-header { background:#4b6758 }
-[data-theme=dark] .profile-facts { color:#b4c8b9 }
+[data-theme=dark] .profile-facts { color:#c0d3c5 }
 [data-theme=dark] .profile-email { background:#466252;color:#d2e4c9 }
 [data-theme=dark] .contact-panel-title { background:#40554d;border-color:#597366;color:#c0d1ba }
 [data-theme=dark] .contact-email { color:#e9b889 }
@@ -118,7 +118,7 @@
   .interests { font-size: 12px; line-height: 1.6; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 12px; }
   .link-badge { flex-shrink: 0; }
   .contact-link-row small { font-size: 12px; line-height: 1.5; }
-  .profile-facts { font-size: 11px; color: #526c65; }
+  .profile-facts { font-size: 11px; color: #4a635c; }
   .profile-email { font-size: 11px; overflow-wrap: anywhere; }
 }
 @media screen and (max-width: 860px) {

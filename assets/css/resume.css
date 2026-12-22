@@ -249,3 +249,17 @@
   .terminal-actionbar { gap: 2ch; }
   .terminal-screen .terminal-command input { min-height: 40px; }
 }
+.plain-resume-link { margin-left: auto; }
+.section-tab::before { text-align: left; }
+@media screen and (max-width: 760px) {
+  .resume-menubar { display: flex; }
+  .resume-menubar > .resume-menu { flex: 1 0 100%; }
+  .resume-toolbar { border-top: 0; padding: 2px 3px; }
+}
+@media print {
+  .resume-name, .resume-section-title, .job-company, .education-school, .resume-project-name { font-weight: 700; }
+  .skill-list { padding-left: 4.5mm; }
+  .job-highlights { max-width: none; }
+  .resume-skills-grid { break-inside: avoid; }
+  .resume-project-link { display: none; }
+}

@@ -27,6 +27,7 @@ const requiredFiles = [
   'index.html',
   'resume.html',
   'resume-en.html',
+  'resume-sv.html',
   'assets/css/resume-plain.css',
   'about.html',
   'projects.html',
@@ -55,7 +56,7 @@ const requiredFiles = [
 
 await Promise.all(requiredFiles.map(file => exists(file, 'required files')));
 
-const htmlFiles = ['index.html', 'resume.html', 'resume-en.html', 'about.html', 'projects.html', 'contact.html', '404.html'];
+const htmlFiles = ['index.html', 'resume.html', 'resume-en.html', 'resume-sv.html', 'about.html', 'projects.html', 'contact.html', '404.html'];
 const mainNavigation = ['/index.html', '/about.html', '/projects.html', '/resume.html', '/contact.html'];
 for (const htmlFile of htmlFiles) {
   const html = await read(htmlFile);
@@ -87,7 +88,7 @@ for (const htmlFile of htmlFiles) {
     const canonical = htmlFile === 'index.html' ? 'https://portfolio.moleni.se/' : `https://portfolio.moleni.se/${htmlFile}`;
     if (!html.includes(`rel="canonical" href="${canonical}"`)) errors.push(`${htmlFile}: canonical URL missing`);
   }
-  if (htmlFile !== '404.html' && htmlFile !== 'resume-en.html') {
+  if (htmlFile !== '404.html' && !/^resume-(?:en|sv)\.html$/.test(htmlFile)) {
     const classes = [...html.matchAll(/\sclass=["']([^"']+)["']/g)].flatMap(match => match[1].split(/\s+/));
     for (const className of ['desktop', 'desktop-shortcuts', 'taskbar', 'start-panel', 'about-dialog']) {
       if (!classes.includes(className)) errors.push(`${htmlFile}: missing shared shell .${className}`);
@@ -172,12 +173,14 @@ for (const file of publishableFiles) {
   }
 }
 
-const plainCV = await read('resume-en.html');
-if (!plainCV.includes('<html lang="en">') || /<script\b/i.test(plainCV)) {
-  errors.push('resume-en.html: expected English markup without scripts');
-}
-if (!(await read('sitemap.xml')).includes('<loc>https://portfolio.moleni.se/resume-en.html</loc>')) {
-  errors.push('sitemap.xml: plain CV URL missing');
+for (const lang of ['en', 'sv']) {
+  const plainCV = await read(`resume-${lang}.html`);
+  if (!plainCV.includes(`<html lang="${lang}">`) || /<script\b/i.test(plainCV)) {
+    errors.push(`resume-${lang}.html: expected ${lang} markup without scripts`);
+  }
+  if (!(await read('sitemap.xml')).includes(`<loc>https://portfolio.moleni.se/resume-${lang}.html</loc>`)) {
+    errors.push(`sitemap.xml: resume-${lang}.html missing`);
+  }
 }
 
 const indexHtml = await read('index.html');

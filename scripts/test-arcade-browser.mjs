@@ -472,18 +472,22 @@ async function check() {
       const recipient = frame.contentDocument;
       const name = recipient.querySelector('main h1')?.textContent;
       const headings = [...recipient.querySelectorAll('main h2')].map(node => node.textContent);
-      if (recipient.documentElement.lang !== 'en' || name !== 'Joakim Moléni' ||
-          headings.join('|') !== 'Profile|Experience|Core skills|Education|Selected work' ||
+      if (recipient.documentElement.lang !== 'sv' || name !== 'Joakim Moléni' ||
+          headings.join('|') !== 'Profil|Erfarenhet|Kärnkompetens|Utbildning|Utvalda arbeten' ||
           !recipient.getElementById('job-seb') || recipient.querySelector('script') ||
           recipient.documentElement.scrollWidth > width + 1 ||
-          !recipient.querySelector('nav a[href="./resume.html?lang=en"]')) {
-        throw Error(width + 'px: English CV without scripts');
+          !recipient.querySelector('nav a[href="./resume.html?lang=sv"]')) {
+        throw Error(width + 'px: Swedish CV without scripts');
       }
+      const english = await withoutScripts(recipient.querySelector('nav a[hreflang="en"]').href);
+      if (english.documentElement.lang !== 'en' || !english.getElementById('job-seb') ||
+          english.querySelector('main h2').textContent !== 'Profile' || english.querySelector('script') ||
+          english.documentElement.scrollWidth > width + 1) throw Error(width + 'px: English CV without scripts');
       const old = await withoutScripts('/resume.html?panel=work#job-seb');
       if (!old.getElementById('job-seb') ||
-          !old.querySelector('a[href="./resume-en.html"]') ||
+          !old.querySelector('a[href="./resume-sv.html"]') ||
           old.documentElement.scrollWidth > width + 1) {
-        throw Error(width + 'px: existing CV route or English link');
+        throw Error(width + 'px: existing CV route or plain CV link');
       }
     }
     report.textContent = 'BROWSER PASS';
