@@ -265,4 +265,12 @@
       }
     };
   });
+
+  // clean.html links back with ?from=web. Reading it once keeps shared links tidy.
+  const arrival = new URL(location.href);
+  if (arrival.searchParams.get('from') === 'web') {
+    arrival.searchParams.delete('from');
+    history.replaceState(history.state, '', arrival);
+    window.dispatchEvent(new CustomEvent('portfolio-found', {detail: 'web'}));
+  }
 })();
