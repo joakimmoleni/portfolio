@@ -55,19 +55,22 @@
     document.documentElement.toggleAttribute('data-midnight', n >= 5 && read('moleni-midnight') === '1');
   }
   function award(key) {
+    const before = count();
     const saved = save('moleni-found-' + key, '1');
     refresh();
+    if (before < secrets.length && count() === secrets.length) window.dispatchEvent(new Event('portfolio-complete'));
     return saved;
   }
+  window.PortfolioDiscoveries = {
+    progress: () => [count(), secrets.length],
+    midnight(on) { save('moleni-midnight', on ? '1' : '0'); refresh(); }
+  };
   window.addEventListener('pageshow', refresh);
   window.addEventListener('storage', refresh);
   window.addEventListener('portfolio-flyby', () => award('flyby'));
   window.addEventListener('portfolio-stars', () => award('stars'));
   window.addEventListener('portfolio-found', ({detail}) => {
-    if (!secrets.some(([key]) => key === detail)) return;
-    const before = count();
-    award(detail);
-    if (before < secrets.length && count() === secrets.length) window.dispatchEvent(new Event('portfolio-complete'));
+    if (secrets.some(([key]) => key === detail)) award(detail);
   });
   window.addEventListener('portfolio-floppy', () => {
     if (!award('floppy')) {
@@ -122,7 +125,11 @@
       <p class="record-summary"><b data-progress></b> <span data-en="found on this device">hittade på den här enheten</span></p>
       <ul class="finds"></ul>
       <div class="prize"><p data-en="Find five to unlock the Midnight desktop.">Hitta fem för att låsa upp skrivbordet Midnatt.</p>
-        <button class="system-button" hidden></button></div>`);
+        <button class="system-button" hidden></button>
+        <button class="system-button" data-replay hidden data-en="See the ending again">Se slutet igen</button></div>`, 'record-panel');
+    const replay = panel.querySelector('[data-replay]');
+    replay.hidden = count() < secrets.length;
+    replay.onclick = () => { panel.close(); PortfolioPrograms.run('finale'); };
     const [lap, score] = panel.querySelectorAll('.personal-bests strong');
     lap.textContent = (read('moleni-best-lap-label-v2') || '—').replace(/[.,]/,choose(',','.'));
     score.textContent = read('moleni-periapsis-best-v2') || '—';
