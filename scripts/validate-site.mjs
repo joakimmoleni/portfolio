@@ -52,7 +52,7 @@ const requiredFiles = [
   'assets/js/language.js',
   'assets/js/worlds.js',
   'assets/js/extras.js',
-  'assets/images/og-card-20260926-perspective.png',
+  'assets/images/og-desktop-20261222.png',
   'assets/images/mirc-icon.svg',
   'assets/images/winamp-icon.svg',
   'assets/images/notepad-icon.svg',

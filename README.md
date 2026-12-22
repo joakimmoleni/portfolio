@@ -112,5 +112,4 @@ The [feel review](content/portfolio-feel-review.md) records the later reference 
 
 ## Link preview image
 
-The pages share `assets/images/og-card-20260926-perspective.png` (1200 × 630).
-Its editable source is `assets/images/og-card-source.svg`. Give a replacement image a new filename and update its page references to avoid stale sharing previews.
+The desktop pages share `assets/images/og-desktop-20261222.png` and the web view uses `assets/images/og-web-20261222.png` (both 1200 × 630). They are screenshots of `index.html` and the opening of `clean.html` at that window size. Give a replacement a new filename and update its page references to avoid stale previews. The older `og-card-*.png` files stay for links that were shared before.
