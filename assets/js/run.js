@@ -48,6 +48,7 @@
   const pages = ['desktop skrivbord home', 'about om mig', 'projects projekt', 'cv resume ispf', 'kontakt contact'];
   start.querySelectorAll('.start-links > a').forEach((link,i) => add(link, pages[i]));
   start.querySelectorAll('[data-extras-menu] :is(button,a)').forEach(item => add(item, item.dataset.runAliases || item.dataset.openExtra || ''));
+  add(start.querySelector('.start-web a'), 'web webb html');
   add(start.querySelector('[data-about]'), 'winver system');
   const query = () => input.value.toLowerCase().trim().replace(/\.exe$/, '');
   function filter() {

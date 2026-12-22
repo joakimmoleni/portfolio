@@ -55,7 +55,7 @@ Periapsis is a horizontal pixel shooter. Fly through four sectors of eight forma
 
 `assets/js/programs.js` lists the newer programs and fetches each one the first time it is opened. `assets/js/programs/<id>.js` calls `PortfolioPrograms.define('<id>', setup)`, and its style sheet is `assets/css/programs/<id>.css`. Raise `version` in `programs.js` when a program changes, or returning visitors keep the old file. Any `<button data-program="<id>" hidden>` in a page opens the program.
 
-- **Assemblerbänken** assembles a subset of System/390 assembler to real object code and executes the bytes one instruction at a time. The first program ends in S0C7. [How it works and how to add an instruction](content/assembler-bench.md).
+- **Assemblerbänken** assembles a subset of System/370 assembler to real object code and executes the bytes one instruction at a time. The first program ends in S0C7. [How it works and how to add an instruction](content/assembler-bench.md).
 - **Kommandotolken** is a command prompt with a small file system in memory, `vim`, EBCDIC in code pages 1143 and 037, and a trail that begins in the page source.
 - **Minsvep** is mine clearing in the archipelago. A solver has checked every chart, so none needs a guess.
 - **Julia** is a screen saver in hand-written WebAssembly with SIMD. It can race the same picture in JavaScript. [How to change and rebuild it](content/julia-wasm.md).

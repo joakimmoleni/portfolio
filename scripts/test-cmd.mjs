@@ -11,21 +11,15 @@ const {pages, decode, encode, toHex, fromHex, findHex, holesFor, punch, interpre
 const plain = value => JSON.parse(JSON.stringify(value));
 const is = (actual, expected, message) => assert.deepEqual(plain(actual), expected, message);
 
-// The first lines of every page, right after the doctype.
-const comment = `<!-- /JOAKIM MOLENI                     |
-     |  # #     # #          #  #       |
-     |## # # ### #        ##            |
-     |0000000000000000000000#0##00000000|
-     |#1#11111111111111111111111#1111111|
-     |222#222222222222222222#22222222222|
-     |333333333#33333333333333##33333333|
-     |44444#4#44444444444444444444444444|
-     |5555555555##55555555555#5555555555|
-     |6#666666#666666666666#666666666666|
-     |7777777777777777777777777777777777|
-     |8888888888888888888888888888888888|
-     |9999#9999999#9999999#9999999999999|
-D3D6C7D6D540D6D7C5D96B40E6D6D9C440C9D540C3D6D3E4D4D5E240F2F160F2F7 -->`;
+// The trail only works if the pages really carry the card, so read it from them.
+const comments = ['index', 'about', 'projects', 'contact', 'resume'].map(page =>
+  readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8').match(/^<!DOCTYPE html>
+(<!-- .*?-->)/s)?.[1]);
+const comment = comments[0];
+
+test('every desktop page carries the same card', () => {
+  assert.ok(comment && comments.every(text => text === comment));
+});
 
 test('code page 1143 has the Swedish letters where a Swedish mainframe has them', () => {
   assert.equal(toHex(encode('ÅÄÖåäö')), '5B7B7CD0C06A');
