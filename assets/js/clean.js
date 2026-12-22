@@ -23,6 +23,11 @@
     showTheme();
   });
   system.addEventListener('change', showTheme);
+  window.addEventListener('storage', event => {
+    if (event.key !== 'theme') return;
+    if (event.newValue) root.dataset.theme = event.newValue; else delete root.dataset.theme;
+    showTheme();
+  });
   theme.hidden = false;
   showTheme();
 

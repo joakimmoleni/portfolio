@@ -3,7 +3,7 @@
 (() => {
   'use strict';
   const {choose, render} = PortfolioLanguage;
-    const glyphs = {
+  const glyphs = {
     ' ': [3, ''], '.': [2, 'M1 10V12'],
     a: [6, 'M0 5H5V12M5 11H1V8H5'], b: [6, 'M1 0V11H5V5H1'], c: [6, 'M6 5H1V11H6'],
     d: [6, 'M5 0V11H1V5H5'], e: [6, 'M1 8H5V5H1V11H6'], f: [5, 'M5 1H2V12M0 5H5'],

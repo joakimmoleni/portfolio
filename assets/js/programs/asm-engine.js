@@ -5,9 +5,9 @@ const Asm370 = (() => {
   'use strict';
 
   /* EBCDIC, code page 278 (Finland/Sweden). In a US code page Å Ä Ö are $ # @. */
-  const page = ' \xa0â{àáã}çñ§.<(+!&`êëèíîïìß¤Å*);^-/Â#ÀÁÃ$ÇÑö,%_>?øÉÊËÈÍÎÏÌé:ÄÖ\'="' +
+  const page = ' \xa0â{àáã}çñ§.<(+!&`êëèíîïìß¤Å*);^-/Â#ÀÁÃ$ÇÑö,%_>?ø\\ÊËÈÍÎÏÌé:ÄÖ\'="' +
     'Øabcdefghi«»ðýþ±°jklmnopqrªºæ¸Æ]µüstuvwxyz¡¿ÐÝÞ®¢£¥·©[¶¼½¾¬|¯¨´×' +
-    'äABCDEFGHI\xadô¦òóõåJKLMNOPQR¹û~ùúÿ\\÷STUVWXYZ²Ô@ÒÓÕ0123456789³ÛÜÙÚ\x9f';
+    'äABCDEFGHI\xadô¦òóõåJKLMNOPQR¹û~ùúÿÉ÷STUVWXYZ²Ô@ÒÓÕ0123456789³ÛÜÙÚ\x9f';
   const codes = new Map([...page].map((character, i) => [character, i + 64]));
   const encode = text => Array.from(text, character => codes.get(character) ?? 0x6f);
   const printable = byte => /[\xa0\xad\x9f]/.test(page[byte - 64] ?? '\x9f') ? '.' : page[byte - 64];
@@ -244,6 +244,7 @@ const Asm370 = (() => {
 
   function build({dup, type, length, nominal}, scope) {
     const natural = defaults[type];
+    if (dup * (length ?? (natural || 1)) > 65536) fail('067S', 'Illegal duplication factor');
     const align = length === null && natural ? natural : 1;
     if (nominal === null) {
       const unit = length ?? (natural || 1);
@@ -262,6 +263,7 @@ const Asm370 = (() => {
           if (scope.final && (relative && unit < 3 || !relative && (item.value < -limit / 2 || item.value >= limit))) fail('072E', 'Data item too large');
           if (relative) addresses.push({offset: bytes.length, length: unit, item});
           bytes.push(...toBytes(item.value, unit));
+          if (bytes.length > 65536) fail('067S', 'Illegal duplication factor');
         }
       }
       return {align, unit, size: bytes.length, bytes, addresses};
@@ -1111,7 +1113,7 @@ const Asm370 = (() => {
     if (test(m.regs[i.r1], end)) jump(m, i.a2);
   }
 
-  const privileged = new Set([0x08, 0x09, 0x80, 0x82, 0x83, 0x9c, 0x9d, 0x9e, 0x9f, 0xac, 0xad, 0xb1, 0xb6, 0xb7]);
+  const privileged = new Set([0x08, 0x09, 0x80, 0x82, 0x83, 0x9c, 0x9d, 0x9e, 0x9f, 0xac, 0xad, 0xae, 0xb1, 0xb6, 0xb7]);
 
   function fetch(m, address) {
     const start = at(m, address, 2);

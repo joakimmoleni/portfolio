@@ -64,7 +64,7 @@ const CommandSet = (() => {
     s222: ['Operatören avbröt jobbet. Operatören hade sina skäl.', 'The operator cancelled the job. The operator had reasons.'],
     s322: ['Jobbet fick slut på tid. Antingen är slingan för lång eller så är TIME för kort.', 'The job ran out of time. Either the loop is too long or TIME is too short.'],
     s806: ['Modulen hittades inte. Titta i STEPLIB.', 'Module not found. Look in STEPLIB.'],
-    sb37: ['Utrymmet tog slut. SPACE=(TRK,1) verkade rimligt just då.', 'Out of space. SPACE=(TRK,1) seemed reasonable at the time.']
+    sd37: ['Utrymmet tog slut. SPACE=(TRK,1) verkade rimligt just då.', 'Out of space. SPACE=(TRK,1) seemed reasonable at the time.']
   };
   const dayTime = () => { const now = new Date(); return `${two(now.getHours())}:${two(now.getMinutes())}:${two(now.getSeconds())}`; };
   const longDate = (con, date = new Date()) => con.t(
@@ -219,7 +219,7 @@ const CommandSet = (() => {
     if (/^logon$/i.test(command)) return logon(con, {args: call.args.slice(1)});
     if (!/^time$/i.test(command)) { con.out(`IKJ56500I COMMAND ${command.toUpperCase()} NOT FOUND`); return 12; }
     const now = new Date();
-    con.out(`IKJ56650I TIME-${dayTime()} CPU-00:00:00 SERVICE-0 SESSION-${new Date(performance.now()).toISOString().slice(11, 19)} ${months[now.getMonth()]} ${now.getDate()},${now.getFullYear()}`);
+    con.out(`IKJ56650I TIME-${[now.getHours() % 12 || 12, now.getMinutes(), now.getSeconds()].map(two).join(':')} ${now.getHours() < 12 ? 'AM' : 'PM'}. CPU-00:00:00 SERVICE-0 SESSION-${new Date(performance.now()).toISOString().slice(11, 19)} ${months[now.getMonth()]} ${now.getDate()},${now.getFullYear()}`);
   }
   async function logon(con, {args}) {
     let [user, answer] = args.join(' ').match(/[^\s/,]+/g) || [];

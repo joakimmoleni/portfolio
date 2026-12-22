@@ -50,6 +50,7 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
 .position { margin-top: 1rem; font-size: 1.1875rem; font-weight: 600; line-height: 1.35; }
 .intro .lead { margin-top: 1.25rem; font-weight: 600; }
 .intro .lead + p { margin-top: .25rem; }
+.intro .lead + p ~ p:not(.actions) { margin-top: .75em; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; margin-top: 1.5rem; }
 .actions a { padding: .625rem 0; }
 .actions .button { padding: .625rem 1.25rem; background: #fff; color: #14213d; font-weight: 700; text-decoration: none; }

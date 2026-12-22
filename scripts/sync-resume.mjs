@@ -52,12 +52,12 @@ const plain = {
   en: { file: 'resume-en.html', profile: enProfile, title: 'English CV', other: ['resume-sv.html', 'sv', 'På svenska'],
     description: 'Read Joakim Moléni’s English CV: software engineering, mainframe and developer experience.',
     labels: ['Profile', 'Experience', 'Core skills', 'Education', 'Selected work'],
-    interactive: 'Interactive CV', platform: 'Selected work: SEB developer platform', archive: 'Explore the project archive',
+    interactive: 'The CV in a terminal', platform: 'Selected work: SEB developer platform', archive: 'More work',
     print: 'Print or save as PDF from your browser’s print menu.' },
   sv: { file: 'resume-sv.html', profile: svProfile, title: 'CV på svenska', other: ['resume-en.html', 'en', 'In English'],
     description: 'Joakim Molénis CV på svenska: mjukvaruutveckling, stordator och utvecklarverktyg.',
     labels: ['Profil', 'Erfarenhet', 'Kärnkompetens', 'Utbildning', 'Utvalda arbeten'],
-    interactive: 'Interaktivt CV', platform: 'Utvalt arbete: utvecklarplattformen på SEB', archive: 'Fler arbeten',
+    interactive: 'CV:t i en terminal', platform: 'Utvalt arbete: utvecklarplattformen på SEB', archive: 'Fler arbeten',
     print: 'Skriv ut eller spara som PDF från webbläsarens utskriftsmeny.' }
 };
 function plainPage(lang) {
@@ -87,9 +87,9 @@ function plainPage(lang) {
 </head>
 <body>
   <nav aria-label="Portfolio">
-    <a href="./index.html?lang=${lang}">Portfolio</a>
-    <a href="./resume.html?lang=${lang}">${page.interactive}</a>
+    <a href="./clean.html?lang=${lang}">Portfolio</a>
     <a href="./${page.other[0]}" lang="${page.other[1]}" hreflang="${page.other[1]}">${page.other[2]}</a>
+    <a href="./resume.html?lang=${lang}">${page.interactive}</a>
   </nav>
   <main>
     <header>
@@ -115,8 +115,8 @@ ${jobs}
     </section>
     <section class="selected">
       <h2>${selected}</h2>
-      <p><a href="./projects.html?lang=${lang}#seb">${page.platform}</a></p>
-      <p><a href="./projects.html?lang=${lang}">${page.archive}</a></p>
+      <p><a href="./clean.html?lang=${lang}#seb">${page.platform}</a></p>
+      <p><a href="./clean.html?lang=${lang}#own">${page.archive}</a></p>
     </section>
   </main>
   <footer>${page.print}</footer>

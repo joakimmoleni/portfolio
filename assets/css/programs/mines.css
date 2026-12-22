@@ -6,7 +6,7 @@
 :root[data-theme="dark"] .mines { --cover: #38536a; --cover-light: #52718b; --cover-dark: #22374a; --cover-mark: #8fa9bc; --rule: #7fb2d226; --ring: #ff8fd0; }
 #program-mines:not([hidden]) { display: flex; flex-direction: column; width: max-content; max-width: calc(100% - 16px); overflow: hidden; }
 .mines > .titlebar { flex: none; }
-.mines-body { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 8px; }
+.mines-body { display: flex; flex-direction: column; gap: 8px; min-height: 0; padding: 8px; overflow: auto; }
 .mines-body > * { flex: none; }
 .mines-body p { margin: 0; }
 .mines-sizes { display: flex; gap: 3px; }

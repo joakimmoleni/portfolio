@@ -26,7 +26,11 @@
       else if (Object.hasOwn(pages, key)) location.href = `./${pages[key]}.html?lang=${document.documentElement.lang}`;
       else return [...programs(), ...Object.keys(pages)];
     },
-    hire: async () => 'mailto:' + (await read()).personal.email,
+    async hire() {
+      const address = 'mailto:' + (await read()).personal.email;
+      console.log(address);
+      return address;
+    },
     help() {
       console.log(choose(
         `joakim.cv           CV:t som tabell, och hela objektet
@@ -43,7 +47,7 @@ joakim.hire()       an address. It does nothing more than that`));
   });
 
   console.log('%cJoakim Moléni%c\n' + choose(
-    'Ingen byggkedja, inga beroenden. Filerna i Sources är originalen.\nDet finns ett objekt som heter joakim. joakim.help() berättar vad det kan.\nSidans första rader är inte bara en kommentar.',
-    'No build step, no dependencies. The files in Sources are the originals.\nThere is an object called joakim. joakim.help() says what it can do.\nThe first lines of the page are more than a comment.'),
+    'Inga beroenden och nästan ingen byggkedja. Filerna i Sources är originalen.\nDet finns ett objekt som heter joakim. joakim.help() berättar vad det kan.\nSidans första rader är inte bara en kommentar.',
+    'No dependencies and hardly any build step. The files in Sources are the originals.\nThere is an object called joakim. joakim.help() says what it can do.\nThe first lines of the page are more than a comment.'),
   'padding: 3px 12px; background: linear-gradient(90deg, #0a246a, #a6caf0); color: #fff; font: bold 13px Tahoma, sans-serif', 'line-height: 1.6');
 })();

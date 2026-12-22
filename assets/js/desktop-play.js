@@ -428,7 +428,7 @@ const DesktopRules = (() => {
       life.abort();
       if (event.type === 'keydown') { event.preventDefault(); event.stopPropagation(); }
       if (kind === 'stars') document.querySelector('.starfield')?.close();
-      else document.querySelector('#program-julia:not([hidden]) [data-program-close]')?.click();
+      else document.querySelector('.julia')?.close();
     };
     for (const name of ['pointermove', 'pointerdown', 'keydown', 'wheel']) window.addEventListener(name, wake, {signal: life.signal, capture: true, passive: false});
   }

@@ -442,3 +442,23 @@ test('the bun counter dumps, and more than one repair brings it home', () => {
     assert.deepEqual([m.state, m.regs[15], total(m), ...m.log], ['ended', 0, 61n, 'BULLAR TOTALT:     61']);
   }
 });
+
+test('a sample hands registers 2 to 13 back the way it got them', () => {
+  for (const {id, source: text} of samples) {
+    if (id === 'bullar') continue;
+    const m = asm.load(asm.assemble(text)), before = [...m.regs].slice(2, 14);
+    asm.run(m);
+    assert.deepEqual([...m.regs].slice(2, 14), before, id);
+  }
+});
+
+test('É and the backslash sit where code page 278 has them', () => {
+  assert.equal(object("DC C'É'"), 'E0');
+  assert.equal(object("DC C'\\'"), '71');
+});
+
+test('an absurd duplication factor is refused at once', () => {
+  for (const statement of ['DC 1000000A(1)', 'DS 99999999999F']) {
+    assert.ok(errorsOf(asm.assemble(`T        CSECT\nX        ${statement}\n         END\n`)).length, statement);
+  }
+});

@@ -143,7 +143,7 @@ DesktopPlay.define('display', () => {
   apply.addEventListener('click', () => { commit(); panel.querySelector('.desk-actions button').focus(); });
   panel.querySelector('[data-preview]').addEventListener('click', () => {
     const {saver} = draft();
-    // Julia is an ordinary window and would open behind this one.
+    // Julia is a dialog of its own, so this one steps aside.
     if (saver === 'julia') panel.close();
     runSaver(saver);
   });

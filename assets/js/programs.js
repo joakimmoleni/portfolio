@@ -12,7 +12,7 @@
   const catalogue = [
     {id: 'cmd', sv: 'Kommandotolken', en: 'Command Prompt', aliases: 'cmd command dos prompt terminal', listed: true},
     {id: 'asm', sv: 'Assemblerbänken', en: 'Assembler Bench', aliases: 'asm hlasm assembler s370 test', listed: true},
-    {id: 'mines', sv: 'Minsvep', en: 'Minesweep', aliases: 'mines minesweeper winmine minröj minsvep', listed: true},
+    {id: 'mines', sv: 'Minsvep', en: 'Minesweeper', aliases: 'mines minesweeper winmine minröj minsvep', listed: true},
     {id: 'julia', sv: 'Julia', en: 'Julia', aliases: 'julia julia.scr wasm simd', listed: false}
   ];
   const defined = new Map();

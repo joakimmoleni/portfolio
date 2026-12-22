@@ -45,7 +45,9 @@ ANTAL    EQU   MSG+4+15,6
     source: `* THE SHORTEST PROGRAM WORTH RUNNING
 HEJ      CSECT
          USING HEJ,15
+         ST    14,12(13)           WTO MAY USE R14
          WTO   'HEJ FRÅN STOCKHOLM'
+         L     14,12(13)
          BR    14                  WTO LEFT A ZERO IN R15
          END   HEJ
 `
@@ -57,6 +59,7 @@ HEJ      CSECT
     source: `* 10 + 9 + 8 ... + 1
 SUMMA    CSECT
          USING SUMMA,15
+         STM   14,12,12(13)        SAVE THE CALLER'S REGS
          SR    3,3                 THE SUM
          LA    4,10                THE COUNTER
 LOOP     AR    3,4
@@ -66,6 +69,8 @@ LOOP     AR    3,4
          UNPK  SVAR,DOUBLE         PACKED TO ZONED
          OI    SVAR+1,X'F0'        THE SIGN IS IN THE WAY
          WTO   MF=(E,MSG)
+         LM    14,12,12(13)        PUT EVERYTHING BACK
+         SLR   15,15               RETURN CODE 0
          BR    14
 *
 DOUBLE   DS    D
@@ -81,11 +86,14 @@ SVAR     EQU   MSG+4+10,2
     source: `* A MOVE THAT TRIPS OVER ITSELF, ON PURPOSE
 SUDDA    CSECT
          USING SUDDA,12
+         STM   14,12,12(13)        SAVE THE CALLER'S REGS
          LR    12,15
          WTO   MF=(E,MSG)          BEFORE
          MVI   TEXT,C'-'           ONE CHARACTER
          MVC   TEXT+1(L'TEXT-1),TEXT    THE REST FOLLOW
          WTO   MF=(E,MSG)          AFTER
+         LM    14,12,12(13)        PUT EVERYTHING BACK
+         SLR   15,15               RETURN CODE 0
          BR    14
 *
 MSG      WTO   'KOM IHÅG ATT KÖPA JÄST',MF=L
@@ -100,9 +108,12 @@ TEXT     EQU   MSG+4,22
     source: `* UPPER CASE THROUGH A TABLE
 VERSALER CSECT
          USING VERSALER,15
+         STM   14,12,12(13)        SAVE THE CALLER'S REGS
          LA    3,L'TEXT-1          THE MACHINE COUNTS FROM ZERO
          EX    3,ÄNDRA
          WTO   MF=(E,MSG)
+         LM    14,12,12(13)        PUT EVERYTHING BACK
+         SLR   15,15               RETURN CODE 0
          BR    14
 ÄNDRA    TR    TEXT(0),TABELL      EX FILLS IN THE LENGTH
 *
