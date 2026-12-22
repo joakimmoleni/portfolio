@@ -150,7 +150,7 @@ html:lang(en) .home-contact [hreflang="en"] { display: none; }
   .home-work a { padding-block: 3px; }
   .program-link { padding: 11px 10px; gap: 3px 8px; }
   .program-link > svg { width: 26px; height: 26px; }
-  .asm-sheet { font-size: 11px; padding-left: 30px; }
+  .asm-sheet { font-size: 10.5px; padding-left: 28px; }
   .cover-foot { min-height: 44px; }
   .home-contact a, .record-book { min-height: 44px; display: inline-flex; align-items: center; gap: .3em; }
 }

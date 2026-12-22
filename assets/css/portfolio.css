@@ -375,19 +375,23 @@ svg { width: 2rem; height: 2rem; flex-shrink: 0; }
   @supports not selector(::-webkit-scrollbar) { * { scrollbar-color: var(--shadow) var(--surface); } }
 }
 
-/* Changing program. The old screen stays put while the new title bar zooms up from
-   the taskbar, then the window is simply there. Nothing fades and nothing is delayed. */
+/* Changing program. The old screen stays exactly as it was while the new title bar zooms
+   up from the taskbar, then the new window is simply there. The web view runs its own
+   change from the shared name. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition { navigation: auto; }
+  .desktop > .window { view-transition-name: main-window; }
   .desktop > .window > .titlebar { view-transition-class: caption; }
+  .taskbar { view-transition-name: taskbar; }
+  .extras-window, .about-dialog { view-transition-name: attr(id type(<custom-ident>), none); }
   ::view-transition { pointer-events: none; }
-  ::view-transition-group(*), ::view-transition-new(*) { animation: none; }
-  ::view-transition-image-pair(*) { isolation: auto; }
-  ::view-transition-old(*) { z-index: 1; mix-blend-mode: normal; animation: .15s step-end both program-out; }
-  ::view-transition-new(*) { mix-blend-mode: normal; }
+  ::view-transition-group(*) { animation-duration: .15s; animation-timing-function: step-end; }
+  ::view-transition-old(*) { mix-blend-mode: normal; animation: .15s step-end both program-out; }
+  ::view-transition-new(*) { mix-blend-mode: normal; animation: .15s step-end both program-wait; }
   ::view-transition-new(*.caption):only-child { height: 100%; overflow: clip; object-fit: none; object-position: 0 0; animation: .15s linear both program-in; }
 }
 @keyframes program-out { to { visibility: hidden; } }
+@keyframes program-wait { from { visibility: hidden; } }
 @keyframes program-in { from { width: 176px; transform: translate(calc(var(--rail) * -1), calc(100dvh - var(--taskbar) - var(--margin))); } }
 
 @media (max-width: 650px) {
@@ -490,7 +494,7 @@ svg { width: 2rem; height: 2rem; flex-shrink: 0; }
   :root, :root[data-theme="dark"] { --paper: #fff; --text: #000; --muted: #333; --line: #bbb; --link: #000; --surface: #eee; }
   body { background: #fff; font-size: 11pt; }
   .desktop, .desktop > .window { display: block; max-width: none; min-height: 0; padding: 0; }
-  .desktop-shortcuts, .titlebar, .window-bar, .taskbar, .start-panel, .about-dialog, .statusbar { display: none !important; }
+  .skip-link, .desktop-shortcuts, .titlebar, .window-bar, .taskbar, .start-panel, .about-dialog, .statusbar { display: none !important; }
   .window, .document, .world-document { margin: 0; border: 0; box-shadow: none; padding: 0; }
   .desktop-caption { color: #000; }
 }
