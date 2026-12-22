@@ -1,0 +1,11 @@
+/* Shared frame for programs fetched on demand. Their own styles live in programs/. */
+.program-window { position: fixed; z-index: 12; inset: 0 8px calc(56px + env(safe-area-inset-bottom)); margin: auto; width: min(var(--program-width, 720px), calc(100% - 16px)); height: fit-content; max-height: calc(100dvh - 76px - env(safe-area-inset-bottom)); overflow: auto; overscroll-behavior: contain; }
+.program-window:focus { outline: none; }
+.program-window .extras-titlebar { position: sticky; top: 0; z-index: 2; }
+.program-window .extras-titlebar h2 span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+html[data-busy] { cursor: progress; }
+@media screen and (min-width: 760px) and (pointer: fine) {
+  .program-window > .titlebar, .program-window > .titlebar h2 { cursor: move; user-select: none; }
+  .program-window[data-moved] { inset: var(--window-y) auto auto var(--window-x); margin: 0; animation: none; }
+}
+@media (forced-colors: active) { .program-window { background: Canvas; color: CanvasText; } }
