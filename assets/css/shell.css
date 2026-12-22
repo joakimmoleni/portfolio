@@ -66,8 +66,8 @@ button.tray:hover, button.tray[aria-expanded="true"] { color: var(--link); text-
 @media (max-width: 760px) {
   .taskbar[data-running] .tray { display: flex; flex: none; }
   .taskbar[data-running] .tray-city { display: none; }
-  button.tray { min-height: 42px; }
 }
+@media (max-width: 650px) { button.tray { min-height: 44px; } }
 @media (max-width: 380px) {
   .taskbar[data-running] .start-button { padding-inline: 7px; }
   .taskbar[data-running] .start-button svg { display: none; }

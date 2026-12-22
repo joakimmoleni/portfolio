@@ -73,6 +73,7 @@
 .asm-sheet {
   position: relative;
   flex: 1;
+  container-type: inline-size;
   overflow: hidden;
   padding: 8px 0 8px 34px;
   background:
@@ -87,6 +88,9 @@
 .asm-sheet .hit { width: fit-content; margin-left: -4px; padding-inline: 4px; background: var(--hit); color: #fff; }
 .asm-sheet .dump { color: var(--hit); font-weight: bold; }
 .asm-sheet i { font-style: normal; }
+/* The columns a narrow printout can do without. */
+@container (max-width: 590px) { .asm-sheet .asm-banner { display: none; } }
+@container (max-width: 480px) { .asm-sheet i { display: none; } }
 .asm-banner { position: absolute; top: 18px; right: 22px; font-size: 8px; line-height: 9px; font-weight: bold; }
 .cover-foot { display: flex; align-items: center; gap: 8px; min-height: 34px; padding: 5px 10px 6px; font: .8125rem/1.4 Tahoma, sans-serif; }
 .cover-foot img { image-rendering: pixelated; }
@@ -125,6 +129,7 @@ html:lang(en) .home-contact [hreflang="en"] { display: none; }
 @media (max-width: 1100px) {
   .stockholm-frame { height: 264px; }
   .intro, .home-columns { gap: 14px 28px; }
+  .intro .role { font-size: .875rem; }
   .program-list { grid-template-columns: 1fr 1fr; }
   .program-list > div:nth-child(2) { border-right: 0; }
   .program-list > div:nth-child(n+3) { border-top: 1px solid var(--line); }
@@ -146,7 +151,6 @@ html:lang(en) .home-contact [hreflang="en"] { display: none; }
   .program-link { padding: 11px 10px; gap: 3px 8px; }
   .program-link > svg { width: 26px; height: 26px; }
   .asm-sheet { font-size: 11px; padding-left: 30px; }
-  .asm-sheet :is(i, .asm-banner) { display: none; }
   .cover-foot { min-height: 44px; }
   .home-contact a, .record-book { min-height: 44px; display: inline-flex; align-items: center; gap: .3em; }
 }

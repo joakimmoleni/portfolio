@@ -114,7 +114,7 @@
   .contact-panel-body { padding: 24px 28px; }
   .contact-panel-body p { font-size: 14px; line-height: 1.75; }
   .contact-panel-title { font-size: 12px; }
-  .contact-secondary-link { font-size: 12px; line-height: 1.6; }
+  .contact-secondary-link { font-size: 14px; line-height: 1.6; }
   .interests { font-size: 12px; line-height: 1.6; grid-template-columns: 56px minmax(0, 1fr); gap: 8px 12px; }
   .link-badge { flex-shrink: 0; }
   .contact-link-row small { font-size: 12px; line-height: 1.5; }

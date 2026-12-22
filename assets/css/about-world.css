@@ -56,7 +56,9 @@
 }
 /* Spend mobile space on the page, rather than several layers of margins. */
 @media screen {
-  .book { grid-template-columns: minmax(0, 30%) minmax(0, 70%); }
+  .journal-stage { padding: 24px 32px 30px; min-height: 0; }
+  /* The same size whichever page is open, so turning one doesn't move the book. */
+  .book { align-self: stretch; grid-template-columns: minmax(0, 30%) minmax(0, 70%); }
   .book-author { font-size: 10px; letter-spacing: .12em; }
   .book-page { padding: 32px 40px 24px; }
   .chapter h2 { margin: 20px 0 16px; line-height: 1.2; }

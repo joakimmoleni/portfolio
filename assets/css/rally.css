@@ -76,14 +76,14 @@
 .space-briefing p { margin: 2px 0 0; font: .8125rem/1.4 Tahoma, sans-serif; }
 .space-controls p { flex: 1; font: .8125rem/1.4 Tahoma,sans-serif; }
 .space-controls button, #space-go { min-width: 66px; }
-@media (max-width: 820px) {
+@media (max-width: 1100px) {
   .arcade-shelf { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .arcade-shelf :is(.mines-cover, .cmd-cover) .rally-sleeve { flex: none; aspect-ratio: 384/132; }
 }
 @media (max-width: 509px) {
   .arcade-shelf .rally-sleeve, .arcade-shelf :is(.mines-cover, .cmd-cover) .rally-sleeve { aspect-ratio: 1.85; }
   .arcade-shelf .rally-cover-foot { padding: 3px 6px; }
-  .arcade-shelf .rally-cover-foot > span { display: none; }
+  .arcade-shelf .rally-cover-foot > span, .arcade-shelf b + strong { display: none; }
   .rally-logotype { font-size: 13cqw; }
   .space-logotype { font-size: 13cqw; text-transform: none; }
 }

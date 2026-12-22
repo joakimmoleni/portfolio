@@ -222,8 +222,9 @@ svg { width: 2rem; height: 2rem; flex-shrink: 0; }
 }
 .document { background: var(--paper); padding: 28px 36px 10px; }
 .document:focus { outline: none; }
-.statusbar { display: grid; grid-template-columns: minmax(0, 1fr) 132px 124px; gap: 2px; margin-top: 3px; font-size: .75rem; }
+.statusbar { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; gap: 2px; margin-top: 3px; font-size: .75rem; }
 .statusbar > * { display: flex; align-items: center; min-width: 0; min-height: 24px; padding: 2px 9px 3px; box-shadow: var(--inset); }
+.statusbar > :not(:first-child) { width: 128px; }
 
 /* Push buttons: double edges, and the black frame Windows gives the default one. */
 .system-button {
@@ -404,7 +405,6 @@ svg { width: 2rem; height: 2rem; flex-shrink: 0; }
   .tool-button { min-height: 40px; }
   .document { padding: 18px 14px 6px; }
   h2 { font-size: 1.25rem; }
-  .statusbar { grid-template-columns: minmax(0, 1fr) auto; }
   .statusbar > :nth-child(2):not(:last-child) { display: none; }
   .desktop-caption { padding: 4px 4px 0; text-align: right; }
   .taskbar { gap: 6px; padding-inline: 4px; }
