@@ -151,7 +151,7 @@ async function check() {
       }
       function checkShortcuts(doc, lang) {
         const rail = doc.querySelector('.desktop-shortcuts');
-        if (rail.children.length !== 8 || !rail.querySelector('[data-discover=bin]')) throw Error('Incomplete desktop on ' + doc.location.pathname);
+        if (rail.children.length !== 11 || !rail.querySelector('[data-discover=bin]')) throw Error('Incomplete desktop on ' + doc.location.pathname);
         const links = {};
         for (const game of ['space', 'rally']) {
           const icon = rail.querySelector('[data-shortcut="' + game + '"]');

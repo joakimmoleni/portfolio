@@ -144,7 +144,8 @@
     shortcut.dataset.shortcut = id;
     delete shortcut.dataset.runAliases;
     Object.assign(shortcut.firstChild, {width: 32, height: 32});
-    document.querySelector('.desktop-shortcuts')?.append(shortcut);
+    const rail = document.querySelector('.desktop-shortcuts');
+    rail?.insertBefore(shortcut, rail.querySelector('[data-discover=bin]'));
   }
   // Any authored <button data-program="asm" hidden> becomes a working opener.
   for (const button of document.querySelectorAll('[data-program]')) button.hidden = false;
