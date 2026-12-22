@@ -13,8 +13,7 @@ const is = (actual, expected, message) => assert.deepEqual(plain(actual), expect
 
 // The trail only works if the pages really carry the card, so read it from them.
 const comments = ['index', 'about', 'projects', 'contact', 'resume'].map(page =>
-  readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8').match(/^<!DOCTYPE html>
-(<!-- .*?-->)/s)?.[1]);
+  readFileSync(new URL(`../${page}.html`, import.meta.url), 'utf8').match(/^<!DOCTYPE html>\n(<!-- .*?-->)/s)?.[1]);
 const comment = comments[0];
 
 test('every desktop page carries the same card', () => {
